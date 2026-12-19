@@ -1241,6 +1241,9 @@
 
 .ecomai-color-text {
   flex: 1;
+  /* A hex code needs about 80px. Without this the field keeps a text input's
+     default width and pushes a longer contrast mark ("AA large 4.4:1") onto a second line. */
+  min-width: 96px;
   padding: 8px 12px;
   border: 1px solid var(--ecomai-gray-300);
   border-radius: var(--ecomai-radius-sm);
@@ -1443,6 +1446,27 @@
   line-height: 1.3;
 }
 
+/* --- Footer of the plugin's screens (link to rate the plugin) -------------- */
+.ecomai-admin-footer {
+  margin: 32px 0 0;
+  padding: 14px 0 4px;
+  border-top: 1px solid var(--ecomai-gray-100);
+  text-align: center;
+  font-size: 12px;
+  color: var(--ecomai-gray-400);
+}
+
+.ecomai-admin-footer a {
+  color: var(--ecomai-gray-500);
+  text-decoration: none;
+}
+
+.ecomai-admin-footer a:hover,
+.ecomai-admin-footer a:focus {
+  color: var(--ecomai-primary);
+  text-decoration: underline;
+}
+
 /* --- Contrast Badge (WCAG) ------------------------------------------------ */
 .ecomai-contrast-badge {
   display: inline-flex;
@@ -1465,6 +1489,12 @@
 .ecomai-contrast-badge.pass-aa {
   background: #dbeafe;
   color: #1e40af;
+}
+
+/* Between AA and a fail: enough for large text and icons (3:1), under 4.5:1 for small text. */
+.ecomai-contrast-badge.pass-large {
+  background: #e2e8f0;
+  color: #334155;
 }
 
 .ecomai-contrast-badge.fail {
@@ -3812,6 +3842,12 @@ body.ecomai-admin-dark {
 }
 :is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-admin-sidebar-footer {
   border-top-color: #27272a;
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-admin-footer {
+  border-top-color: #27272a;
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-admin-footer a {
+  color: #a1a1aa;
 }
 :is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-admin-logo span {
   color: #f4f4f5;

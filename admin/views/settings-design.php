@@ -279,7 +279,7 @@ $presets = array(
 								<div class="ecomai-color-picker-wrap">
 									<input type="color" name="settings[ecomai_primary_color]" id="ecomai-primary-color" value="<?php echo esc_attr( $primary_color ); ?>" class="ecomai-color-picker">
 									<input type="text" class="ecomai-color-text" data-for="ecomai-primary-color" value="<?php echo esc_attr( $primary_color ); ?>" maxlength="7">
-									<span class="ecomai-contrast-badge" data-fg="ecomai-primary-color" data-bg-literal="#ffffff" title="<?php esc_attr_e( 'Contrast vs white button text (WCAG)', 'neoadaptive-ai-support' ); ?>">…</span>
+									<span class="ecomai-contrast-badge" data-fg="ecomai-primary-color" data-ink="auto" title="<?php esc_attr_e( 'Contrast of the text the chat writes on this color (WCAG): white, or dark on a light color. 4.5:1 is advised for small text, 3:1 for large text and icons.', 'neoadaptive-ai-support' ); ?>">…</span>
 								</div>
 							</div>
 							<div class="ecomai-form-row">

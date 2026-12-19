@@ -4,7 +4,7 @@ Tags: chatbot, ai, woocommerce, live chat, customer support
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.10.21
+Stable tag: 2.10.22
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -99,6 +99,13 @@ The free plugin sends nothing to its author. Links to ecommerce-ai-assistant.com
 6. The chat widget on a shop page
 
 == Changelog ==
+
+= 2.10.22 =
+* Chat and Conversations: a customer's message is shown as typed. A message that starts with a number, a dash or a # is no longer turned into a list or a heading.
+* Numbered lists in a reply keep their numbers when a paragraph comes between two items.
+* Design: the contrast mark beside the primary color measures the text the chat really writes on it (white, or dark on a light color), and has a grade of its own between 3:1 and 4.5:1.
+* Chat on a light primary color: the inline chat (shortcode) writes its header and its send button in dark text, as the floating chat already did, and a web address in the customer's bubble stays readable.
+* A "Rate this plugin on WordPress.org" link at the bottom of the plugin's screens and in its row on the Plugins screen.
 
 = 2.10.21 =
 * Conversations: filter card with search, status, tag, mood, rating, orders, handler and date range.
@@ -225,6 +232,9 @@ The free plugin sends nothing to its author. Links to ecommerce-ai-assistant.com
 Released on ecommerce-ai-assistant.com before the plugin was listed on WordPress.org.
 
 == Upgrade Notice ==
+
+= 2.10.22 =
+Customer messages are shown as typed, numbered lists keep their numbers, and the contrast mark on the Design page is corrected.
 
 = 2.10.21 =
 Security and code-quality release: conversation IDs issued by the site, prepared database queries, conversation filters. A chat in progress starts again once.

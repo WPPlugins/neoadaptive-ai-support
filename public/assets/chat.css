@@ -547,7 +547,7 @@
 	opacity: 0.8;
 }
 .ecomai-msg--user .ecomai-msg__bubble a.ecomai-link {
-	color: #fff;
+	color: var(--ecomai-on-primary, #fff);
 }
 
 /* PDF document links */
@@ -567,7 +567,7 @@
 }
 .ecomai-msg--user .ecomai-msg__bubble em,
 .ecomai-msg--user .ecomai-msg__bubble i {
-	color: #fff !important;
+	color: var(--ecomai-on-primary, #fff) !important;
 }
 
 /* Lists inside chat bubbles */

@@ -62,6 +62,10 @@ if ( ! in_array( $font_family, $system_fonts, true ) ) {
 	--ecomai-secondary:     <?php echo esc_html( ECOMAI_Assets::css_color( $secondary_color, '#000000' ) ); ?>;
 	--ecomai-bg:            <?php echo esc_html( ECOMAI_Assets::css_color( $bg_color, '#000000' ) ); ?>;
 	--ecomai-text:          <?php echo esc_html( ECOMAI_Assets::css_color( $text_color, '#000000' ) ); ?>;
+	/* Text written ON the primary colour (header, send button, primary buttons): white, or dark when
+	   white would be too faint on a light brand colour. Same rule as the floating chat (chat-widget.php). */
+	--ecomai-on-primary:        <?php echo esc_html( ECOMAI_Assets::css_color( ECOMAI_Chat_Widget::text_on_color( $primary_color ), '#000000' ) ); ?>;
+	--ecomai-inline-on-primary: var(--ecomai-on-primary);
 	/* v2.7.2 — Contrast-aware footer text color. See chat-widget.php
 	   for the full rationale; same logic for inline widgets — resolved
 	   server-side via ECOMAI_Chat_Widget::resolve_footer_text_color()

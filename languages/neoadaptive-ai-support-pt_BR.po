@@ -1,7 +1,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: NeoAdaptive AI Support for WooCommerce 2.10.21\n"
+"Project-Id-Version: NeoAdaptive AI Support for WooCommerce 2.10.22\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-05-16 13:08+0200\n"
 "PO-Revision-Date: 2026-12-01 16:19\n"
@@ -2008,8 +2008,8 @@ msgstr "Cor primária"
 msgid "(header, send button)"
 msgstr "(cabeçalho, botão de enviar)"
 
-msgid "Contrast vs white button text (WCAG)"
-msgstr "Contraste com o texto branco do botão (WCAG)"
+msgid "Contrast of the text the chat writes on this color (WCAG): white, or dark on a light color. 4.5:1 is advised for small text, 3:1 for large text and icons."
+msgstr "Contraste do texto que o chat escreve sobre esta cor (WCAG): branco, ou escuro sobre uma cor clara. Recomenda-se 4.5:1 para texto pequeno e 3:1 para texto grande e ícones."
 
 msgid "Secondary Color"
 msgstr "Cor secundária"
@@ -5099,6 +5099,13 @@ msgstr "Uma avaliação curta no WordPress.org ajuda outros lojistas a encontrá
 
 msgid "Leave a review"
 msgstr "Deixar uma avaliação"
+
+msgid "Rate this plugin on WordPress.org"
+msgstr "Avaliar este plugin no WordPress.org"
+
+#. translators: grade of a color contrast badge, followed by the ratio (for example "AA large 4.4:1"): enough for large text and icons under WCAG AA.
+msgid "AA large"
+msgstr "AA texto grande"
 
 msgid "Don't ask again"
 msgstr "Não perguntar de novo"

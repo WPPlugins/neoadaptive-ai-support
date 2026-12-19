@@ -3,7 +3,7 @@
  * Plugin Name: NeoAdaptive AI Support for WooCommerce
  * Plugin URI:  https://ecommerce-ai-assistant.com/
  * Description: A fully integrated AI-powered chatbot for WordPress + WooCommerce. Knowledge base agent, sales agent, and after-sale support agent in one plugin.
- * Version:     2.10.21
+ * Version:     2.10.22
  * Author:      Ram Bouda
  * License:     GPL-2.0-or-later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -35,7 +35,7 @@ if ( defined( 'ECOMAI_VERSION' ) ) {
 	return;
 }
 
-define( 'ECOMAI_VERSION', '2.10.21' );
+define( 'ECOMAI_VERSION', '2.10.22' );
 define( 'ECOMAI_PLUGIN_FILE', __FILE__ );
 define( 'ECOMAI_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'ECOMAI_PLUGIN_URL', plugin_dir_url( __FILE__ ) );

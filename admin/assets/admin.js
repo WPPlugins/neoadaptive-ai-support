@@ -668,31 +668,48 @@
 	}
 
 	/**
+	 * The text color the chat writes ON a brand color: white while white stays readable (3:1),
+	 * a near-black on a light color. Same rule as ECOMAI_Chat_Widget::text_on_color().
+	 */
+	function inkOnColor( hex ) {
+		return wcagContrast( '#ffffff', hex ) >= 3 ? '#ffffff' : '#0f172a';
+	}
+
+	/**
 	 * Update all contrast badges on the page based on current color values.
-	 * Each badge has data-fg and either data-bg or data-bg-literal.
+	 * Each badge has data-fg and either data-bg or data-ink="auto" (the color
+	 * carries text: it is measured against the ink the chat really writes on it).
 	 */
 	function updateContrastBadges() {
 		document.querySelectorAll( '.ecomai-contrast-badge' ).forEach( badge => {
 			const fgInput = document.getElementById( badge.dataset.fg );
 			const fg = fgInput ? fgInput.value : '';
 			let bg;
-			if ( badge.dataset.bg ) {
+			// On a brand color the chat writes large text and icons as well as small text: 3:1 is
+			// the WCAG floor for those, and is shown as a grade of its own, between AA and a fail.
+			const onBrand = badge.dataset.ink === 'auto';
+			if ( onBrand ) {
+				bg = inkOnColor( fg );
+			} else if ( badge.dataset.bg ) {
 				const bgInput = document.getElementById( badge.dataset.bg );
 				bg = bgInput ? bgInput.value : '';
 			} else {
-				bg = badge.dataset.bgLiteral || '#ffffff';
+				bg = '#ffffff';
 			}
 			const ratio = wcagContrast( fg, bg );
 			// Rounded down, so a ratio just under a threshold (4.46) never reads as the threshold (4.5) while failing.
 			const r = ( Math.floor( ratio * 10 ) / 10 ).toFixed( 1 );
 
-			badge.classList.remove( 'pass-aaa', 'pass-aa', 'fail' );
+			badge.classList.remove( 'pass-aaa', 'pass-aa', 'pass-large', 'fail' );
 			if ( ratio >= 7 ) {
 				badge.classList.add( 'pass-aaa' );
 				badge.textContent = `AAA ${r}:1`;
 			} else if ( ratio >= 4.5 ) {
 				badge.classList.add( 'pass-aa' );
 				badge.textContent = `AA ${r}:1`;
+			} else if ( onBrand && ratio >= 3 ) {
+				badge.classList.add( 'pass-large' );
+				badge.textContent = `${ecomaiT( 'AA large' )} ${r}:1`;
 			} else {
 				badge.classList.add( 'fail' );
 				badge.textContent = `✗ ${r}:1`;

@@ -1,10 +1,14 @@
 <?php
 /**
- * A request for a review on WordPress.org, kept within the plugin directory's guidelines: shown
- * only on this plugin's Dashboard, only to administrators, only once the assistant has been in use
- * for a while (two weeks and ten answered conversations), never with a reward, and it goes away
- * for good with one click ("Don't ask again", or once the review link is opened). "Maybe later"
- * hides it for a month.
+ * A request for a review on WordPress.org, kept within the plugin directory's guidelines. The
+ * card is shown only on this plugin's Dashboard, only to administrators, only once the assistant
+ * has been in use for a while (two weeks and ten answered conversations), never with a reward, and
+ * it goes away for good with one click ("Don't ask again", or once the review link is opened).
+ * "Maybe later" hides it for a month.
+ *
+ * Besides the card there is one quiet, permanent text link, rate_link(): in the footer of the
+ * plugin's own screens and in its row on the Plugins screen. It asks for nothing and cannot be
+ * dismissed, because it is not a notice.
  *
  * @package ECOMAI
  */
@@ -70,6 +74,25 @@ class ECOMAI_Admin_Review {
 		 * @param string $url Default: the plugin's reviews on WordPress.org.
 		 */
 		return (string) apply_filters( 'ecomai_review_url', 'https://wordpress.org/support/plugin/neoadaptive-ai-support/reviews/#new-post' );
+	}
+
+	/**
+	 * A plain link to the review form, for the two quiet places where it is always there: the
+	 * footer of the plugin's own screens and the plugin's row on the Plugins screen. No reward, no
+	 * counter, no notice. Empty when review requests are switched off (filter below).
+	 *
+	 * @return string HTML link (escaped), or ''.
+	 */
+	public static function rate_link() {
+		/** This filter is documented in ECOMAI_Admin_Review::due(). */
+		if ( ! apply_filters( 'ecomai_show_review_request', true ) ) {
+			return '';
+		}
+		return sprintf(
+			'<a href="%s" target="_blank" rel="noopener noreferrer">%s</a>',
+			esc_url( self::review_url() ),
+			esc_html__( 'Rate this plugin on WordPress.org', 'neoadaptive-ai-support' )
+		);
 	}
 
 	/**

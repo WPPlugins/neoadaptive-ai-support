@@ -190,30 +190,41 @@
 	 *  - Headings: ### text
 	 *  - Newlines to <br>
 	 *
-	 * @param {string} raw  Raw (unescaped) message content.
+	 * @param {string}  raw     Raw (unescaped) message content.
+	 * @param {boolean} [plain] True for the visitor's own words: shown as typed, only a web address becomes a link.
 	 * @returns {string} HTML string safe for innerHTML.
 	 */
-	function formatMessage( raw ) {
+	function formatMessage( raw, plain ) {
 		let html = escHtml( raw );
 		console.log( '[ECOMAI] formatMessage input:', raw.substring(0, 150) );
 
 		// Bold: **text**
-		html = html.replace( /\*\*(.*?)\*\*/g, '<strong>$1</strong>' );
+		if ( ! plain ) {
+			html = html.replace( /\*\*(.*?)\*\*/g, '<strong>$1</strong>' );
+		}
 
 		// Italic: *text* - DISABLED to prevent theme styling conflicts
 		// html = html.replace( /(?<!\*)\*([^*]+)\*(?!\*)/g, '<em>$1</em>' );
 
 		// Markdown links: [text](url). target= is chosen per URL (shouldOpenInNewTab()).
 		console.log( '[ECOMAI] Before markdown links:', html.substring(0, 200) );
-		html = html.replace( /\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, function( match, label, url ) {
-			return '<a href="' + _escapeEscapedTextAttr( url ) + '"' + linkTargetAttrs( url ) + ' class="ecomai-link">' + label + '</a>';
-		} );
+		if ( ! plain ) {
+			html = html.replace( /\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, function( match, label, url ) {
+				return '<a href="' + _escapeEscapedTextAttr( url ) + '"' + linkTargetAttrs( url ) + ' class="ecomai-link">' + label + '</a>';
+			} );
+		}
 		console.log( '[ECOMAI] After markdown links:', html.substring(0, 200) );
 
 		// Bare URLs: convert standalone URLs to clickable links (same target rule).
 		html = html.replace( /(^|[\s\n])(https?:\/\/[^\s<]+?)(?=[\s\n<]|$)/gm, function( match, prefix, url ) {
 			return prefix + '<a href="' + _escapeEscapedTextAttr( url ) + '"' + linkTargetAttrs( url ) + ' class="ecomai-link">' + url + '</a>';
 		} );
+
+		// A visitor's own words are shown as typed: "1029. Still waiting", "# 12", "- no thanks" or
+		// "5**2" are sentences, not a list, a heading or bold. Only a web address became a link above.
+		if ( plain ) {
+			return html.replace( /\n/g, '<br>' );
+		}
 
 		// Process lines for lists and headings.
 		const lines = html.split( '\n' );
@@ -243,12 +254,18 @@
 				continue;
 			}
 
-			// Numbered list: 1. item
-			const numMatch = line.match( /^\d+[\.\)]\s+(.+)$/ );
+			// Numbered list: 1. item. Up to three digits: "2024. A good year" is a sentence, not item 2024.
+			const numMatch = line.match( /^(\d{1,3})[\.\)]\s+(.+)$/ );
 			if ( numMatch ) {
 				if ( inUl ) { out.push( '</ul>' ); inUl = false; }
-				if ( ! inOl ) { out.push( '<ol class="ecomai-list">' ); inOl = true; }
-				out.push( `<li>${numMatch[1]}</li>` );
+				if ( ! inOl ) {
+					// The list starts at the number it was written with, so one that goes on at 4
+					// after a paragraph does not start again at 1.
+					const first = parseInt( numMatch[1], 10 );
+					out.push( '<ol class="ecomai-list"' + ( 1 !== first ? ' start="' + first + '"' : '' ) + '>' );
+					inOl = true;
+				}
+				out.push( `<li>${numMatch[2]}</li>` );
 				continue;
 			}
 
@@ -1338,7 +1355,7 @@
 		bubble.dir = 'auto'; // Each message in its own direction (Arabic, Hebrew…).
 
 		// Render rich text: links, bold, newlines.
-		bubble.innerHTML = formatMessage( content );
+		bubble.innerHTML = formatMessage( content, role === 'user' );
 
 		// Product cards under a bot reply follow the ANSWER: the products the
 		// assistant actually named or linked, in any language. The server sends

@@ -391,6 +391,10 @@ class ECOMAI_Admin {
 			esc_url( 'https://ecommerce-ai-assistant.com/support' ),
 			esc_html__( 'Support', 'neoadaptive-ai-support' )
 		);
+		$rate_link = ECOMAI_Admin_Review::rate_link();
+		if ( '' !== $rate_link ) {
+			$plugin_meta[] = $rate_link;
+		}
 
 		return $plugin_meta;
 	}
@@ -695,6 +699,8 @@ class ECOMAI_Admin {
 				'(No text could be extracted from this PDF. It may be image-based or scanned.)' => __( '(No text could be extracted from this PDF. It may be image-based or scanned.)', 'neoadaptive-ai-support' ),
 				'0 characters' => __( '0 characters', 'neoadaptive-ai-support' ),
 				'On' => __( 'On', 'neoadaptive-ai-support' ),
+				/* translators: grade of a color contrast badge, followed by the ratio (for example "AA large 4.4:1"): enough for large text and icons under WCAG AA. */
+				'AA large' => __( 'AA large', 'neoadaptive-ai-support' ),
 				'Off' => __( 'Off', 'neoadaptive-ai-support' ),
 				'API key saved!' => __( 'API key saved!', 'neoadaptive-ai-support' ),
 				'Add Snippet' => __( 'Add Snippet', 'neoadaptive-ai-support' ),
@@ -1008,7 +1014,12 @@ class ECOMAI_Admin {
 	 * Closes the frame opened by render_page_open().
 	 */
 	public function render_page_close() {
+		// Quiet footer of every screen, for administrators: a link to rate the plugin.
+		$rate_link = current_user_can( 'manage_options' ) ? ECOMAI_Admin_Review::rate_link() : '';
 		?>
+				<?php if ( '' !== $rate_link ) : ?>
+					<p class="ecomai-admin-footer"><?php echo $rate_link; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built and escaped in ECOMAI_Admin_Review::rate_link(). ?></p>
+				<?php endif; ?>
 			</div>
 		</div>
 		<?php
@@ -1364,8 +1375,8 @@ class ECOMAI_Admin {
 			</div>
 			<div class="ecomai-admin-content">
 				<?php include $view_file; ?>
-			</div>
-		</div>
 		<?php
+		// Closes the content area and the frame, with the same footer as the other screens.
+		$this->render_page_close();
 	}
 }

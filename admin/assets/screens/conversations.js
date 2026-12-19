@@ -24,22 +24,33 @@ window.ecomaiAdminScreens.push( function ( kit ) {
 	/**
 	 * Format message text for display (handles lists, bold, links, etc.)
 	 * Matches the formatMessage() function from chat.js
+	 *
+	 * @param {string}  raw     Message content.
+	 * @param {boolean} [plain] True for the customer's own words: shown as typed, only a web address becomes a link.
 	 */
-	function formatAdminMessage( raw ) {
+	function formatAdminMessage( raw, plain ) {
 		let html = escapeHtml( raw );
 
-		// Bold: **text**
-		html = html.replace( /\*\*(.*?)\*\*/g, '<strong>$1</strong>' );
+		if ( ! plain ) {
+			// Bold: **text**
+			html = html.replace( /\*\*(.*?)\*\*/g, '<strong>$1</strong>' );
 
-		// Markdown links: [text](url)
-		html = html.replace( /\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, function( match, label, url ) {
-			return '<a href="' + escapeEscapedTextAttr( url ) + '" target="_blank" rel="noopener noreferrer" class="ecomai-link">' + label + '</a>';
-		} );
+			// Markdown links: [text](url)
+			html = html.replace( /\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, function( match, label, url ) {
+				return '<a href="' + escapeEscapedTextAttr( url ) + '" target="_blank" rel="noopener noreferrer" class="ecomai-link">' + label + '</a>';
+			} );
+		}
 
 		// Bare URLs: convert standalone URLs to clickable links
 		html = html.replace( /(^|[\s\n])(https?:\/\/[^\s<]+?)(?=[\s\n<]|$)/gm, function( match, prefix, url ) {
 			return prefix + '<a href="' + escapeEscapedTextAttr( url ) + '" target="_blank" rel="noopener noreferrer" class="ecomai-link">' + url + '</a>';
 		} );
+
+		// A visitor's own words are shown as typed: "1029. Still waiting", "# 12", "- no thanks" or
+		// "5**2" are sentences, not a list, a heading or bold. Only a web address became a link above.
+		if ( plain ) {
+			return html.replace( /\n/g, '<br>' );
+		}
 
 		// Process lines for lists and headings
 		const lines = html.split( '\n' );
@@ -69,12 +80,18 @@ window.ecomaiAdminScreens.push( function ( kit ) {
 				continue;
 			}
 
-			// Numbered list: 1. item
-			const numMatch = line.match( /^\d+[\.\)]\s+(.+)$/ );
+			// Numbered list: 1. item. Up to three digits: "2024. A good year" is a sentence, not item 2024.
+			const numMatch = line.match( /^(\d{1,3})[\.\)]\s+(.+)$/ );
 			if ( numMatch ) {
 				if ( inUl ) { out.push( '</ul>' ); inUl = false; }
-				if ( ! inOl ) { out.push( '<ol class="ecomai-list">' ); inOl = true; }
-				out.push( `<li>${numMatch[1]}</li>` );
+				if ( ! inOl ) {
+					// The list starts at the number it was written with, so one that goes on at 4
+					// after a paragraph does not start again at 1.
+					const first = parseInt( numMatch[1], 10 );
+					out.push( '<ol class="ecomai-list"' + ( 1 !== first ? ' start="' + first + '"' : '' ) + '>' );
+					inOl = true;
+				}
+				out.push( `<li>${numMatch[2]}</li>` );
 				continue;
 			}
 
@@ -234,7 +251,7 @@ window.ecomaiAdminScreens.push( function ( kit ) {
 								}
 								const cleanText = stripInternalMarkers( m.content || '' );
 								// Use advanced formatting for lists, bold, links, etc.
-								const text = formatAdminMessage( cleanText );
+								const text = formatAdminMessage( cleanText, m.role === 'user' );
 								// Determine sender label and CSS class based on message role
 								let senderLabel = escapeHtml( ecomaiT( 'AI' ) );
 								let cssRole = 'assistant';
