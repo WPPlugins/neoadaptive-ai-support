@@ -1,0 +1,230 @@
+/* =========  Postbox header polish  =========
+ * These rules only target our two widgets so we don't touch any other
+ * dashboard metabox. We force a
+ * clear left padding on the title so it never sits flush against the
+ * postbox edge regardless of WP admin theme / CSS load order.
+ * !important is used because WP's dashboard.css loads after ours and
+ * has higher ID specificity in some WP versions.
+ */
+#ecomai_live_inbox > .postbox-header,
+#ecomai_today_glance > .postbox-header {
+	padding-left: 16px !important;
+	padding-right: 8px !important;
+}
+
+#ecomai_live_inbox > .postbox-header > .hndle,
+#ecomai_today_glance > .postbox-header > .hndle,
+#ecomai_live_inbox > .postbox-header > h2,
+#ecomai_today_glance > .postbox-header > h2 {
+	padding-left: 4px !important;
+	margin-left: 0 !important;
+}
+/* Fallback: older WP versions rendered the title as .hndle directly on
+ * the postbox (no .postbox-header wrapper). Cover that case too. */
+#ecomai_live_inbox > .hndle,
+#ecomai_today_glance > .hndle,
+#ecomai_live_inbox > h2.hndle,
+#ecomai_today_glance > h2.hndle {
+	padding-left: 16px !important;
+}
+
+/* =========  Shared design tokens  ========= */
+.ecomai-ad {
+	--ecomai-ad-border:    #e5e7eb;
+	--ecomai-ad-bg:        #ffffff;
+	--ecomai-ad-bg-muted:  #f9fafb;
+	--ecomai-ad-text:      #111827;
+	--ecomai-ad-muted:     #6b7280;
+	--ecomai-ad-primary:   #6366f1;
+	--ecomai-ad-success:   #10b981;
+	--ecomai-ad-warning:   #f59e0b;
+	--ecomai-ad-danger:    #ef4444;
+	--ecomai-ad-info-bg:   rgba(99,102,241,0.08);
+	--ecomai-ad-warn-bg:   rgba(245,158,11,0.1);
+	--ecomai-ad-danger-bg: rgba(239,68,68,0.1);
+	--ecomai-ad-success-bg:rgba(16,185,129,0.1);
+	color: var(--ecomai-ad-text);
+	font-size: 13px;
+	line-height: 1.5;
+}
+/* Dark-mode override only when WP admin itself is in a dark color scheme,
+   not based on the OS-level prefers-color-scheme. The previous version auto-
+   flipped to dark whenever the OS was dark, but the surrounding WP admin
+   stays light → the widget looked black-on-white surrounded by light cards.
+   We now detect WP's chosen admin color scheme via a body class set in
+   enqueue_assets() (see admin_body_class filter). */
+body.ecomai-admin-dark .ecomai-ad {
+	--ecomai-ad-border:    #3f4a5c;
+	--ecomai-ad-bg:        #2a3441;
+	--ecomai-ad-bg-muted:  #1e2a3a;
+	--ecomai-ad-text:      #f3f4f6;
+	--ecomai-ad-muted:     #9ca3af;
+	--ecomai-ad-info-bg:   rgba(129,140,248,0.18);
+	--ecomai-ad-warn-bg:   rgba(251,191,36,0.18);
+	--ecomai-ad-danger-bg: rgba(248,113,113,0.18);
+	--ecomai-ad-success-bg:rgba(52,211,153,0.18);
+}
+/* Override dark-bg-illegible alert text colors. The light-mode tokens (
+   #b45309 brown for warn, #4338ca dark indigo for info) become invisible
+   on a slate-blue dark background. */
+body.ecomai-admin-dark .ecomai-ad-alert--info    { color: #c7d2fe; border-color: rgba(129,140,248,0.45); }
+body.ecomai-admin-dark .ecomai-ad-alert--danger  { color: #fecaca; border-color: rgba(248,113,113,0.45); }
+/* Queue button hover: bright primary on dark looks better than the light-mode darker shade. */
+body.ecomai-admin-dark .ecomai-ad-queue-btn:hover { background: #818cf8; color: #fff; }
+/* Footer link in dark mode picks up the lighter primary so it stays readable. */
+body.ecomai-admin-dark .ecomai-ad-footer a { color: #a5b4fc; }
+/* KPI tile / sparkline polish — soften the harsh white-on-dark contrast. */
+body.ecomai-admin-dark .ecomai-ad-empty {
+	background: rgba(255,255,255,0.03);
+	border-color: rgba(255,255,255,0.08);
+}
+
+/* =========  Urgent strip  ========= */
+.ecomai-ad-alert {
+	display: flex; align-items: center; gap: 10px;
+	padding: 10px 12px; border-radius: 8px;
+	margin-bottom: 12px; font-weight: 500;
+	border: 1px solid transparent;
+}
+.ecomai-ad-alert--danger {
+	background: var(--ecomai-ad-danger-bg);
+	border-color: rgba(239,68,68,0.35);
+	color: var(--ecomai-ad-danger);
+}
+.ecomai-ad-alert--info {
+	background: var(--ecomai-ad-info-bg);
+	border-color: rgba(99,102,241,0.3);
+	color: #4338ca;
+}
+.ecomai-ad-alert span.ecomai-ad-alert-icon { font-size: 16px; line-height: 1; }
+
+/* =========  Queue table  ========= */
+.ecomai-ad-queue {
+	border: 1px solid var(--ecomai-ad-border);
+	border-radius: 8px; overflow: hidden;
+	background: var(--ecomai-ad-bg);
+}
+.ecomai-ad-queue-row {
+	display: grid;
+	grid-template-columns: 10px 1fr auto auto;
+	align-items: center; gap: 10px;
+	padding: 10px 12px;
+	border-bottom: 1px solid var(--ecomai-ad-border);
+}
+.ecomai-ad-queue-row:last-child { border-bottom: 0; }
+.ecomai-ad-queue-row:hover { background: var(--ecomai-ad-bg-muted); }
+.ecomai-ad-queue-dot {
+	width: 8px; height: 8px; border-radius: 50%;
+	margin-left: 1px;
+}
+.ecomai-ad-queue-dot--pending { background: var(--ecomai-ad-danger); }
+.ecomai-ad-queue-dot--active  { background: var(--ecomai-ad-primary); }
+.ecomai-ad-queue-dot--waiting { background: var(--ecomai-ad-warning); }
+.ecomai-ad-queue-main { min-width: 0; }
+.ecomai-ad-queue-who {
+	font-weight: 600; font-size: 13px;
+	overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.ecomai-ad-queue-snippet {
+	color: var(--ecomai-ad-muted); font-size: 12px;
+	overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.ecomai-ad-queue-wait {
+	font-variant-numeric: tabular-nums;
+	font-size: 11px; color: var(--ecomai-ad-muted);
+	white-space: nowrap;
+}
+.ecomai-ad-queue-wait--urgent { color: var(--ecomai-ad-danger); font-weight: 700; }
+.ecomai-ad-queue-wait--warn   { color: #b45309; font-weight: 600; }
+.ecomai-ad-queue-btn {
+	display: inline-flex; align-items: center; gap: 4px;
+	padding: 4px 10px; border-radius: 5px;
+	background: var(--ecomai-ad-primary); color: #fff;
+	border: 0; font-size: 11px; font-weight: 600;
+	cursor: pointer; text-decoration: none;
+	white-space: nowrap;
+}
+.ecomai-ad-queue-btn:hover { background: #4f46e5; color: #fff; }
+
+.ecomai-ad-empty {
+	padding: 28px 12px; text-align: center;
+	color: var(--ecomai-ad-muted); font-size: 13px;
+	background: var(--ecomai-ad-bg-muted);
+	border: 1px dashed var(--ecomai-ad-border);
+	border-radius: 8px;
+}
+.ecomai-ad-empty-icon { font-size: 28px; display: block; margin-bottom: 4px; }
+
+/* =========  Footer  ========= */
+.ecomai-ad-footer {
+	display: flex; justify-content: space-between; align-items: center;
+	margin-top: 12px; font-size: 12px; color: var(--ecomai-ad-muted);
+}
+.ecomai-ad-footer a {
+	font-weight: 600; color: var(--ecomai-ad-primary);
+	text-decoration: none;
+}
+.ecomai-ad-footer a:hover { text-decoration: underline; }
+
+/* =========  Today at a Glance — two inner columns  ========= */
+.ecomai-ad-glance {
+	display: grid;
+	grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+	gap: 16px;
+}
+@media (max-width: 720px) { .ecomai-ad-glance { grid-template-columns: 1fr; } }
+.ecomai-ad-col h4 {
+	margin: 0 0 10px; padding: 0;
+	font-size: 11px; font-weight: 700;
+	text-transform: uppercase; letter-spacing: .05em;
+	color: var(--ecomai-ad-muted);
+}
+
+/* Personal KPIs */
+.ecomai-ad-kpis {
+	display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+	margin-bottom: 10px;
+}
+.ecomai-ad-kpi {
+	padding: 10px; border: 1px solid var(--ecomai-ad-border);
+	border-radius: 8px; background: var(--ecomai-ad-bg-muted);
+}
+.ecomai-ad-kpi-label {
+	font-size: 10px; text-transform: uppercase; letter-spacing: .05em;
+	color: var(--ecomai-ad-muted); margin-bottom: 3px;
+}
+.ecomai-ad-kpi-value { font-size: 18px; font-weight: 700; line-height: 1.1; }
+.ecomai-ad-kpi-delta { font-size: 11px; font-weight: 500; margin-left: 4px; }
+.ecomai-ad-kpi-delta--up   { color: var(--ecomai-ad-success); }
+.ecomai-ad-kpi-delta--down { color: var(--ecomai-ad-danger); }
+.ecomai-ad-kpi-delta--flat { color: var(--ecomai-ad-muted); }
+.ecomai-ad-kpi-sub { font-size: 11px; color: var(--ecomai-ad-muted); margin-top: 2px; }
+
+/* Sparkline block */
+.ecomai-ad-spark {
+	margin-top: 6px; padding: 8px 10px;
+	border: 1px solid var(--ecomai-ad-border);
+	border-radius: 8px;
+	background: var(--ecomai-ad-bg);
+}
+.ecomai-ad-spark-label {
+	font-size: 10px; text-transform: uppercase; letter-spacing: .05em;
+	color: var(--ecomai-ad-muted); margin-bottom: 4px;
+}
+.ecomai-ad-spark svg { display: block; width: 100%; height: 40px; }
+
+/* Ratings panel */
+.ecomai-ad-note { font-size: 12px; color: var(--ecomai-ad-muted); margin: 0 0 10px; }
+.ecomai-ad-ratings { margin: 0; padding: 0; list-style: none; }
+.ecomai-ad-ratings li {
+	padding: 7px 10px; border: 1px solid var(--ecomai-ad-border);
+	border-radius: 6px; background: var(--ecomai-ad-bg-muted);
+	margin-bottom: 6px; font-size: 12px;
+}
+.ecomai-ad-ratings li:last-child { margin-bottom: 0; }
+.ecomai-ad-rating-stars { color: #f59e0b; letter-spacing: 1px; font-size: 13px; }
+.ecomai-ad-rating-stars--empty { color: var(--ecomai-ad-border); }
+.ecomai-ad-rating-meta {
+	font-size: 10px; color: var(--ecomai-ad-muted);
+	margin-top: 2px;
+}

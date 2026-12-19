@@ -1,0 +1,748 @@
+.ecomai-tag-badge {
+	display: inline-block;
+	padding: 2px 8px;
+	font-size: 10px;
+	font-weight: 600;
+	color: #fff;
+	border-radius: 4px;
+	margin: 1px 2px;
+	white-space: nowrap;
+}
+.ecomai-tag-none { background: #e5e7eb; color: #9ca3af; }
+/* Custom tag badge — for tags added by hand that aren't in the
+   predefined $tag_badges lookup. Neutral slate so it reads as "not a system tag" while
+   still being clearly visible. */
+.ecomai-tag-badge--custom {
+	background: #475569;
+	color: #fff;
+	font-weight: 600;
+}
+/* v2.6.76 — Ordered badge. Rendered on rows whose session_id matches an
+   attributed WooCommerce order. Acts as a clickable filter shortcut that
+   pivots from the row to the full ordered-conversations list.
+
+   v2.6.88 — Recoloured to match the `ecomai-rt-fast` time-to-handle badge
+   token (light mint #d1fae5 background + dark forest #065f46 text).
+   Pre-v2.6.88 the saturated emerald #10b981 background made the 🛒 cart
+   icon hard to distinguish from the background — same color family at
+   similar tonal value. The light-mint variant gives the icon strong
+   contrast and matches the visual language of the "fast escalation"
+   badge: both signal positive outcomes (sale completed / agent picked
+   up quickly), so sharing the token reinforces "good signal" semantics
+   across the conversations admin. Hover deepens to a slightly more
+   saturated mint while staying in the light-tone family. */
+.ecomai-tag-badge--ordered {
+	background: #d1fae5;
+	color: #065f46;
+	font-weight: 700;
+	text-decoration: none;
+	letter-spacing: 0.2px;
+	box-shadow: 0 1px 2px rgba(16, 185, 129, 0.18);
+	cursor: pointer;
+	transition: background 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+.ecomai-tag-badge--ordered:hover {
+	background: #a7f3d0;
+	color: #064e3b;
+	transform: translateY(-1px);
+	box-shadow: 0 2px 6px rgba(16, 185, 129, 0.25);
+	text-decoration: none;
+}
+.ecomai-tag-badge--ordered:focus {
+	outline: 2px solid #10b981;
+	outline-offset: 2px;
+}
+/* Dark mode mirrors the .ecomai-dark .ecomai-rt-fast pattern: deep emerald
+   background with light mint text — same token family as the fast
+   timing badge so the visual language stays consistent across themes. */
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-tag-badge--ordered { background: #064e3b; color: #6ee7b7; box-shadow: 0 1px 2px rgba(16, 185, 129, 0.3); }
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-tag-badge--ordered:hover { background: #065f46; color: #a7f3d0; }
+.ecomai-tag-edit { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 8px; }
+.ecomai-tag-edit .ecomai-tag-badge { cursor: pointer; }
+.ecomai-tag-edit .ecomai-tag-badge:hover { opacity: 0.8; }
+.ecomai-tag-remove { margin-left: 4px; cursor: pointer; opacity: 0.7; font-size: 11px; }
+.ecomai-tag-remove:hover { opacity: 1; }
+.ecomai-tag-section { margin-top: 16px; padding-top: 12px; border-top: 1px solid #e5e7eb; }
+.ecomai-tag-section-title { font-size: 12px; font-weight: 600; color: #6b7280; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.05em; }
+.ecomai-tag-new-input { font-size: 12px; padding: 3px 8px; border: 1px solid #d1d5db; border-radius: 4px; background: #fff; width: 120px; min-height: 0; line-height: 1.4; }
+.ecomai-tag-add-select { font-size: 12px; padding: 3px 8px; border: 1px solid #d1d5db; border-radius: 4px; background: #fff; cursor: pointer; }
+/* Sentiment section */
+.ecomai-sentiment-section { margin-top: 12px; padding-top: 12px; border-top: 1px solid #e5e7eb; }
+.ecomai-sentiment-edit { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 6px; }
+.ecomai-sentiment-current { font-size: 14px; font-weight: 700; }
+.ecomai-sentiment-select { font-size: 12px; padding: 3px 8px; border: 1px solid #d1d5db; border-radius: 4px; background: #fff; cursor: pointer; }
+/* Quick filter chips */
+.ecomai-conv-presets {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	padding: 12px 0 2px;
+	margin-top: 12px;
+	border-top: 1px dashed #e5e7eb;
+}
+.ecomai-presets-label {
+	font-size: 12px;
+	font-weight: 600;
+	color: #6b7280;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+	margin-right: 4px;
+}
+.ecomai-preset-chip {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	padding: 5px 10px;
+	font-size: 12px;
+	font-weight: 500;
+	color: #4b5563;
+	background: #f3f4f6;
+	border: 1px solid #e5e7eb;
+	border-radius: 999px;
+	text-decoration: none;
+	transition: all 0.15s;
+	cursor: pointer;
+}
+.ecomai-preset-chip:hover {
+	background: #eef2ff;
+	border-color: #6366f1;
+	color: #4f46e5;
+	text-decoration: none;
+}
+.ecomai-preset-chip.ecomai-preset-urgent {
+	background: #fef2f2;
+	border-color: #fecaca;
+	color: #b91c1c;
+}
+.ecomai-preset-chip.ecomai-preset-urgent:hover {
+	background: #fee2e2;
+	border-color: #ef4444;
+	color: #991b1b;
+}
+.ecomai-preset-chip.ecomai-preset-warn {
+	background: #fffbeb;
+	border-color: #fde68a;
+	color: #b45309;
+}
+.ecomai-preset-chip.ecomai-preset-warn:hover {
+	background: #fef3c7;
+	border-color: #f59e0b;
+	color: #92400e;
+}
+.ecomai-preset-chip.ecomai-preset-success {
+	background: #ecfdf5;
+	border-color: #a7f3d0;
+	color: #047857;
+}
+.ecomai-preset-chip.ecomai-preset-success:hover {
+	background: #d1fae5;
+	border-color: #10b981;
+	color: #065f46;
+}
+
+/* Filter-Aware Summary Strip */
+.ecomai-conv-summary {
+	margin: 0 0 20px;
+	padding: 14px 18px;
+	background: linear-gradient(135deg, #fafbff 0%, #f3f4ff 100%);
+	border: 1px solid #e5e7eb;
+	border-radius: 10px;
+}
+.ecomai-conv-summary-label {
+	display: flex;
+	align-items: baseline;
+	gap: 8px;
+	font-size: 12px;
+	font-weight: 700;
+	color: #4b5563;
+	text-transform: uppercase;
+	letter-spacing: 0.05em;
+	margin-bottom: 10px;
+}
+.ecomai-conv-summary-tiles {
+	display: grid;
+	/* v2.6.28 — bumped from 7 to 8 columns so the new "ESC & Cancelled"
+	   tile fits on the same row as the other seven on standard widescreen
+	   admins. Tiles slim by ~12.5% — padding/font already compact, only
+	   tightened slightly to keep labels readable. */
+	grid-template-columns: repeat(8, 1fr);
+	gap: 8px;
+}
+.ecomai-conv-tile {
+	padding: 9px 10px;
+	background: #fff;
+	border: 1px solid #e5e7eb;
+	border-left: 3px solid #9ca3af;
+	border-radius: 6px;
+	transition: all 0.15s;
+	min-width: 0; /* allow ellipsis on label */
+}
+.ecomai-conv-tile:hover {
+	transform: translateY(-1px);
+	box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+}
+.ecomai-conv-tile-value {
+	font-size: 19px;
+	font-weight: 700;
+	color: #1f2937;
+	line-height: 1.2;
+}
+.ecomai-conv-tile-label {
+	font-size: 10.5px;
+	color: #6b7280;
+	margin-top: 2px;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+.ecomai-conv-tile--alert {
+	border-left-color: #ef4444;
+	background: #fef2f2;
+}
+.ecomai-conv-tile--alert .ecomai-conv-tile-value { color: #b91c1c; }
+.ecomai-conv-tile--active {
+	border-left-color: #10b981;
+	background: #ecfdf5;
+}
+.ecomai-conv-tile--active .ecomai-conv-tile-value { color: #047857; }
+.ecomai-conv-tile--warn {
+	border-left-color: #f59e0b;
+	background: #fffbeb;
+}
+.ecomai-conv-tile--warn .ecomai-conv-tile-value { color: #b45309; }
+@media (max-width: 1500px) {
+	.ecomai-conv-summary-tiles { grid-template-columns: repeat(4, 1fr); }
+}
+@media (max-width: 1024px) {
+	.ecomai-conv-summary-tiles { grid-template-columns: repeat(4, 1fr); }
+}
+@media (max-width: 600px) {
+	.ecomai-conv-summary-tiles { grid-template-columns: repeat(2, 1fr); }
+	.ecomai-conv-presets { gap: 6px; }
+	.ecomai-preset-chip { font-size: 11px; padding: 4px 8px; }
+}
+
+/* Handler (agent) chip on conversations list — clickable to filter by that agent. */
+.ecomai-handler-chip {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	padding: 3px 8px;
+	font-size: 11.5px;
+	font-weight: 600;
+	border-radius: 999px;
+	text-decoration: none !important;
+	white-space: nowrap;
+	transition: transform 0.12s, box-shadow 0.12s, filter 0.12s;
+	cursor: pointer;
+}
+.ecomai-handler-chip:hover {
+	transform: translateY(-1px);
+	filter: brightness(0.97);
+	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+.ecomai-handler-chip:focus {
+	outline: 2px solid #6366f1;
+	outline-offset: 1px;
+}
+.ecomai-handler-chip--agent {
+	background: #eef2ff;
+	color: #4338ca;
+	border: 1px solid #c7d2fe;
+}
+.ecomai-handler-chip--ai {
+	background: #f3f4f6;
+	color: #4b5563;
+	border: 1px solid #e5e7eb;
+}
+.ecomai-handler-chip--unhandled {
+	background: #fffbeb;
+	color: #92400e;
+	border: 1px solid #fde68a;
+}
+
+/* Dark mode — handler chips. */
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-handler-chip--agent {
+	background: rgba(99, 102, 241, 0.18);
+	color: #c7d2fe;
+	border-color: rgba(99, 102, 241, 0.35);
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-handler-chip--ai {
+	background: rgba(156, 163, 175, 0.15);
+	color: #d1d5db;
+	border-color: rgba(156, 163, 175, 0.3);
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-handler-chip--unhandled {
+	background: rgba(245, 158, 11, 0.15);
+	color: #fde68a;
+	border-color: rgba(245, 158, 11, 0.35);
+}
+
+/* -------------------------------------------------------------------
+   Conversations table: never wider than its card.
+
+   The table hides its lower-priority columns as ITS OWN width shrinks
+   (container queries on .ecomai-conv-table-wrap), so the result is the
+   same whether the WordPress menu is expanded, folded, or hidden by
+   Focus mode. Every column has a fixed width except Customer, which
+   takes the rest and is never narrower than about 220px. Hidden
+   information stays one click away in the expanded row.
+
+   Hiding order: Session, ID, Escalated, Messages, Sentiment, Tags,
+   Handled by, Rating. Customer, Status, Started and Actions always stay.
+   Below 630px the rows become two-line cards instead of a table.
+   ------------------------------------------------------------------- */
+.ecomai-conv-table-wrap {
+	container: ecomai-conv-table / inline-size;
+	overflow-x: visible;
+}
+.ecomai-table-conversations th,
+.ecomai-table-conversations td { box-sizing: border-box; }
+.ecomai-table-conversations th.ecomai-col-check     { width: 48px; }
+.ecomai-table-conversations .ecomai-col-check       { padding-left: 16px; padding-right: 8px; text-overflow: clip; }
+.ecomai-table-conversations th.ecomai-col-id        { width: 64px; }
+.ecomai-table-conversations th.ecomai-col-session   { width: 110px; }
+.ecomai-table-conversations th.ecomai-col-user      { width: auto; }
+.ecomai-table-conversations th.ecomai-col-messages  { width: 84px; }
+.ecomai-table-conversations th.ecomai-col-status    { width: 130px; }
+.ecomai-table-conversations th.ecomai-col-handler   { width: 130px; }
+.ecomai-table-conversations th.ecomai-col-tags      { width: 140px; }
+.ecomai-table-conversations th.ecomai-col-sentiment { width: 120px; }
+.ecomai-table-conversations th.ecomai-col-escalated { width: 100px; }
+.ecomai-table-conversations th.ecomai-col-rating    { width: 100px; }
+.ecomai-table-conversations th.ecomai-col-started   { width: 120px; }
+.ecomai-table-conversations th.ecomai-col-actions   { width: 112px; }
+.ecomai-table-conversations .ecomai-col-actions     { padding-left: 12px; padding-right: 12px; text-overflow: clip; }
+
+/* One customer line each for name and e-mail, cut with an ellipsis (the
+   full value is in the title attribute and in the expanded row). */
+.ecomai-table-conversations .ecomai-conv-user-line {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+.ecomai-table-conversations .ecomai-col-status .ecomai-badge {
+	max-width: 100%;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	vertical-align: middle;
+}
+.ecomai-table-conversations .ecomai-col-actions { white-space: nowrap; }
+
+@container ecomai-conv-table (max-width: 1479px) {
+	.ecomai-table-conversations .ecomai-col-session { display: none; }
+}
+@container ecomai-conv-table (max-width: 1367px) {
+	.ecomai-table-conversations .ecomai-col-id { display: none; }
+}
+@container ecomai-conv-table (max-width: 1303px) {
+	.ecomai-table-conversations .ecomai-col-escalated { display: none; }
+}
+@container ecomai-conv-table (max-width: 1203px) {
+	.ecomai-table-conversations .ecomai-col-messages { display: none; }
+}
+@container ecomai-conv-table (max-width: 1119px) {
+	.ecomai-table-conversations .ecomai-col-sentiment { display: none; }
+}
+@container ecomai-conv-table (max-width: 999px) {
+	.ecomai-table-conversations .ecomai-col-tags { display: none; }
+}
+@container ecomai-conv-table (max-width: 859px) {
+	.ecomai-table-conversations .ecomai-col-handler { display: none; }
+}
+@container ecomai-conv-table (max-width: 729px) {
+	.ecomai-table-conversations .ecomai-col-rating { display: none; }
+}
+
+/* Narrow (phones, small windows): each conversation is a two-line card.
+     [ ] Customer name / e-mail          [v] [x]
+         Status badge         Started date            */
+@container ecomai-conv-table (max-width: 629px) {
+	.ecomai-table-conversations,
+	.ecomai-table-conversations thead,
+	.ecomai-table-conversations tbody {
+		display: block;
+		width: 100%;
+	}
+	.ecomai-table-conversations thead tr {
+		display: flex;
+		align-items: center;
+	}
+	.ecomai-table-conversations thead th { display: none; }
+	.ecomai-table-conversations thead th.ecomai-col-check {
+		display: block;
+		width: auto;
+		border-bottom: 0;
+	}
+	.ecomai-table-conversations tr.ecomai-conv-row {
+		display: grid;
+		grid-template-columns: auto minmax(0, 1fr) auto;
+		grid-template-areas:
+			"check user    actions"
+			"check status  started";
+		align-items: center;
+		column-gap: 10px;
+		row-gap: 4px;
+		padding: 12px 14px;
+		border-bottom: 1px solid var(--ecomai-gray-100, #f3f4f6);
+	}
+	.ecomai-table-conversations tr.ecomai-conv-row > td {
+		display: none;
+		padding: 0;
+		border: 0;
+		width: auto;
+		min-width: 0;
+		background: transparent;
+	}
+	.ecomai-table-conversations tr.ecomai-conv-row > td.ecomai-col-check,
+	.ecomai-table-conversations tr.ecomai-conv-row > td.ecomai-col-user,
+	.ecomai-table-conversations tr.ecomai-conv-row > td.ecomai-col-status,
+	.ecomai-table-conversations tr.ecomai-conv-row > td.ecomai-col-started,
+	.ecomai-table-conversations tr.ecomai-conv-row > td.ecomai-col-actions {
+		display: block;
+	}
+	.ecomai-table-conversations td.ecomai-col-check   { grid-area: check; align-self: start; padding-top: 2px; }
+	.ecomai-table-conversations td.ecomai-col-user    { grid-area: user; }
+	.ecomai-table-conversations td.ecomai-col-status  { grid-area: status; }
+	.ecomai-table-conversations td.ecomai-col-started { grid-area: started; text-align: right; }
+	.ecomai-table-conversations td.ecomai-col-actions {
+		grid-area: actions;
+		display: flex;
+		gap: 6px;
+		justify-content: flex-end;
+	}
+	.ecomai-table-conversations td.ecomai-col-user strong { font-weight: 600 !important; font-size: 13px !important; }
+	.ecomai-table-conversations td.ecomai-col-actions .ecomai-btn-xs {
+		min-width: 44px;
+		height: 44px;
+		padding: 0;
+		justify-content: center;
+	}
+	.ecomai-table-conversations tr.ecomai-conv-row.ecomai-conv-row--open { background: rgba(99, 102, 241, 0.07); }
+	.ecomai-table-conversations .ecomai-conv-row.ecomai-conv-row--open td,
+	.ecomai-table-conversations tbody tr.ecomai-conv-row:hover td { background: transparent; }
+	.ecomai-table-conversations tbody tr.ecomai-conv-row:hover { background: var(--ecomai-gray-50, #f9fafb); }
+	.ecomai-table-conversations tr.ecomai-conv-detail-row:not(.ecomai-hidden),
+	.ecomai-table-conversations tr.ecomai-conv-detail-row:not(.ecomai-hidden) > td {
+		display: block;
+		width: 100%;
+	}
+	.ecomai-table-conversations tr:not(.ecomai-conv-row):not(.ecomai-conv-detail-row) > td.ecomai-empty-row { display: block; }
+}
+
+/* Expanded conversation: long URLs, e-mails and JSON wrap instead of
+   pushing the thread wider than the card. */
+.ecomai-conv-detail-wrapper,
+.ecomai-conv-thread {
+	min-width: 0;
+	max-width: 100%;
+	overflow-wrap: anywhere;
+}
+.ecomai-conv-thread { overflow-x: hidden; }
+.ecomai-thread-msg,
+.ecomai-thread-content { min-width: 0; max-width: 100%; }
+.ecomai-thread-content { flex: 0 1 auto; }
+.ecomai-thread-bubble {
+	max-width: 100%;
+	overflow-wrap: anywhere;
+	word-break: normal;
+}
+.ecomai-conv-detail-wrapper pre,
+.ecomai-conv-detail-wrapper code {
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+}
+.ecomai-conv-detail-wrapper img,
+.ecomai-conv-detail-wrapper video { max-width: 100%; height: auto; }
+
+/* ----- Custom-tag filter (v2.5.6) -----------------------------------
+   The tag filter group now contains both a <select> and a text input
+   for "Custom…" values (tags that are not in the built-in list).
+   The text input is only visible when the select is on "Custom…".
+*/
+.ecomai-filter-group--tag {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+}
+.ecomai-tag-custom-input {
+	min-width: 160px;
+	max-width: 220px;
+	height: 32px;
+	padding: 4px 10px;
+	font-size: 13px;
+	border: 1px solid var(--ecomai-gray-300, #d1d5db);
+	border-radius: 6px;
+	background: #fff;
+	color: var(--ecomai-text, #1f2937);
+	transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.ecomai-tag-custom-input:focus {
+	outline: none;
+	border-color: var(--ecomai-primary, #6366f1);
+	box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+}
+.ecomai-tag-custom-input.ecomai-hidden {
+	display: none;
+}
+/* Dark-mode parity */
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-tag-custom-input {
+	background: #1f2937;
+	border-color: #374151;
+	color: #e5e7eb;
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-tag-custom-input:focus {
+	border-color: var(--ecomai-primary, #818cf8);
+	box-shadow: 0 0 0 3px rgba(129, 140, 248, 0.2);
+}
+@media (max-width: 640px) {
+	.ecomai-tag-custom-input { min-width: 120px; max-width: 160px; font-size: 12px; }
+}
+
+/* ============================================================
+   Filters card (collapsible) +
+   active-filter chip strip + grouped sections inside the filters card.
+
+   Visual identity matches the .ecomai-card--collapsible pattern used
+   by the Knowledge Base page. Header reads as a clear
+   click target; body reveals in-place with the chevron rotating.
+   ============================================================ */
+
+/* Collapsible card — header behaves like a clickable bar.
+   Reuses the standard .ecomai-card / .ecomai-card-header styling but
+   adds chevron rotation + click-anywhere-on-header behavior. */
+.ecomai-conv-filters-card { transition: box-shadow 0.15s ease; }
+.ecomai-conv-filters-header {
+	cursor: pointer;
+	user-select: none;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	padding: 12px 16px;
+}
+.ecomai-conv-filters-header:hover { background: rgba( 99, 102, 241, 0.04 ); }
+.ecomai-conv-filters-header:focus-visible {
+	outline: 2px solid var( --ecomai-primary, #6366f1 );
+	outline-offset: -2px;
+}
+.ecomai-conv-filters-title {
+	margin: 0;
+	font-size: 14px;
+	font-weight: 600;
+	color: var( --ecomai-text, #111827 );
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	flex: 1;
+	min-width: 0;
+}
+.ecomai-conv-filters-icon {
+	font-size: 16px;
+	opacity: 0.85;
+	flex-shrink: 0;
+}
+.ecomai-conv-filters-badge {
+	display: inline-flex;
+	align-items: center;
+	padding: 2px 8px;
+	font-size: 11px;
+	font-weight: 600;
+	background: rgba( 99, 102, 241, 0.12 );
+	color: #4338ca;
+	border-radius: 999px;
+	letter-spacing: 0.2px;
+}
+/* Chevron rotates when card is expanded (collapsed → no rotation). */
+.ecomai-conv-filters-card .ecomai-collapse-chevron {
+	transition: transform 0.2s ease;
+	color: var( --ecomai-text-muted, #6b7280 );
+	flex-shrink: 0;
+}
+.ecomai-conv-filters-card:not(.ecomai-collapsed) .ecomai-collapse-chevron {
+	transform: rotate(180deg);
+}
+/* Body collapse — display:none when collapsed.
+   .ecomai-collapsed is set on the card, body is its child. */
+.ecomai-conv-filters-card.ecomai-collapsed .ecomai-conv-filters-body { display: none; }
+.ecomai-conv-filters-body { padding: 4px 0 0 0; }
+
+/* Form grid inside the body — search row first, then 4 grouped sections. */
+.ecomai-conv-filters-form { padding: 16px 20px 20px; }
+.ecomai-conv-card-search { margin-bottom: 16px; }
+.ecomai-conv-card-search .ecomai-input { width: 100%; max-width: 600px; }
+
+.ecomai-conv-card-section {
+	display: grid;
+	grid-template-columns: 130px 1fr;
+	gap: 12px;
+	padding: 12px 0;
+	border-top: 1px solid var( --ecomai-border, #e5e7eb );
+}
+.ecomai-conv-card-section:first-of-type { border-top: 0; padding-top: 4px; }
+.ecomai-conv-card-section-label {
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: 0.6px;
+	text-transform: uppercase;
+	color: var( --ecomai-text-muted, #6b7280 );
+	padding-top: 8px;
+}
+.ecomai-conv-card-section-fields {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	align-items: flex-end;
+}
+.ecomai-conv-card-field {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	min-width: 140px;
+}
+.ecomai-conv-card-field-label {
+	font-size: 11px;
+	font-weight: 500;
+	color: var( --ecomai-text-muted, #6b7280 );
+}
+.ecomai-conv-card-field .ecomai-select,
+.ecomai-conv-card-field .ecomai-input { min-width: 140px; }
+
+/* Footer actions row — Reset on the left, Apply on the right. */
+.ecomai-conv-card-actions {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin-top: 16px;
+	padding-top: 14px;
+	border-top: 1px solid var( --ecomai-border, #e5e7eb );
+}
+.ecomai-conv-card-actions-spacer { flex: 1; }
+
+/* Active-filter chip strip — only visible when the filters card is collapsed AND
+   filters are active. One chip per active filter, removable via ✕. */
+.ecomai-conv-active-strip {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px;
+	padding: 8px 12px;
+	margin-bottom: 12px;
+	background: rgba( 99, 102, 241, 0.04 );
+	border: 1px solid rgba( 99, 102, 241, 0.15 );
+	border-radius: 8px;
+	font-size: 12px;
+}
+.ecomai-conv-active-strip[hidden] { display: none !important; }
+.ecomai-conv-active-strip-label {
+	font-weight: 600;
+	color: var( --ecomai-text-muted, #6b7280 );
+	margin-right: 4px;
+	font-size: 11px;
+	text-transform: uppercase;
+	letter-spacing: 0.4px;
+}
+.ecomai-conv-active-chip {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 3px 4px 3px 10px;
+	background: #fff;
+	border: 1px solid var( --ecomai-border, #e5e7eb );
+	border-radius: 999px;
+	font-size: 12px;
+	color: var( --ecomai-text, #1f2937 );
+}
+.ecomai-conv-active-chip-key {
+	color: var( --ecomai-text-muted, #6b7280 );
+	font-weight: 500;
+}
+.ecomai-conv-active-chip-val {
+	font-weight: 600;
+	color: var( --ecomai-text, #111827 );
+}
+.ecomai-conv-active-chip-x {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 18px;
+	height: 18px;
+	border-radius: 50%;
+	background: rgba( 0, 0, 0, 0.05 );
+	color: var( --ecomai-text-muted, #6b7280 );
+	font-size: 11px;
+	text-decoration: none;
+	transition: background 0.15s, color 0.15s;
+}
+.ecomai-conv-active-chip-x:hover {
+	background: rgba( 239, 68, 68, 0.15 );
+	color: #b91c1c;
+}
+.ecomai-conv-active-strip-clear {
+	margin-left: auto;
+	font-size: 11px;
+	color: var( --ecomai-text-muted, #6b7280 );
+	text-decoration: none;
+	font-weight: 500;
+}
+.ecomai-conv-active-strip-clear:hover {
+	color: var( --ecomai-primary, #6366f1 );
+	text-decoration: underline;
+}
+
+/* Custom-tag-shortcut chip — same visual as preset chips but renders
+   as a button (not link) so we can wire it to open the filters card + focus
+   the Custom tag input. */
+.ecomai-conv-custom-tag-shortcut {
+	cursor: pointer;
+	border-style: dashed;
+	background: transparent;
+	font-family: inherit;
+	font-size: inherit;
+}
+
+/* Dark-mode parity for v2.8.38 additions. */
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-conv-filters-header:hover { background: rgba( 129, 140, 248, 0.08 ); }
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-conv-filters-title { color: #e5e7eb; }
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-conv-filters-badge {
+	background: rgba( 129, 140, 248, 0.18 );
+	color: #c7d2fe;
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-conv-filters-card .ecomai-collapse-chevron { color: #9ca3af; }
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-conv-card-section { border-top-color: #374151; }
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-conv-card-section-label { color: #9ca3af; }
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-conv-card-field-label { color: #9ca3af; }
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-conv-card-actions { border-top-color: #374151; }
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-conv-active-strip {
+	background: rgba( 129, 140, 248, 0.06 );
+	border-color: rgba( 129, 140, 248, 0.25 );
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-conv-active-chip {
+	background: #1f2937;
+	border-color: #374151;
+	color: #e5e7eb;
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-conv-active-chip-key { color: #9ca3af; }
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-conv-active-chip-val { color: #f3f4f6; }
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-conv-active-chip-x {
+	background: rgba( 255, 255, 255, 0.05 );
+	color: #9ca3af;
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-conv-active-chip-x:hover {
+	background: rgba( 239, 68, 68, 0.25 );
+	color: #fca5a5;
+}
+
+/* Mobile — at <600px, filter sections stack into single column. */
+@media (max-width: 600px) {
+	.ecomai-conv-card-section { grid-template-columns: 1fr; }
+	.ecomai-conv-card-section-label { padding-top: 0; }
+	.ecomai-conv-card-field { min-width: 100%; }
+	.ecomai-conv-card-field .ecomai-select,
+	.ecomai-conv-card-field .ecomai-input { min-width: 100%; width: 100%; }
+}
+
+/* First words of a guest's conversation, under "Guest": one line, cut when long. */
+.ecomai-conv-first-words { display: inline-block; max-width: 240px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: bottom; font-style: italic; }

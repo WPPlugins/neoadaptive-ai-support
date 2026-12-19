@@ -1,0 +1,5634 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: NeoAdaptive AI Support for WooCommerce 2.10.21\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-05-16 13:08+0200\n"
+"PO-Revision-Date: 2026-12-01 16:19\n"
+"Last-Translator: NeoAdaptive AI Support\n"
+"Language-Team: Dutch\n"
+"Language: nl_NL\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Domain: neoadaptive-ai-support\n"
+"X-Generator: Poedit 3.9\n"
+
+#, php-format
+msgid "%s chat assistant"
+msgstr "%s-chatassistent"
+
+#, php-format
+msgid "Open %s chat"
+msgstr "%s-chat openen"
+
+msgid "Online"
+msgstr "Online"
+
+msgid "Instant AI response"
+msgstr "Direct antwoord van de AI"
+
+msgid "Mute notifications"
+msgstr "Meldingen dempen"
+
+msgid "Email me this conversation"
+msgstr "Dit gesprek naar mij e-mailen"
+
+msgid "Minimize chat"
+msgstr "Chat minimaliseren"
+
+msgid "Close chat"
+msgstr "Chat sluiten"
+
+msgid "Conversation"
+msgstr "Gesprek"
+
+msgid "Bot is typing"
+msgstr "Bot is aan het typen"
+
+msgid "Quick replies"
+msgstr "Snelle antwoorden"
+
+msgid "Email address"
+msgstr "E-mailadres"
+
+msgid "Order number"
+msgstr "Bestelnummer"
+
+msgid "Look Up Order"
+msgstr "Bestelling opzoeken"
+
+msgid "Send a message"
+msgstr "Stuur een bericht"
+
+msgid "Type a message…"
+msgstr "Typ een bericht…"
+
+msgid "Chat message"
+msgstr "Chatbericht"
+
+msgid "Send message"
+msgstr "Bericht versturen"
+
+msgid "Clear search"
+msgstr "Zoekopdracht wissen"
+
+msgid "Warranty"
+msgstr "Garantie"
+
+msgid "Send"
+msgstr "Versturen"
+
+msgid "↓ Scroll to Latest"
+msgstr "↓ Naar nieuwste berichten"
+
+msgid "Category"
+msgstr "Categorie"
+
+msgid "the assistant"
+msgstr "de assistent"
+
+msgid "Close"
+msgstr "Sluiten"
+
+msgid "Human support"
+msgstr "Menselijke support"
+
+msgid "Connect with a support agent"
+msgstr "Verbinden met een supportmedewerker"
+
+msgid "Share your details so our team can follow up if you leave the page. {bot_name} will stay here while we connect you."
+msgstr "Deel je gegevens, zodat ons team contact met je kan opnemen als je de pagina verlaat. {bot_name} blijft hier terwijl we je doorverbinden."
+
+msgid "Name"
+msgstr "Naam"
+
+msgid "Email"
+msgstr "E-mail"
+
+msgid "Your name"
+msgstr "Je naam"
+
+msgid "your@email.com"
+msgstr "jouw@email.com"
+
+msgid "I consent to sharing my information for the purpose of this support request."
+msgstr "Ik geef toestemming om mijn gegevens te delen voor dit supportverzoek."
+
+msgid "Cancel"
+msgstr "Annuleren"
+
+msgid "Connect to agent"
+msgstr "Verbinden met medewerker"
+
+msgid "No problem. You can keep chatting with {bot_name}."
+msgstr "Geen probleem. Je kunt gewoon verder chatten met {bot_name}."
+
+msgid "Please enter a valid name (at least 2 characters)."
+msgstr "Vul een geldige naam in (minimaal 2 tekens)."
+
+msgid "Please enter a valid email address."
+msgstr "Vul een geldig e-mailadres in."
+
+msgid "Please confirm you consent to sharing your information."
+msgstr "Bevestig dat je toestemming geeft om je gegevens te delen."
+
+#, php-format
+msgid ""
+"I understand you'd like to speak with a human agent. I've notified our support team and they'll be in touch with you shortly via email.\n"
+"\n"
+"In the meantime, you can also reach us at: %s\n"
+"\n"
+"Thank you for your patience!"
+msgstr ""
+"Ik begrijp dat je een medewerker wilt spreken. Ik heb ons supportteam op de hoogte gebracht en ze nemen binnenkort per e-mail contact met je op.\n"
+"\n"
+"Intussen kun je ons ook bereiken via: %s\n"
+"\n"
+"Bedankt voor je geduld!"
+
+msgid "Connecting..."
+msgstr "Verbinden..."
+
+msgid "Thanks, {name}. We're connecting you to a support agent now."
+msgstr "Bedankt, {name}. We verbinden je nu met een supportmedewerker."
+
+msgid "Error submitting form. Please try again."
+msgstr "Fout bij het versturen van het formulier. Probeer het opnieuw."
+
+msgid "✕ Cancel — return to AI"
+msgstr "✕ Annuleren — terug naar de AI"
+
+msgid "Cancelling…"
+msgstr "Annuleren…"
+
+msgid "↩️ Escalation cancelled — AI is back."
+msgstr "↩️ Escalatie geannuleerd — de AI is terug."
+
+msgid "⚠️ Could not cancel right now. Please try again."
+msgstr "⚠️ Annuleren lukt nu niet. Probeer het opnieuw."
+
+msgid "a support agent"
+msgstr "een supportmedewerker"
+
+msgid "Connected to {agent_name}"
+msgstr "Verbonden met {agent_name}"
+
+msgid "Agent connected"
+msgstr "Medewerker verbonden"
+
+msgid "You are connected to {agent_name}. They will reply here shortly."
+msgstr "Je bent verbonden met {agent_name}. Je krijgt hier zo snel mogelijk antwoord."
+
+msgid "How was your experience?"
+msgstr "Hoe was je ervaring?"
+
+msgid "😞 Poor"
+msgstr "😞 Slecht"
+
+msgid "😐 Fair"
+msgstr "😐 Matig"
+
+msgid "😊 Good"
+msgstr "😊 Goed"
+
+msgid "😀 Great"
+msgstr "😀 Heel goed"
+
+msgid "😍 Excellent"
+msgstr "😍 Uitstekend"
+
+msgid "Thank you for your feedback!"
+msgstr "Bedankt voor je feedback!"
+
+msgid "Minimize"
+msgstr "Minimaliseren"
+
+msgid "Open chat"
+msgstr "Chat openen"
+
+msgid "Unmute notifications"
+msgstr "Meldingen weer aanzetten"
+
+msgid "Delivered"
+msgstr "Afgeleverd"
+
+msgid "Read"
+msgstr "Gelezen"
+
+msgid "I'm having trouble connecting right now. Please try again or contact support."
+msgstr "Ik kan op dit moment geen verbinding maken. Probeer het opnieuw of neem contact op met support."
+
+msgid "Too many messages. Please wait a moment."
+msgstr "Te veel berichten. Wacht even."
+
+msgid "Enter your order email"
+msgstr "Vul het e-mailadres van je bestelling in"
+
+msgid "Enter your order number"
+msgstr "Vul je bestelnummer in"
+
+msgid "— Please share your contact information to connect with an agent —"
+msgstr "— Deel je contactgegevens om met een medewerker te worden verbonden —"
+
+msgid "Please share your contact information"
+msgstr "Deel je contactgegevens"
+
+msgid "Name must be at least 2 characters"
+msgstr "Naam moet minimaal 2 tekens lang zijn"
+
+msgid "Name must be less than 100 characters"
+msgstr "Naam moet korter zijn dan 100 tekens"
+
+msgid "Please consent to sharing your information to continue"
+msgstr "Geef toestemming om je gegevens te delen om verder te gaan"
+
+msgid "— Connecting you to a support agent —"
+msgstr "— We verbinden je met een supportmedewerker —"
+
+msgid "Send a copy of this conversation to:"
+msgstr "Stuur een kopie van dit gesprek naar:"
+
+msgid "I agree to receive this transcript by email."
+msgstr "Ik ga akkoord met het ontvangen van dit transcript per e-mail."
+
+msgid "Transcript sent! Check your inbox."
+msgstr "Transcript verstuurd! Kijk in je inbox."
+
+msgid "Please confirm consent to receive the transcript by email."
+msgstr "Bevestig dat je het transcript per e-mail wilt ontvangen."
+
+msgid "You just requested a transcript. Please wait a few minutes before requesting another one."
+msgstr "Je hebt net een transcript aangevraagd. Wacht een paar minuten voordat je een nieuw transcript aanvraagt."
+
+msgid "There are no messages to send yet."
+msgstr "Er zijn nog geen berichten om te versturen."
+
+msgid "We could not send the email right now. Please try again later."
+msgstr "We konden de e-mail nu niet versturen. Probeer het later opnieuw."
+
+msgid "Skip"
+msgstr "Overslaan"
+
+msgid "Remove"
+msgstr "Verwijderen"
+
+msgid "Network error. Please try again."
+msgstr "Netwerkfout. Probeer het opnieuw."
+
+msgid "Uploading…"
+msgstr "Uploaden…"
+
+msgid "Submit"
+msgstr "Versturen"
+
+msgid "Insufficient permissions"
+msgstr "Onvoldoende rechten"
+
+msgid "Invalid conversation ID"
+msgstr "Ongeldig gespreks-ID"
+
+msgid "You do not have an active session for this conversation"
+msgstr "Je hebt geen actieve sessie voor dit gesprek"
+
+msgid "Conversation not found"
+msgstr "Gesprek niet gevonden"
+
+msgid "Conversation closed"
+msgstr "Gesprek gesloten"
+
+msgid "AI Assistant"
+msgstr "AI-assistent"
+
+msgid "Dashboard"
+msgstr "Dashboard"
+
+msgid "Conversations"
+msgstr "Gesprekken"
+
+msgid "Canned Responses"
+msgstr "Standaardantwoorden"
+
+msgid "Support Bot"
+msgstr "Supportbot"
+
+msgid "Settings"
+msgstr "Instellingen"
+
+msgid "AI Provider"
+msgstr "AI-aanbieder"
+
+msgid "Behavior"
+msgstr "Gedrag"
+
+msgid "Design"
+msgstr "Vormgeving"
+
+msgid "Knowledge Base"
+msgstr "Kennisbank"
+
+msgid "Agent Management"
+msgstr "Medewerkersbeheer"
+
+msgid "Cart Recovery"
+msgstr "Winkelwagenherstel"
+
+msgid "Leads & Emails"
+msgstr "Leads & e-mails"
+
+msgid "A/B Testing"
+msgstr "A/B-tests"
+
+msgid "Flow Builder"
+msgstr "Flow Builder"
+
+msgid "Integrations"
+msgstr "Integraties"
+
+msgid "Docs"
+msgstr "Documentatie"
+
+msgid "Support"
+msgstr "Support"
+
+msgid "Saving..."
+msgstr "Opslaan..."
+
+msgid "Settings saved!"
+msgstr "Instellingen opgeslagen!"
+
+msgid "An error occurred."
+msgstr "Er is een fout opgetreden."
+
+msgid "Connected"
+msgstr "Verbonden"
+
+msgid "Connection failed"
+msgstr "Verbinding mislukt"
+
+msgid "Cache cleared!"
+msgstr "Cache geleegd!"
+
+msgid "Copy URL"
+msgstr "URL kopiëren"
+
+msgid "Network error."
+msgstr "Netwerkfout."
+
+msgid "Switch to dark mode"
+msgstr "Overschakelen naar donkere modus"
+
+msgid "Switch to light mode"
+msgstr "Overschakelen naar lichte modus"
+
+msgid "Conversation Insights"
+msgstr "Gespreksinzichten"
+
+msgid "You do not have permission to access this page."
+msgstr "Je hebt geen toestemming om deze pagina te bekijken."
+
+msgid "Toggle Menu"
+msgstr "Menu in-/uitklappen"
+
+msgid "Back to WordPress"
+msgstr "Terug naar WordPress"
+
+msgid "Overview"
+msgstr "Overzicht"
+
+msgid "Inbox"
+msgstr "Inbox"
+
+msgid "Automations"
+msgstr "Automatiseringen"
+
+msgid "Knowledge"
+msgstr "Kennis"
+
+msgid "Configure Now"
+msgstr "Nu instellen"
+
+msgid "Permission denied."
+msgstr "Toegang geweigerd."
+
+msgid "Settings saved successfully!"
+msgstr "Instellingen opgeslagen!"
+
+msgid "Invalid trend color. Each color must be a 6-digit hex value (e.g. #6366f1)."
+msgstr "Ongeldige trendkleur. Elke kleur moet een hexwaarde van 6 tekens zijn (bijv. #6366f1)."
+
+msgid "Each heatmap scale must have exactly 5 colors."
+msgstr "Elke heatmapschaal moet precies 5 kleuren hebben."
+
+msgid "Invalid heatmap color. Each color must be a 6-digit hex value."
+msgstr "Ongeldige heatmapkleur. Elke kleur moet een hexwaarde van 6 tekens zijn."
+
+msgid "Chart colors saved successfully!"
+msgstr "Grafiekkleuren opgeslagen!"
+
+msgid "Invalid provider."
+msgstr "Ongeldige aanbieder."
+
+msgid "API key cannot be empty."
+msgstr "API-sleutel mag niet leeg zijn."
+
+msgid "API key saved!"
+msgstr "API-sleutel opgeslagen!"
+
+#, php-format
+msgid "Invalid provider: %s"
+msgstr "Ongeldige aanbieder: %s"
+
+msgid "ago"
+msgstr "geleden"
+
+msgid "Provider is required."
+msgstr "Aanbieder is verplicht."
+
+msgid "(no user messages yet)"
+msgstr "(nog geen berichten van gebruikers)"
+
+msgid "Please enter a question."
+msgstr "Vul een vraag in."
+
+msgid "AI provider is not configured."
+msgstr "Er is geen AI-aanbieder ingesteld."
+
+#, php-format
+msgid "AI provider returned an error: %s"
+msgstr "De AI-aanbieder gaf een fout: %s"
+
+msgid "Cache cleared successfully!"
+msgstr "Cache geleegd!"
+
+msgid "A title is required."
+msgstr "Een titel is verplicht."
+
+msgid "Draft snippet created. Edit it to fill in the answer."
+msgstr "Conceptfragment aangemaakt. Bewerk het om het antwoord in te vullen."
+
+msgid "Invalid gap signature."
+msgstr "Ongeldige hiaatsignatuur."
+
+msgid "Gap dismissed."
+msgstr "Hiaat genegeerd."
+
+msgid "Site Content Sync is disabled. Toggle it on first."
+msgstr "Synchronisatie van site-inhoud is uitgeschakeld. Schakel deze eerst in."
+
+#, php-format
+msgid "Synced %1$d pages — %2$d inline, %3$d link, %4$d errors, %5$d removed."
+msgstr "%1$d pagina's gesynchroniseerd — %2$d volledig, %3$d als link, %4$d fouten, %5$d verwijderd."
+
+msgid "Invalid page ID."
+msgstr "Ongeldig pagina-ID."
+
+#, php-format
+msgid "\"%1$s\" refreshed — %2$s chars (%3$s mode)."
+msgstr "\"%1$s\" vernieuwd — %2$s tekens (modus %3$s)."
+
+msgid "Page not found."
+msgstr "Pagina niet gevonden."
+
+msgid "Could not set mode (page not found or invalid mode value)."
+msgstr "Kan de modus niet instellen (pagina niet gevonden of ongeldige moduswaarde)."
+
+msgid "Site Content Sync settings saved."
+msgstr "Instellingen voor synchronisatie van site-inhoud opgeslagen."
+
+msgid "No file uploaded."
+msgstr "Geen bestand geüpload."
+
+msgid "File too large. Maximum size is 5MB."
+msgstr "Bestand te groot. De maximale grootte is 5 MB."
+
+msgid "File upload failed."
+msgstr "Uploaden van bestand mislukt."
+
+msgid "Snippet updated!"
+msgstr "Fragment bijgewerkt!"
+
+msgid "Snippet added!"
+msgstr "Fragment toegevoegd!"
+
+msgid "Snippet deleted."
+msgstr "Fragment verwijderd."
+
+msgid "Invalid snippet ID."
+msgstr "Ongeldig fragment-ID."
+
+msgid "Snippet not found."
+msgstr "Fragment niet gevonden."
+
+msgid "KB templates registry unavailable."
+msgstr "Register met kennisbanksjablonen niet beschikbaar."
+
+msgid "All starter snippets are already installed. Use \"Restore default snippets\" to reset."
+msgstr "Alle startfragmenten zijn al geïnstalleerd. Gebruik \"Standaardfragmenten herstellen\" om ze terug te zetten."
+
+msgid "No starter snippets available to install."
+msgstr "Geen startfragmenten beschikbaar om te installeren."
+
+msgid "Document deleted."
+msgstr "Document verwijderd."
+
+msgid "Conversation deleted."
+msgstr "Gesprek verwijderd."
+
+msgid "Could not delete conversation."
+msgstr "Kan het gesprek niet verwijderen."
+
+msgid "No items selected."
+msgstr "Geen items geselecteerd."
+
+msgid "Unknown action."
+msgstr "Onbekende actie."
+
+msgid "Conversation not found."
+msgstr "Gesprek niet gevonden."
+
+msgid "Unknown"
+msgstr "Onbekend"
+
+#, php-format
+msgid "Error: %s"
+msgstr "Fout: %s"
+
+msgid "Agent session resumed"
+msgstr "Medewerkerssessie hervat"
+
+msgid "Conversation already being handled by another agent"
+msgstr "Gesprek wordt al behandeld door een andere medewerker"
+
+msgid "Failed to create agent session"
+msgstr "Medewerkerssessie aanmaken mislukt"
+
+#, php-format
+msgid "You have been connected with %s from our support team. They will assist you shortly."
+msgstr "Je bent verbonden met %s van ons supportteam. Je wordt zo geholpen."
+
+msgid "Agent session created"
+msgstr "Medewerkerssessie aangemaakt"
+
+msgid "Invalid parameters"
+msgstr "Ongeldige parameters"
+
+msgid "Failed to save message"
+msgstr "Bericht opslaan mislukt"
+
+msgid "Message sent"
+msgstr "Bericht verzonden"
+
+msgid ""
+"This conversation has been closed by the agent. Thank you for your inquiry!\n"
+"Our AI assistant is ready to help with new questions.\n"
+"\n"
+"✅ Don't forget to rate your experience. It will help us to give you a better service. 😊"
+msgstr ""
+"Dit gesprek is gesloten door de medewerker. Bedankt voor je vraag!\n"
+"Onze AI-assistent staat klaar om je te helpen met nieuwe vragen.\n"
+"\n"
+"✅ Vergeet niet je ervaring te beoordelen. Zo kunnen we je nog beter helpen. 😊"
+
+msgid "Handed back to bot"
+msgstr "Teruggegeven aan de bot"
+
+msgid "Conversation object not initialized"
+msgstr "Gespreksobject niet geïnitialiseerd"
+
+msgid "Block user method not available"
+msgstr "Methode om gebruikers te blokkeren niet beschikbaar"
+
+msgid "Failed to block user"
+msgstr "Gebruiker blokkeren mislukt"
+
+#, php-format
+msgid "User blocked successfully (Reason: %s)"
+msgstr "Gebruiker geblokkeerd (reden: %s)"
+
+msgid "Guest"
+msgstr "Gast"
+
+msgid "No conversations found."
+msgstr "Geen gesprekken gevonden."
+
+msgid "Ordered"
+msgstr "Besteld"
+
+msgid "This conversation has at least one attributed order. Click to filter to all conversations with orders."
+msgstr "Aan dit gesprek is minstens één bestelling toegeschreven. Klik om te filteren op alle gesprekken met bestellingen."
+
+msgid "Invalid session ID"
+msgstr "Ongeldig sessie-ID"
+
+msgid "Failed to update typing status"
+msgstr "Typstatus bijwerken mislukt"
+
+msgid "Invalid ID"
+msgstr "Ongeldig ID"
+
+msgid "Response not found"
+msgstr "Antwoord niet gevonden"
+
+msgid "Title and content are required"
+msgstr "Titel en inhoud zijn verplicht"
+
+msgid "Canned response created"
+msgstr "Standaardantwoord aangemaakt"
+
+msgid "Failed to create canned response"
+msgstr "Standaardantwoord aanmaken mislukt"
+
+msgid "Agent welcome"
+msgstr "Welkom door medewerker"
+
+msgid "Agent Essentials"
+msgstr "Basis voor medewerkers"
+
+msgid "Hi {user_name}, thanks for reaching out. I'm {agent_name}, and I'll be helping you from here. I've got your conversation open, so give me a moment to review the details."
+msgstr "Hoi {user_name}, bedankt voor je bericht. Ik ben {agent_name} en ik help je vanaf hier verder. Ik heb je gesprek voor me, dus geef me even om de details door te nemen."
+
+msgid "Thank you and wrap-up"
+msgstr "Bedanken en afronden"
+
+msgid "Thanks for chatting with us, {user_name}. I'm glad I could help today. If anything else comes up, just reply here or start a new chat and we'll pick it up from there."
+msgstr "Bedankt voor het chatten, {user_name}. Fijn dat ik je vandaag kon helpen. Heb je nog iets? Reageer dan gewoon hier of start een nieuwe chat, dan pakken we het daar weer op."
+
+msgid "Checking the details"
+msgstr "Details controleren"
+
+msgid "I'm checking that for you now, {user_name}. I'd rather verify the details than guess, so please give me a minute and I'll come back with the clearest answer."
+msgstr "Ik zoek het nu voor je uit, {user_name}. Ik controleer de details liever dan dat ik ga gokken, dus geef me even een minuutje, dan kom ik terug met een duidelijk antwoord."
+
+msgid "Starter responses are already installed."
+msgstr "Startantwoorden zijn al geïnstalleerd."
+
+msgid "ID, title and content are required"
+msgstr "ID, titel en inhoud zijn verplicht"
+
+msgid "Canned response updated"
+msgstr "Standaardantwoord bijgewerkt"
+
+msgid "Failed to update canned response"
+msgstr "Standaardantwoord bijwerken mislukt"
+
+msgid "Failed to update"
+msgstr "Bijwerken mislukt"
+
+msgid "Category required"
+msgstr "Categorie verplicht"
+
+msgid "Failed to delete category"
+msgstr "Categorie verwijderen mislukt"
+
+msgid "Canned response deleted"
+msgstr "Standaardantwoord verwijderd"
+
+msgid "Failed to delete canned response"
+msgstr "Standaardantwoord verwijderen mislukt"
+
+msgid "No order data provided"
+msgstr "Geen volgordegegevens opgegeven"
+
+msgid "Order saved"
+msgstr "Volgorde opgeslagen"
+
+msgid "Unauthorized"
+msgstr "Niet geautoriseerd"
+
+msgid "Please use a permanent email address — disposable / throwaway email services aren't accepted."
+msgstr "Gebruik een vast e-mailadres — wegwerp-e-mailadressen worden niet geaccepteerd."
+
+msgid "That email domain doesn't appear to accept email. Please check the spelling and try again."
+msgstr "Dat e-maildomein lijkt geen e-mail te accepteren. Controleer de spelling en probeer het opnieuw."
+
+msgid "Every 5 minutes"
+msgstr "Elke 5 minuten"
+
+msgid "Messages"
+msgstr "Berichten"
+
+msgid "Escalations"
+msgstr "Escalaties"
+
+msgid "Agent Performance"
+msgstr "Medewerkersprestaties"
+
+msgid "Your session has expired. Please refresh the page to continue chatting."
+msgstr "Je sessie is verlopen. Vernieuw de pagina om verder te chatten."
+
+msgid "Message cannot be empty."
+msgstr "Bericht mag niet leeg zijn."
+
+msgid "You have been blocked from using this service. Please contact support if you believe this is an error."
+msgstr "Je bent geblokkeerd voor deze service. Neem contact op met support als je denkt dat dit een fout is."
+
+msgid "Order lookup is disabled."
+msgstr "Bestellingen opzoeken is uitgeschakeld."
+
+msgid "Email and order ID are required."
+msgstr "E-mailadres en bestelnummer zijn verplicht."
+
+msgid "Session ID is required."
+msgstr "Sessie-ID is verplicht."
+
+msgid "Name is required and must be at least 2 characters."
+msgstr "Naam is verplicht en moet minimaal 2 tekens lang zijn."
+
+msgid "Contact update method not available."
+msgstr "Methode om contactgegevens bij te werken niet beschikbaar."
+
+msgid "Thank you for your information."
+msgstr "Bedankt voor je gegevens."
+
+msgid "Could not save contact information. Please try again."
+msgstr "Kan je contactgegevens niet opslaan. Probeer het opnieuw."
+
+msgid "Rating must be between 1 and 5."
+msgstr "Beoordeling moet tussen 1 en 5 liggen."
+
+msgid "Failed to save satisfaction rating."
+msgstr "Tevredenheidsbeoordeling opslaan mislukt."
+
+msgid "Conversation escalated to support team."
+msgstr "Gesprek geëscaleerd naar het supportteam."
+
+msgid "Failed to mark conversation as escalated."
+msgstr "Gesprek markeren als geëscaleerd mislukt."
+
+msgid "NeoAdaptive AI Support"
+msgstr "NeoAdaptive AI Support"
+
+msgid "WooCommerce is not active."
+msgstr "WooCommerce is niet actief."
+
+msgid "Missing session ID."
+msgstr "Sessie-ID ontbreekt."
+
+msgid "Tags updated."
+msgstr "Labels bijgewerkt."
+
+msgid "Failed to update tags."
+msgstr "Labels bijwerken mislukt."
+
+msgid "Missing required fields."
+msgstr "Verplichte velden ontbreken."
+
+msgid "Sentiment updated."
+msgstr "Sentiment bijgewerkt."
+
+msgid "Site:"
+msgstr "Site:"
+
+msgid "Escalation system not initialized."
+msgstr "Escalatiesysteem niet geïnitialiseerd."
+
+msgid "Test Customer"
+msgstr "Testklant"
+
+msgid "Hello, I need help with my recent order."
+msgstr "Hallo, ik heb hulp nodig met mijn recente bestelling."
+
+msgid "Of course! Could you share your order number so I can look it up?"
+msgstr "Natuurlijk! Kun je je bestelnummer delen, zodat ik het kan opzoeken?"
+
+msgid "I would rather speak to a human agent, please."
+msgstr "Ik spreek liever een medewerker."
+
+#, php-format
+msgid "Email (%s)"
+msgstr "E-mail (%s)"
+
+#, php-format
+msgid "Sent: %s"
+msgstr "Verzonden: %s"
+
+#, php-format
+msgid "Failed: %s"
+msgstr "Mislukt: %s"
+
+msgid "Sample Product"
+msgstr "Voorbeeldproduct"
+
+msgid "Settings saved."
+msgstr "Instellingen opgeslagen."
+
+msgid "AI Assistant — Live Inbox"
+msgstr "AI-assistent — Live inbox"
+
+msgid "AI Assistant — Today at a Glance"
+msgstr "AI-assistent — Vandaag in één oogopslag"
+
+msgid "Offline"
+msgstr "Offline"
+
+msgid "Inbox zero — no conversations need you right now."
+msgstr "Inbox leeg — er zijn op dit moment geen gesprekken die jou nodig hebben."
+
+msgid "Open full Inbox →"
+msgstr "Volledige inbox openen →"
+
+#, php-format
+msgid "wait %s"
+msgstr "wacht %s"
+
+msgid "Take over"
+msgstr "Overnemen"
+
+#, php-format
+msgid "waiting %s"
+msgstr "wacht %s"
+
+msgid "in progress"
+msgstr "bezig"
+
+msgid "Continue"
+msgstr "Doorgaan"
+
+msgid "My stats today"
+msgstr "Mijn statistieken vandaag"
+
+msgid "Avg response"
+msgstr "Gem. reactietijd"
+
+msgid "Satisfaction"
+msgstr "Tevredenheid"
+
+msgid "Chat revenue"
+msgstr "Omzet via chat"
+
+msgid "Your last 7 days"
+msgstr "Je laatste 7 dagen"
+
+msgid "Anonymous"
+msgstr "Anoniem"
+
+msgid "first reply"
+msgstr "eerste reactie"
+
+msgid "no replies yet"
+msgstr "nog geen reacties"
+
+msgid "No ratings yet today"
+msgstr "Vandaag nog geen beoordelingen"
+
+msgid "No orders yet"
+msgstr "Nog geen bestellingen"
+
+msgid "(no messages)"
+msgstr "(geen berichten)"
+
+msgid "just now"
+msgstr "zojuist"
+
+msgid "Title and content are required."
+msgstr "Titel en inhoud zijn verplicht."
+
+msgid "Only published pages can be synced."
+msgstr "Alleen gepubliceerde pagina's kunnen worden gesynchroniseerd."
+
+msgid "WooCommerce products are already synced via the Product Catalog and should not be synced here."
+msgstr "WooCommerce-producten worden al gesynchroniseerd via de productcatalogus en moeten hier niet worden gesynchroniseerd."
+
+#, php-format
+msgid "Maximum of %d site pages reached."
+msgstr "Maximum van %d sitepagina's bereikt."
+
+msgid "Document not found."
+msgstr "Document niet gevonden."
+
+msgid "File not found."
+msgstr "Bestand niet gevonden."
+
+#, php-format
+msgid "Unsupported file type: %s"
+msgstr "Niet-ondersteund bestandstype: %s"
+
+msgid "Could not read PDF file."
+msgstr "Kan het pdf-bestand niet lezen."
+
+msgid "ZipArchive extension is required to parse DOCX files."
+msgstr "De ZipArchive-extensie is nodig om DOCX-bestanden te verwerken."
+
+msgid "Could not open DOCX file."
+msgstr "Kan het DOCX-bestand niet openen."
+
+msgid "Invalid DOCX file structure."
+msgstr "Ongeldige structuur van het DOCX-bestand."
+
+msgid "Could not read DOCX content."
+msgstr "Kan de inhoud van het DOCX-bestand niet lezen."
+
+msgid "Untitled topic"
+msgstr "Onderwerp zonder titel"
+
+msgid "Hi! How can I help?"
+msgstr "Hoi! Waarmee kan ik helpen?"
+
+msgid "Invalid nonce."
+msgstr "Ongeldige nonce."
+
+msgid "Welcome Message"
+msgstr "Welkomstbericht"
+
+msgid "System Prompt"
+msgstr "Systeemprompt"
+
+msgid "Personality / Tone"
+msgstr "Persoonlijkheid / toon"
+
+msgid "Customer Information"
+msgstr "Klantgegevens"
+
+msgid "Name:"
+msgstr "Naam:"
+
+msgid "Email:"
+msgstr "E-mail:"
+
+msgid "Phone:"
+msgstr "Telefoon:"
+
+msgid "Session ID:"
+msgstr "Sessie-ID:"
+
+msgid "Time:"
+msgstr "Tijd:"
+
+msgid "Open Conversation"
+msgstr "Gesprek openen"
+
+msgid "Agent"
+msgstr "Medewerker"
+
+msgid "Session ID"
+msgstr "Sessie-ID"
+
+msgid "Started At"
+msgstr "Gestart op"
+
+msgid "Status"
+msgstr "Status"
+
+#, php-format
+msgid "Message %1$d (%2$s)"
+msgstr "Bericht %1$d (%2$s)"
+
+msgid "AI Chatbot Conversations"
+msgstr "AI-chatbotgesprekken"
+
+#, php-format
+msgid "Frustrated conversations up %1$.1f%% vs previous period (%2$.1f%% → %3$.1f%%)"
+msgstr "Gefrustreerde gesprekken %1$.1f%% gestegen ten opzichte van de vorige periode (%2$.1f%% → %3$.1f%%)"
+
+#, php-format
+msgid "Frustrated conversations down %1$.1f%% vs previous period (%2$.1f%% → %3$.1f%%)"
+msgstr "Gefrustreerde gesprekken %1$.1f%% gedaald ten opzichte van de vorige periode (%2$.1f%% → %3$.1f%%)"
+
+#, php-format
+msgid "Positive sentiment up %.1f%% — customers are happier!"
+msgstr "Positief sentiment %.1f%% gestegen — klanten zijn tevredener!"
+
+#, php-format
+msgid "Positive sentiment down %.1f%% vs previous period"
+msgstr "Positief sentiment %.1f%% gedaald ten opzichte van de vorige periode"
+
+#, php-format
+msgid "\"%1$s\" conversations up %2$d%% vs previous period (%3$d → %4$d)"
+msgstr "Gesprekken over \"%1$s\" %2$d%% gestegen ten opzichte van de vorige periode (%3$d → %4$d)"
+
+#, php-format
+msgid "\"%1$s\" is a new trending topic with %2$d conversations"
+msgstr "\"%1$s\" is een nieuw trending onderwerp met %2$d gesprekken"
+
+#, php-format
+msgid "%1$d%% of \"%2$s\" conversations have negative/frustrated sentiment — needs attention"
+msgstr "%1$d%% van de gesprekken over \"%2$s\" heeft een negatief/gefrustreerd sentiment — aandacht nodig"
+
+#, php-format
+msgid "Escalation rate is %.1f%% — consider updating knowledge base or adjusting bot responses"
+msgstr "Het escalatiepercentage is %.1f%% — overweeg de kennisbank bij te werken of de antwoorden van de bot aan te passen"
+
+#, php-format
+msgid "AI resolution rate is %.1f%% — excellent performance!"
+msgstr "Het percentage opgelost door AI is %.1f%% — uitstekende prestatie!"
+
+msgid "vs previous 30 days"
+msgstr "t.o.v. vorige 30 dagen"
+
+#, php-format
+msgid "vs previous %d days"
+msgstr "t.o.v. vorige %d dagen"
+
+msgid "Escalation spike"
+msgstr "Piek in escalaties"
+
+#, php-format
+msgid "%1$d escalations today — %2$d%% above the 7-day average of %3$s."
+msgstr "%1$d escalaties vandaag — %2$d%% boven het 7-daagse gemiddelde van %3$s."
+
+msgid "Review escalations"
+msgstr "Escalaties bekijken"
+
+msgid "Traffic spike"
+msgstr "Piek in verkeer"
+
+#, php-format
+msgid "%1$d conversations today — %2$d%% above the 7-day average of %3$s."
+msgstr "%1$d gesprekken vandaag — %2$d%% boven het 7-daagse gemiddelde van %3$s."
+
+msgid "View conversations"
+msgstr "Gesprekken bekijken"
+
+msgid "Customer frustration detected"
+msgstr "Frustratie bij klanten gedetecteerd"
+
+#, php-format
+msgid "%d frustrated conversations in the selected period. Review sentiment breakdown and top topics."
+msgstr "%d gefrustreerde gesprekken in de gekozen periode. Bekijk de verdeling van het sentiment en de topics."
+
+msgid "Review conversations"
+msgstr "Gesprekken beoordelen"
+
+msgid "Satisfaction drop"
+msgstr "Daling in tevredenheid"
+
+#, php-format
+msgid "Average rating today is %1$s/5 across %2$d ratings. Investigate recent low-rated conversations."
+msgstr "De gemiddelde beoordeling vandaag is %1$s/5 over %2$d beoordelingen. Onderzoek recente laag beoordeelde gesprekken."
+
+msgid "View ratings"
+msgstr "Beoordelingen bekijken"
+
+msgid "Take over next"
+msgstr "Volgende overnemen"
+
+msgid "Review ratings"
+msgstr "Beoordelingen nakijken"
+
+msgid "Open chats"
+msgstr "Open chats"
+
+msgid "View live"
+msgstr "Live bekijken"
+
+msgid "AI Assistant — Pulse"
+msgstr "AI-assistent — Polsslag"
+
+#, php-format
+msgid "%s vs yesterday"
+msgstr "%s t.o.v. gisteren"
+
+msgid "View queue"
+msgstr "Wachtrij bekijken"
+
+msgid "Conversations today"
+msgstr "Gesprekken vandaag"
+
+msgid "AI resolution (7d)"
+msgstr "Opgelost door AI (7d)"
+
+msgid "Avg. satisfaction"
+msgstr "Gem. tevredenheid"
+
+msgid "Pending escalations"
+msgstr "Openstaande escalaties"
+
+msgid "No live chats"
+msgstr "Geen live chats"
+
+msgid "Active conversations"
+msgstr "Actieve gesprekken"
+
+msgid "Chat revenue (7d)"
+msgstr "Omzet via chat (7d)"
+
+msgid "Last 7 days of conversations"
+msgstr "Gesprekken van de laatste 7 dagen"
+
+msgid "Jump to Inbox"
+msgstr "Naar inbox"
+
+msgid "Full Dashboard"
+msgstr "Volledig dashboard"
+
+#, php-format
+msgid "Updated %s"
+msgstr "Bijgewerkt %s"
+
+msgid "No data"
+msgstr "Geen gegevens"
+
+msgid "Conversation volume (last 7 days)"
+msgstr "Aantal gesprekken (laatste 7 dagen)"
+
+msgid "This feature is disabled."
+msgstr "Deze functie is uitgeschakeld."
+
+msgid "Security check failed. Please refresh the page and try again."
+msgstr "Beveiligingscontrole mislukt. Vernieuw de pagina en probeer het opnieuw."
+
+msgid "Missing session."
+msgstr "Sessie ontbreekt."
+
+msgid "This conversation is unavailable."
+msgstr "Dit gesprek is niet beschikbaar."
+
+#, php-format
+msgid "Your conversation with %s"
+msgstr "Je gesprek met %s"
+
+msgid "Assistant"
+msgstr "Assistent"
+
+#, php-format
+msgid "Requested on %s"
+msgstr "Aangevraagd op %s"
+
+msgid "Here is a copy of your recent conversation. Keep it for your records — we have it on file too."
+msgstr "Hier is een kopie van je recente gesprek. Bewaar het voor je eigen administratie — wij hebben het ook opgeslagen."
+
+msgid "This conversation does not contain any messages yet."
+msgstr "Dit gesprek bevat nog geen berichten."
+
+msgid "You requested this transcript from our chat widget. We will not use this email for marketing without your consent."
+msgstr "Je hebt dit transcript aangevraagd via onze chatwidget. We gebruiken dit e-mailadres niet voor marketing zonder je toestemming."
+
+msgid "You"
+msgstr "Jij"
+
+msgid "Order not found."
+msgstr "Bestelling niet gevonden."
+
+msgid "Yesterday"
+msgstr "Gisteren"
+
+msgid "Last 7 Days"
+msgstr "Laatste 7 dagen"
+
+msgid "Last 30 Days"
+msgstr "Laatste 30 dagen"
+
+msgid "All Time"
+msgstr "Altijd"
+
+msgid "Pre-written response templates for agents to use during takeover."
+msgstr "Vooraf geschreven antwoordsjablonen die medewerkers kunnen gebruiken bij het overnemen."
+
+msgid "+ Add Canned Response"
+msgstr "+ Standaardantwoord toevoegen"
+
+msgid "Starter response templates"
+msgstr "Sjablonen voor startantwoorden"
+
+msgid "Install three ready-to-use agent replies for takeover: welcome, thank-you, and a quick checking-the-details message."
+msgstr "Installeer drie kant-en-klare antwoorden voor medewerkers bij het overnemen: welkom, bedankt, en een kort bericht dat je de details controleert."
+
+msgid "Install missing starter responses"
+msgstr "Ontbrekende startantwoorden installeren"
+
+msgid "Install starter responses"
+msgstr "Startantwoorden installeren"
+
+msgid "Included starter responses"
+msgstr "Inbegrepen startantwoorden"
+
+msgid "All Categories"
+msgstr "Alle categorieën"
+
+msgid "All"
+msgstr "Alle"
+
+msgid "Active"
+msgstr "Actief"
+
+msgid "Inactive"
+msgstr "Inactief"
+
+msgid "Title"
+msgstr "Titel"
+
+msgid "Content"
+msgstr "Inhoud"
+
+msgid "Usage"
+msgstr "Gebruik"
+
+msgid "Actions"
+msgstr "Acties"
+
+msgid "No canned responses yet. Click \"Add Canned Response\" to create one."
+msgstr "Nog geen standaardantwoorden. Klik op \"Standaardantwoord toevoegen\" om er een te maken."
+
+msgid "Drag to reorder"
+msgstr "Sleep om de volgorde te wijzigen"
+
+msgid "Edit"
+msgstr "Bewerken"
+
+msgid "Delete"
+msgstr "Verwijderen"
+
+msgid "Add Canned Response"
+msgstr "Standaardantwoord toevoegen"
+
+msgid "e.g., Thank you message"
+msgstr "bijv. Bedankbericht"
+
+msgid "Enter the response text..."
+msgstr "Vul de tekst van het antwoord in..."
+
+msgid "This text will be inserted when agents use this response."
+msgstr "Deze tekst wordt ingevoegd wanneer medewerkers dit antwoord gebruiken."
+
+msgid "Available variables:"
+msgstr "Beschikbare variabelen:"
+
+msgid "Customer name from escalation form"
+msgstr "Naam van de klant uit het escalatieformulier"
+
+msgid "Customer email"
+msgstr "E-mailadres van de klant"
+
+msgid "Customer phone number"
+msgstr "Telefoonnummer van de klant"
+
+msgid "Name of the assigned support agent"
+msgstr "Naam van de toegewezen supportmedewerker"
+
+msgid "— No category —"
+msgstr "— Geen categorie —"
+
+msgid "+ Create a new one…"
+msgstr "+ Nieuwe aanmaken…"
+
+msgid "Delete this category"
+msgstr "Deze categorie verwijderen"
+
+msgid "New category name"
+msgstr "Naam nieuwe categorie"
+
+msgid "Leave empty to not assign a category, or pick \"Create a new one\" to add one. Deleting a category clears it from all responses (the responses themselves are kept)."
+msgstr "Laat leeg om geen categorie toe te wijzen, of kies \"Nieuwe aanmaken\" om er een toe te voegen. Als je een categorie verwijdert, wordt die bij alle antwoorden leeggemaakt (de antwoorden zelf blijven bewaard)."
+
+msgid "Save Response"
+msgstr "Antwoord opslaan"
+
+msgid "Install starter responses?"
+msgstr "Startantwoorden installeren?"
+
+msgid "This will install any missing canned-response starters: agent welcome, thank-you wrap-up, and checking-the-details. Existing responses are left untouched."
+msgstr "Hiermee installeer je de ontbrekende startantwoorden: welkom door medewerker, bedanken en afronden, en details controleren. Bestaande antwoorden blijven ongewijzigd."
+
+msgid "Install"
+msgstr "Installeren"
+
+msgid "Installing…"
+msgstr "Installeren…"
+
+msgid "Failed to install starter responses."
+msgstr "Startantwoorden installeren mislukt."
+
+msgid "Starter responses installed."
+msgstr "Startantwoorden geïnstalleerd."
+
+msgid "Network error while installing starter responses."
+msgstr "Netwerkfout bij het installeren van startantwoorden."
+
+msgid "Delete category"
+msgstr "Categorie verwijderen"
+
+msgid "Responses using this category will keep their content but the category will be cleared."
+msgstr "Antwoorden met deze categorie behouden hun inhoud, maar de categorie wordt leeggemaakt."
+
+msgid "Category deleted"
+msgstr "Categorie verwijderd"
+
+msgid "Edit Canned Response"
+msgstr "Standaardantwoord bewerken"
+
+msgid "Error saving response"
+msgstr "Fout bij het opslaan van het antwoord"
+
+msgid "Delete Response"
+msgstr "Antwoord verwijderen"
+
+msgid "Are you sure you want to delete this response?"
+msgstr "Weet je zeker dat je dit antwoord wilt verwijderen?"
+
+msgid "Error deleting response"
+msgstr "Fout bij het verwijderen van het antwoord"
+
+msgid "Activated"
+msgstr "Geactiveerd"
+
+msgid "Deactivated"
+msgstr "Gedeactiveerd"
+
+msgid "Failed to update status"
+msgstr "Status bijwerken mislukt"
+
+msgid "On"
+msgstr "Aan"
+
+msgid "Off"
+msgstr "Uit"
+
+msgid "Save Settings"
+msgstr "Instellingen opslaan"
+
+msgid "Conversion Rate"
+msgstr "Conversieratio"
+
+msgid "Type"
+msgstr "Type"
+
+msgid "7 Days"
+msgstr "7 dagen"
+
+msgid "30 Days"
+msgstr "30 dagen"
+
+msgid "Other"
+msgstr "Overig"
+
+msgid "Delete & Restore Defaults"
+msgstr "Verwijderen & standaard herstellen"
+
+msgid "Restoring…"
+msgstr "Herstellen…"
+
+msgid "Loading…"
+msgstr "Laden…"
+
+msgid "Started"
+msgstr "Gestart"
+
+msgid "Preview"
+msgstr "Voorbeeld"
+
+msgid "Developer Tool"
+msgstr "Ontwikkelaarstool"
+
+msgid "Provider · Model"
+msgstr "Aanbieder · Model"
+
+msgid "Per month"
+msgstr "Per maand"
+
+msgid "Saving…"
+msgstr "Opslaan…"
+
+msgid "✓ Saved"
+msgstr "✓ Opgeslagen"
+
+msgid "Computing…"
+msgstr "Berekenen…"
+
+msgid "Cheapest"
+msgstr "Goedkoopst"
+
+msgid "Open"
+msgstr "Openen"
+
+msgid "Cart page"
+msgstr "Winkelwagenpagina"
+
+msgid "Checkout page"
+msgstr "Checkoutpagina"
+
+msgid "Save failed"
+msgstr "Opslaan mislukt"
+
+msgid "Save failed."
+msgstr "Opslaan mislukt."
+
+msgid "Auto-detect (match user)"
+msgstr "Automatisch detecteren (taal van gebruiker)"
+
+msgid "Customise how the chatbot speaks and acts."
+msgstr "Pas aan hoe de chatbot praat en zich gedraagt."
+
+msgid "Bot Identity"
+msgstr "Botidentiteit"
+
+msgid "Bot Name"
+msgstr "Botnaam"
+
+msgid "The name displayed in the chat header and used in system prompts."
+msgstr "De naam die in de kop van de chat wordt getoond en in systeemprompts wordt gebruikt."
+
+msgid "Bot Role / Title"
+msgstr "Rol / functietitel van de bot"
+
+msgid "Displayed below the bot name in the chat header."
+msgstr "Getoond onder de botnaam in de kop van de chat."
+
+msgid "Controls the overall communication style the AI uses."
+msgstr "Bepaalt de algemene communicatiestijl van de AI."
+
+msgid "The first message the bot sends when the chat window opens."
+msgstr "Het eerste bericht dat de bot stuurt wanneer het chatvenster opent."
+
+msgid "Conversation Starters"
+msgstr "Gespreksstarters"
+
+msgid "Up to 6 quick-start buttons shown to the user before they type. Drag handles to reorder."
+msgstr "Maximaal 6 snelstartknoppen die de gebruiker ziet voordat die typt. Sleep aan de grepen om de volgorde te wijzigen."
+
+msgid "Add Starter"
+msgstr "Starter toevoegen"
+
+msgid "Features"
+msgstr "Functies"
+
+msgid "Core WooCommerce"
+msgstr "WooCommerce-basis"
+
+msgid "WooCommerce Product Sync"
+msgstr "WooCommerce-productsynchronisatie"
+
+msgid "Adds product catalogue context to AI replies."
+msgstr "Voegt context uit de productcatalogus toe aan AI-antwoorden."
+
+msgid "Order Lookup & Self-Service"
+msgstr "Bestellingen opzoeken & selfservice"
+
+msgid "Lets customers check orders and shipment details."
+msgstr "Laat klanten bestellingen en verzendgegevens bekijken."
+
+msgid "Pro"
+msgstr "Pro"
+
+msgid "Customer Experience"
+msgstr "Klantervaring"
+
+msgid "Notification Sound"
+msgstr "Meldingsgeluid"
+
+msgid "Alerts customers when a reply arrives in the background."
+msgstr "Waarschuwt klanten wanneer er op de achtergrond een antwoord binnenkomt."
+
+msgid "Email Transcript to Customer"
+msgstr "Transcript naar klant e-mailen"
+
+msgid "Lets customers email themselves a copy of the chat."
+msgstr "Laat klanten een kopie van de chat naar zichzelf e-mailen."
+
+msgid "Read Receipts"
+msgstr "Leesbevestigingen"
+
+msgid "Shows delivered and read ticks below customer messages."
+msgstr "Toont vinkjes voor afgeleverd en gelezen onder berichten van klanten."
+
+msgid "Widget Deployment / Safety"
+msgstr "Widgetplaatsing / veiligheid"
+
+msgid "Auto-Inject on All Pages"
+msgstr "Automatisch op alle pagina's tonen"
+
+msgid "Shows the chat widget across the site automatically."
+msgstr "Toont de chatwidget automatisch op de hele site."
+
+msgid "Show on Checkout"
+msgstr "Tonen op de checkout"
+
+msgid "Keeps chat available during checkout."
+msgstr "Houdt de chat beschikbaar tijdens het afrekenen."
+
+msgid "Product Scope"
+msgstr "Productbereik"
+
+msgid "Product Category Filter"
+msgstr "Filter productcategorie"
+
+msgid "All Categories (include all products)"
+msgstr "Alle categorieën (alle producten meenemen)"
+
+msgid "Limit product display to a specific category. Leave empty to include all products."
+msgstr "Beperk de getoonde producten tot een specifieke categorie. Laat leeg om alle producten mee te nemen."
+
+msgid "Limits & Language"
+msgstr "Limieten & taal"
+
+msgid "Response Language"
+msgstr "Antwoordtaal"
+
+msgid "Max Conversation Turns"
+msgstr "Max. gespreksbeurten"
+
+msgid "Max back-and-forth exchanges before the conversation is escalated or closed."
+msgstr "Maximaal aantal heen-en-weerberichten voordat het gesprek wordt geëscaleerd of gesloten."
+
+msgid "Rate Limit (messages/minute)"
+msgstr "Limiet (berichten/minuut)"
+
+msgid "Maximum messages per session per minute. Prevents abuse."
+msgstr "Maximaal aantal berichten per sessie per minuut. Voorkomt misbruik."
+
+msgid "Escalation Settings"
+msgstr "Escalatie-instellingen"
+
+msgid "Master switch (top-right):"
+msgstr "Hoofdschakelaar (rechtsboven):"
+
+msgid "Escalation Email"
+msgstr "Escalatie-e-mail"
+
+msgid "Escalation alerts are sent to this address."
+msgstr "Escalatiemeldingen worden naar dit adres gestuurd."
+
+msgid "Trigger Keywords"
+msgstr "Trefwoorden trigger"
+
+msgid "Enter one keyword or phrase per line, or separate them with commas. When a user message contains any of these words or phrases, it triggers escalation."
+msgstr "Vul één trefwoord of zin per regel in, of scheid ze met komma's. Bevat een bericht van een gebruiker een van deze woorden of zinnen, dan volgt er een escalatie."
+
+msgid "Auto-Escalate Frustrated Conversations"
+msgstr "Gefrustreerde gesprekken automatisch escaleren"
+
+msgid "When enabled, conversations with \"Frustrated\" sentiment are automatically escalated to a human agent."
+msgstr "Indien ingeschakeld, worden gesprekken met het sentiment \"Gefrustreerd\" automatisch geëscaleerd naar een medewerker."
+
+msgid "Test Notifications"
+msgstr "Testmeldingen"
+
+msgid "Send Test Escalation Alert"
+msgstr "Testmelding escalatie versturen"
+
+msgid "Privacy & Data"
+msgstr "Privacy & gegevens"
+
+msgid "Hash IP Addresses"
+msgstr "IP-adressen hashen"
+
+msgid "Store SHA-256 hash of IP instead of raw IP (GDPR-friendly)."
+msgstr "Sla een SHA-256-hash van het IP-adres op in plaats van het echte IP-adres (AVG-vriendelijk)."
+
+msgid "Auto-Close Inactive Conversations (days)"
+msgstr "Inactieve gesprekken automatisch sluiten (dagen)"
+
+msgid "Conversations with no activity for this many days are automatically marked as closed."
+msgstr "Gesprekken zonder activiteit gedurende dit aantal dagen worden automatisch als gesloten gemarkeerd."
+
+msgid "Data Retention (days)"
+msgstr "Bewaartermijn gegevens (dagen)"
+
+msgid "Conversations older than this are automatically deleted."
+msgstr "Gesprekken die ouder zijn dan dit worden automatisch verwijderd."
+
+msgid "Prompt Inspector"
+msgstr "Promptinspecteur"
+
+msgid "(empty = blank session)"
+msgstr "(leeg = lege sessie)"
+
+msgid "Use recent…"
+msgstr "Recente gebruiken…"
+
+msgid "Optional. Inspect the prompt for a specific live session (picks up its escalation tags, conversation history, etc.). Leave empty to see the prompt for a fresh session."
+msgstr "Optioneel. Bekijk de prompt voor een specifieke live sessie (neemt de escalatielabels, gespreksgeschiedenis enz. over). Laat leeg om de prompt voor een nieuwe sessie te zien."
+
+msgid "Page Context"
+msgstr "Paginacontext"
+
+msgid "— Default (no specific page) —"
+msgstr "— Standaard (geen specifieke pagina) —"
+
+msgid "Product page"
+msgstr "Productpagina"
+
+msgid "Account page"
+msgstr "Accountpagina"
+
+msgid "Category page"
+msgstr "Categoriepagina"
+
+msgid "Sample User Message"
+msgstr "Voorbeeldbericht van gebruiker"
+
+msgid "e.g. \"Where is my order?\" or \"Add the X to my cart\""
+msgstr "bijv. \"Waar is mijn bestelling?\" of \"Voeg de X toe aan mijn winkelwagen\""
+
+msgid "Loading recent sessions…"
+msgstr "Recente sessies laden…"
+
+msgid "Could not load sessions."
+msgstr "Kan sessies niet laden."
+
+msgid "No conversations yet."
+msgstr "Nog geen gesprekken."
+
+msgid "Generating…"
+msgstr "Genereren…"
+
+msgid "Could not generate prompt."
+msgstr "Kan de prompt niet genereren."
+
+msgid "Stats:"
+msgstr "Statistieken:"
+
+msgid "Characters:"
+msgstr "Tekens:"
+
+msgid "Token estimate:"
+msgstr "Geschat aantal tokens:"
+
+msgid "Sections:"
+msgstr "Secties:"
+
+msgid "Build time:"
+msgstr "Opbouwtijd:"
+
+msgid "Token estimate is rough (chars / 4); actual count varies by tokenizer."
+msgstr "De schatting van het aantal tokens is grof (tekens / 4); het werkelijke aantal verschilt per tokenizer."
+
+msgid "Copy failed — select the prompt manually."
+msgstr "Kopiëren mislukt — selecteer de prompt handmatig."
+
+msgid "Avg Satisfaction"
+msgstr "Gem. tevredenheid"
+
+msgid "Got it"
+msgstr "Begrepen"
+
+msgid "Professional"
+msgstr "Professioneel"
+
+msgid "Friendly"
+msgstr "Vriendelijk"
+
+msgid "Casual"
+msgstr "Informeel"
+
+msgid "Enthusiastic"
+msgstr "Enthousiast"
+
+msgid "Customer"
+msgstr "Klant"
+
+msgid "Configure which AI model powers your chatbot."
+msgstr "Stel in welk AI-model je chatbot aanstuurt."
+
+msgid "Not tested"
+msgstr "Niet getest"
+
+msgid "No API key"
+msgstr "Geen API-sleutel"
+
+msgid "Save your API key to enable this provider"
+msgstr "Sla je API-sleutel op om deze aanbieder in te schakelen"
+
+msgid "Connection OK"
+msgstr "Verbinding OK"
+
+msgid "Tested"
+msgstr "Getest"
+
+msgid "Last test failed"
+msgstr "Laatste test mislukt"
+
+msgid "Unknown error"
+msgstr "Onbekende fout"
+
+msgid "Key saved — not tested"
+msgstr "Sleutel opgeslagen — niet getest"
+
+msgid "Click \"Test Connection\" to verify."
+msgstr "Klik op \"Verbinding testen\" om te controleren."
+
+msgid "Active model — change in Provider Configuration below"
+msgstr "Actief model — wijzig dit hieronder bij Aanbiederconfiguratie"
+
+msgid "Model:"
+msgstr "Model:"
+
+msgid "Checking balance…"
+msgstr "Saldo controleren…"
+
+msgid "API Health & Usage"
+msgstr "API-status & gebruik"
+
+msgid "Refresh"
+msgstr "Vernieuwen"
+
+msgid "msgs / 24h"
+msgstr "ber. / 24 u"
+
+msgid "msgs / 7d"
+msgstr "ber. / 7 d"
+
+msgid "msgs / 30d"
+msgstr "ber. / 30 d"
+
+msgid "sessions / 24h"
+msgstr "sessies / 24 u"
+
+msgid "Select Provider"
+msgstr "Aanbieder kiezen"
+
+#, php-format
+msgid "Get an API key from %s"
+msgstr "Vraag een API-sleutel aan bij %s"
+
+#, php-format
+msgid "Get an API key from %s (opens in a new tab)"
+msgstr "Vraag een API-sleutel aan bij %s (opent in een nieuw tabblad)"
+
+msgid "Get API key"
+msgstr "API-sleutel aanvragen"
+
+msgid "API Key"
+msgstr "API-sleutel"
+
+msgid "Show/hide key"
+msgstr "Sleutel tonen/verbergen"
+
+msgid "Save Key"
+msgstr "Sleutel opslaan"
+
+msgid "Test Connection"
+msgstr "Verbinding testen"
+
+msgid "Your API key is stored encrypted in the WordPress database."
+msgstr "Je API-sleutel wordt versleuteld opgeslagen in de WordPress-database."
+
+msgid "Model"
+msgstr "Model"
+
+msgid "AI Model"
+msgstr "AI-model"
+
+msgid "Load available models"
+msgstr "Beschikbare modellen laden"
+
+msgid "Click the refresh icon to load available models from the API."
+msgstr "Klik op het vernieuwpictogram om de beschikbare modellen uit de API te laden."
+
+msgid "Advanced Settings"
+msgstr "Geavanceerde instellingen"
+
+msgid "Temperature"
+msgstr "Temperatuur"
+
+msgid "Factual (0.2)"
+msgstr "Feitelijk (0.2)"
+
+msgid "Balanced (0.7)"
+msgstr "Gebalanceerd (0.7)"
+
+msgid "Creative (1.2)"
+msgstr "Creatief (1.2)"
+
+msgid "0 = deterministic, 2 = highly creative. Recommended: 0.5–0.9 for support bots."
+msgstr "0 = voorspelbaar, 2 = zeer creatief. Aanbevolen: 0,5–0,9 voor supportbots."
+
+msgid "Max Tokens"
+msgstr "Max. tokens"
+
+msgid "Maximum reply length in tokens (~4 chars each). 512–2048 recommended."
+msgstr "Maximale lengte van een antwoord in tokens (~4 tekens per token). 512–2048 aanbevolen."
+
+msgid "Request Timeout (seconds)"
+msgstr "Time-out van verzoek (seconden)"
+
+msgid "Available variables: "
+msgstr "Beschikbare variabelen: "
+
+msgid "Could not compute estimate."
+msgstr "Kan de raming niet berekenen."
+
+msgid "Your current setup"
+msgstr "Je huidige configuratie"
+
+msgid "Prompt size:"
+msgstr "Promptgrootte:"
+
+msgid "First message:"
+msgstr "Eerste bericht:"
+
+msgid "Each follow-up:"
+msgstr "Elk vervolgbericht:"
+
+msgid "Per conversation:"
+msgstr "Per gesprek:"
+
+msgid "Per month:"
+msgstr "Per maand:"
+
+#, php-format
+msgid "Pricing for \"%1$s\" is unknown — falling back to \"%2$s\" pricing."
+msgstr "Prijzen voor \"%1$s\" zijn onbekend — de prijzen van \"%2$s\" worden gebruikt."
+
+msgid "Provider comparison (cheapest first)"
+msgstr "Vergelijking van aanbieders (goedkoopste eerst)"
+
+msgid "Current"
+msgstr "Huidig"
+
+msgid "Deprecated"
+msgstr "Verouderd"
+
+msgid "Removed"
+msgstr "Verwijderd"
+
+msgid "This model is flagged as deprecated by the provider — pricing data is shown for reference only. Avoid selecting it for new conversations."
+msgstr "Dit model is door de aanbieder als verouderd gemarkeerd — prijsgegevens worden alleen ter informatie getoond. Kies het liever niet voor nieuwe gesprekken."
+
+msgid "This model is no longer in the available-models list — it was retired by the provider or pruned from the plugin. Pricing data is shown for reference only."
+msgstr "Dit model staat niet meer in de lijst met beschikbare modellen — het is door de aanbieder uitgefaseerd of uit de plugin verwijderd. Prijsgegevens worden alleen ter informatie getoond."
+
+#, php-format
+msgid "You'd save %s/month by switching to this model."
+msgstr "Je bespaart %s/maand door over te stappen op dit model."
+
+msgid "Cost Estimator"
+msgstr "Kostenraming"
+
+msgid "Project the per-message, per-conversation, and monthly cost of running the chatbot at scale based on your active AI provider+model. Compare every supported provider side-by-side to see if a cheaper model would save you money."
+msgstr "Bereken de kosten per bericht, per gesprek en per maand van de chatbot op grote schaal, op basis van je actieve AI-aanbieder en model. Vergelijk alle ondersteunde aanbieders naast elkaar om te zien of een goedkoper model je geld bespaart."
+
+msgid "Conversations per day"
+msgstr "Gesprekken per dag"
+
+msgid "Messages / conversation"
+msgstr "Berichten / gesprek"
+
+msgid "Avg output tokens / reply"
+msgstr "Gem. uitvoertokens / antwoord"
+
+msgid "Per first msg"
+msgstr "Per eerste ber."
+
+msgid "Per follow-up"
+msgstr "Per vervolgber."
+
+msgid "Per conv."
+msgstr "Per gespr."
+
+msgid "Balance"
+msgstr "Saldo"
+
+msgid "Granted"
+msgstr "Toegekend"
+
+msgid "Topped up"
+msgstr "Opgewaardeerd"
+
+msgid "Balance lookup not supported for this provider."
+msgstr "Saldo opvragen wordt niet ondersteund voor deze aanbieder."
+
+msgid "Refresh balance"
+msgstr "Saldo vernieuwen"
+
+msgid "Export CSV"
+msgstr "CSV exporteren"
+
+msgid "View →"
+msgstr "Bekijken →"
+
+msgid "Error"
+msgstr "Fout"
+
+msgid "Network error"
+msgstr "Netwerkfout"
+
+msgid "Save failed — retry"
+msgstr "Opslaan mislukt — opnieuw proberen"
+
+msgid "Saved!"
+msgstr "Opgeslagen!"
+
+msgid "Minimal"
+msgstr "Minimaal"
+
+msgid "Clean grayscale + soft accent"
+msgstr "Strak grijs + zacht accent"
+
+msgid "Vibrant"
+msgstr "Levendig"
+
+msgid "Indigo & rose, bold contrast"
+msgstr "Indigo & roze, sterk contrast"
+
+msgid "Corporate"
+msgstr "Zakelijk"
+
+msgid "Navy & steel, business friendly"
+msgstr "Marineblauw & staal, zakelijk"
+
+msgid "Dark Gold"
+msgstr "Donker goud"
+
+msgid "Amber on slate"
+msgstr "Amber op leisteen"
+
+msgid "Warm"
+msgstr "Warm"
+
+msgid "Coral & peach, friendly tones"
+msgstr "Koraal & perzik, vriendelijke tinten"
+
+msgid "Tech"
+msgstr "Tech"
+
+msgid "Cyan & teal, modern accents"
+msgstr "Cyaan & blauwgroen, moderne accenten"
+
+msgid "Clean white, subtle shadow"
+msgstr "Strak wit, subtiele schaduw"
+
+msgid "Indigo → purple gradient, bold"
+msgstr "Verloop van indigo naar paars, krachtig"
+
+msgid "Navy, conservative, subtle"
+msgstr "Marineblauw, ingetogen, subtiel"
+
+msgid "Black and gold"
+msgstr "Zwart en goud"
+
+msgid "Coral / peach, friendly"
+msgstr "Koraal / perzik, vriendelijk"
+
+msgid "Cyan accents, modern"
+msgstr "Cyaan accenten, modern"
+
+msgid "Customise the chat widget appearance. Changes preview in real time — click Save to publish."
+msgstr "Pas het uiterlijk van de chatwidget aan. Wijzigingen zie je direct in het voorbeeld — klik op Opslaan om ze te publiceren."
+
+msgid "Revert any unsaved changes"
+msgstr "Niet-opgeslagen wijzigingen terugdraaien"
+
+msgid "Revert Changes"
+msgstr "Wijzigingen terugdraaien"
+
+msgid "Widget Design"
+msgstr "Vormgeving widget"
+
+msgid "Charts"
+msgstr "Grafieken"
+
+msgid "Design Presets"
+msgstr "Ontwerpvoorinstellingen"
+
+msgid "Click any preset to apply it instantly. You can still fine-tune colors below."
+msgstr "Klik op een voorinstelling om die direct toe te passen. Je kunt de kleuren hieronder nog verfijnen."
+
+msgid "Widget Position"
+msgstr "Widgetpositie"
+
+msgid "Bottom Right"
+msgstr "Rechtsonder"
+
+msgid "Bottom Left"
+msgstr "Linksonder"
+
+msgid "Theme & Colors"
+msgstr "Thema & kleuren"
+
+msgid "Pick a base theme, then tune your brand colors."
+msgstr "Kies een basisthema en stem daarna je merkkleuren af."
+
+msgid "Light"
+msgstr "Licht"
+
+msgid "Dark"
+msgstr "Donker"
+
+msgid "System"
+msgstr "Systeem"
+
+msgid "Custom"
+msgstr "Aangepast"
+
+msgid "Primary Color"
+msgstr "Primaire kleur"
+
+msgid "(header, send button)"
+msgstr "(kop, verzendknop)"
+
+msgid "Contrast vs white button text (WCAG)"
+msgstr "Contrast met witte knoptekst (WCAG)"
+
+msgid "Secondary Color"
+msgstr "Secundaire kleur"
+
+msgid "(gradients, accents)"
+msgstr "(verlopen, accenten)"
+
+msgid "Background Color"
+msgstr "Achtergrondkleur"
+
+msgid "(widget panel bg)"
+msgstr "(achtergrond widgetpaneel)"
+
+msgid "Text Color"
+msgstr "Tekstkleur"
+
+msgid "(message text)"
+msgstr "(berichttekst)"
+
+msgid "Text vs background contrast (WCAG)"
+msgstr "Contrast tekst t.o.v. achtergrond (WCAG)"
+
+msgid "These colors are only applied when the theme is set to Custom. Switch to Custom above to use them."
+msgstr "Deze kleuren worden alleen toegepast als het thema op Aangepast staat. Kies hierboven Aangepast om ze te gebruiken."
+
+msgid "Typography & Shape"
+msgstr "Typografie & vorm"
+
+msgid "Font Family"
+msgstr "Lettertype"
+
+msgid "Border Radius"
+msgstr "Hoekafronding"
+
+msgid "Square"
+msgstr "Vierkant"
+
+msgid "Rounded"
+msgstr "Afgerond"
+
+msgid "Pill"
+msgstr "Pil"
+
+msgid "Dimensions"
+msgstr "Afmetingen"
+
+msgid "Widget Width (px)"
+msgstr "Breedte widget (px)"
+
+msgid "Widget Height (px)"
+msgstr "Hoogte widget (px)"
+
+msgid "Animation"
+msgstr "Animatie"
+
+msgid "Slide Up"
+msgstr "Omhoog schuiven"
+
+msgid "Fade"
+msgstr "Vervagen"
+
+msgid "Bounce"
+msgstr "Stuiteren"
+
+msgid "Avatar"
+msgstr "Avatar"
+
+msgid "Initials"
+msgstr "Initialen"
+
+msgid "Custom Image"
+msgstr "Eigen afbeelding"
+
+msgid "Initials (1–2 characters)"
+msgstr "Initialen (1–2 tekens)"
+
+msgid "Avatar Image"
+msgstr "Avatarafbeelding"
+
+msgid "Avatar preview"
+msgstr "Voorbeeld avatar"
+
+msgid "Choose from Media Library"
+msgstr "Kiezen uit de mediabibliotheek"
+
+msgid "Clear"
+msgstr "Wissen"
+
+msgid "Pick an image from the WordPress Media Library, or paste an absolute URL. Square images render best (display is 32×32)."
+msgstr "Kies een afbeelding uit de WordPress-mediabibliotheek of plak een absolute URL. Vierkante afbeeldingen werken het best (weergave is 32×32)."
+
+msgid "Footer"
+msgstr "Voettekst"
+
+msgid "Show \"Powered by\" Text"
+msgstr "Tekst \"Powered by\" tonen"
+
+msgid "\"Powered by\" Text"
+msgstr "Tekst \"Powered by\""
+
+#, php-format
+msgid "You can add a link with simple HTML, e.g. %1$s. Allowed tags: %2$s."
+msgstr "Je kunt een link toevoegen met eenvoudige HTML, bijv. %1$s. Toegestane tags: %2$s."
+
+msgid "Footer Text Color"
+msgstr "Kleur voettekst"
+
+msgid "— Auto contrast-aware —"
+msgstr "— Automatisch op contrast afgestemd —"
+
+msgid "Clear (use auto contrast-aware default)"
+msgstr "Wissen (automatische, op contrast afgestemde standaard gebruiken)"
+
+msgid "Leave empty for an automatic contrast-aware footer text color (computed from the Background Color so it stays readable on both light and dark backgrounds). Pick a hex color to override with your own brand color."
+msgstr "Laat leeg voor een automatisch op contrast afgestemde kleur van de voettekst (berekend op basis van de achtergrondkleur, zodat de tekst leesbaar blijft op zowel lichte als donkere achtergronden). Kies een hexkleur om die te vervangen door je eigen merkkleur."
+
+msgid "Live Preview"
+msgstr "Live voorbeeld"
+
+msgid "Desktop"
+msgstr "Desktop"
+
+msgid "Mobile"
+msgstr "Mobiel"
+
+msgid "Closed (FAB)"
+msgstr "Gesloten (chatknop)"
+
+msgid "Typing"
+msgstr "Aan het typen"
+
+msgid "Do you have this in blue?"
+msgstr "Heb je deze ook in het blauw?"
+
+msgid "Yes! Here's the blue variant — €29.99."
+msgstr "Ja! Hier is de blauwe variant — € 29,99."
+
+msgid "Size guide"
+msgstr "Maattabel"
+
+msgid "Shipping info"
+msgstr "Verzendinformatie"
+
+msgid "This is a real-time preview. Click Save Settings to publish."
+msgstr "Dit is een live voorbeeld. Klik op Instellingen opslaan om te publiceren."
+
+msgid "Chart Presets"
+msgstr "Grafiekvoorinstellingen"
+
+msgid "Click a preset to fill every chart color at once. You can fine-tune each section below."
+msgstr "Klik op een voorinstelling om alle grafiekkleuren in één keer in te vullen. Je kunt elke sectie hieronder nog verfijnen."
+
+msgid "Charts on the main Dashboard page."
+msgstr "Grafieken op de hoofdpagina Dashboard."
+
+msgid "Day Trend Chart"
+msgstr "Grafiek dagverloop"
+
+msgid "The two-color bar chart showing daily conversation volume vs escalations."
+msgstr "Het staafdiagram in twee kleuren met het dagelijkse aantal gesprekken t.o.v. escalaties."
+
+msgid "Positive (conversations)"
+msgstr "Positief (gesprekken)"
+
+msgid "Escalation (alert)"
+msgstr "Escalatie (waarschuwing)"
+
+msgid "Hourly Chat Heatmap"
+msgstr "Heatmap chats per uur"
+
+msgid "The 5-level intensity scale (light → dark) for the hourly chat activity heatmap."
+msgstr "De intensiteitsschaal in 5 niveaus (licht → donker) voor de heatmap van de chatactiviteit per uur."
+
+#, php-format
+msgid "Level %d"
+msgstr "Niveau %d"
+
+msgid "Day Trend"
+msgstr "Dagverloop"
+
+msgid "Save Chart Colors"
+msgstr "Grafiekkleuren opslaan"
+
+msgid "Reset to Defaults"
+msgstr "Standaardwaarden herstellen"
+
+msgid "Idle"
+msgstr "Inactief"
+
+msgid "Take Over"
+msgstr "Overnemen"
+
+msgid "Closed"
+msgstr "Gesloten"
+
+msgid "Sound on — click to mute escalation + new-message chimes"
+msgstr "Geluid aan — klik om de geluiden voor escalaties en nieuwe berichten te dempen"
+
+msgid "Sound muted — click to unmute"
+msgstr "Geluid gedempt — klik om het weer aan te zetten"
+
+msgid "AI-only conversations"
+msgstr "Gesprekken met alleen AI"
+
+#, php-format
+msgid "Conversations are automatically deleted after %d days per your privacy settings."
+msgstr "Gesprekken worden volgens je privacyinstellingen na %d dagen automatisch verwijderd."
+
+msgid "Escalated"
+msgstr "Geëscaleerd"
+
+msgid "With Agent"
+msgstr "Bij medewerker"
+
+msgid "Blocked"
+msgstr "Geblokkeerd"
+
+msgid "Yes"
+msgstr "Ja"
+
+msgid "No"
+msgstr "Nee"
+
+msgid "Rating"
+msgstr "Beoordeling"
+
+msgid "1-2★"
+msgstr "1-2★"
+
+msgid "Sentiment"
+msgstr "Sentiment"
+
+msgid "Orders"
+msgstr "Bestellingen"
+
+msgid "With"
+msgstr "Met"
+
+msgid "Without"
+msgstr "Zonder"
+
+msgid "Tag"
+msgstr "Label"
+
+msgid "AI only"
+msgstr "Alleen AI"
+
+msgid "Unhandled"
+msgstr "Onbehandeld"
+
+msgid "Handler"
+msgstr "Behandelaar"
+
+msgid "Date"
+msgstr "Datum"
+
+msgid "Archived"
+msgstr "Gearchiveerd"
+
+msgid "View"
+msgstr "Bekijken"
+
+msgid "Search"
+msgstr "Zoeken"
+
+msgid "Filters"
+msgstr "Filters"
+
+msgid "Any"
+msgstr "Alle"
+
+msgid "Escalated ever"
+msgstr "Ooit geëscaleerd"
+
+msgid "Yes — has been escalated"
+msgstr "Ja — is geëscaleerd geweest"
+
+msgid "Quality"
+msgstr "Kwaliteit"
+
+msgid "1-2★ (low)"
+msgstr "1-2★ (laag)"
+
+msgid "5★"
+msgstr "5★"
+
+msgid "4★"
+msgstr "4★"
+
+msgid "3★"
+msgstr "3★"
+
+msgid "2★"
+msgstr "2★"
+
+msgid "1★"
+msgstr "1★"
+
+msgid "With orders"
+msgstr "Met bestellingen"
+
+msgid "No orders"
+msgstr "Geen bestellingen"
+
+msgid "Tags & Source"
+msgstr "Labels & bron"
+
+msgid "Untagged"
+msgstr "Zonder label"
+
+msgid "Custom…"
+msgstr "Aangepast…"
+
+msgid "Custom tag"
+msgstr "Eigen label"
+
+msgid "Filter by any custom tag (matches as substring)"
+msgstr "Filter op een eigen label (zoekt op deel van de tekst)"
+
+msgid "Filter by who handled the conversation"
+msgstr "Filter op wie het gesprek heeft behandeld"
+
+msgid "Unhandled (escalated)"
+msgstr "Onbehandeld (geëscaleerd)"
+
+msgid "Date range"
+msgstr "Periode"
+
+msgid "From"
+msgstr "Van"
+
+msgid "To"
+msgstr "Tot"
+
+msgid "Reset every filter to its default"
+msgstr "Alle filters terugzetten naar de standaard"
+
+msgid "Reset"
+msgstr "Terugzetten"
+
+msgid "Apply filters"
+msgstr "Filters toepassen"
+
+msgid "Active:"
+msgstr "Actief:"
+
+msgid "Remove this filter"
+msgstr "Dit filter verwijderen"
+
+msgid "Clear all"
+msgstr "Alles wissen"
+
+msgid "Quick filters"
+msgstr "Snelfilters"
+
+msgid "Quick filters:"
+msgstr "Snelfilters:"
+
+msgid "Urgent (escalated)"
+msgstr "Dringend (geëscaleerd)"
+
+msgid "1★ only"
+msgstr "Alleen 1★"
+
+msgid "With agent"
+msgstr "Bij medewerker"
+
+msgid "Negative"
+msgstr "Negatief"
+
+msgid "Custom tag…"
+msgstr "Eigen label…"
+
+msgid "Filtered totals"
+msgstr "Gefilterde totalen"
+
+msgid "Matches"
+msgstr "Resultaten"
+
+msgid "Conversations the customer escalated but cancelled before any agent picked them up."
+msgstr "Gesprekken die de klant heeft geëscaleerd, maar heeft geannuleerd voordat een medewerker ze oppakte."
+
+msgid "ESC & Cancelled"
+msgstr "ESC & geannuleerd"
+
+msgid "Today"
+msgstr "Vandaag"
+
+#, php-format
+msgid "Avg rating (%d)"
+msgstr "Gem. beoordeling (%d)"
+
+msgid "Low rated (1–2★)"
+msgstr "Laag beoordeeld (1–2★)"
+
+msgid "Bulk Action"
+msgstr "Bulkactie"
+
+msgid "Unarchive Selected"
+msgstr "Selectie dearchiveren"
+
+msgid "Archive Selected"
+msgstr "Selectie archiveren"
+
+msgid "Delete Selected"
+msgstr "Selectie verwijderen"
+
+msgid "Apply"
+msgstr "Toepassen"
+
+msgid "Select all"
+msgstr "Alles selecteren"
+
+msgid "ID"
+msgstr "ID"
+
+msgid "Session"
+msgstr "Sessie"
+
+msgid "User"
+msgstr "Gebruiker"
+
+msgid "Handled by"
+msgstr "Behandeld door"
+
+msgid "Tags"
+msgstr "Labels"
+
+msgid "Filter by this agent"
+msgstr "Filteren op deze medewerker"
+
+msgid "Escalated but not yet taken over"
+msgstr "Geëscaleerd, maar nog niet overgenomen"
+
+msgid "AI"
+msgstr "AI"
+
+msgid "Time the customer waited before cancelling"
+msgstr "Tijd die de klant wachtte voordat die annuleerde"
+
+msgid "Time it took for an agent to take over"
+msgstr "Tijd die een medewerker nodig had om over te nemen"
+
+msgid "Agent response time"
+msgstr "Reactietijd medewerker"
+
+msgid "View conversation"
+msgstr "Gesprek bekijken"
+
+#, php-format
+msgid "Order #%1$s — %2$s — %3$s — %4$s"
+msgstr "Bestelling #%1$s — %2$s — %3$s — %4$s"
+
+msgid "Unknown user"
+msgstr "Onbekende gebruiker"
+
+msgid "No reason provided"
+msgstr "Geen reden opgegeven"
+
+msgid "User blocked"
+msgstr "Gebruiker geblokkeerd"
+
+msgid "Blocked by"
+msgstr "Geblokkeerd door"
+
+msgid "Reason"
+msgstr "Reden"
+
+msgid "Blocked on"
+msgstr "Geblokkeerd op"
+
+msgid "Loading conversation…"
+msgstr "Gesprek laden…"
+
+msgid "Agent session created - Chat opened"
+msgstr "Medewerkerssessie aangemaakt - chat geopend"
+
+msgid "Failed to create session"
+msgstr "Sessie aanmaken mislukt"
+
+msgid "Error:"
+msgstr "Fout:"
+
+msgid "Idle — switched tab"
+msgstr "Inactief — ander tabblad"
+
+msgid "Away — minimized chat"
+msgstr "Afwezig — chat geminimaliseerd"
+
+msgid "Offline — left page"
+msgstr "Offline — pagina verlaten"
+
+msgid "Block User"
+msgstr "Gebruiker blokkeren"
+
+msgid "Notification sound on — click to mute"
+msgstr "Meldingsgeluid aan — klik om te dempen"
+
+msgid "Toggle notification sound"
+msgstr "Meldingsgeluid aan/uit"
+
+msgid "Loading conversation..."
+msgstr "Gesprek laden..."
+
+msgid "Quick Responses"
+msgstr "Snelle antwoorden"
+
+msgid "Search..."
+msgstr "Zoeken..."
+
+msgid "Loading responses..."
+msgstr "Antwoorden laden..."
+
+msgid "Type your message..."
+msgstr "Typ je bericht..."
+
+msgid "Hand Back to Bot"
+msgstr "Teruggeven aan de bot"
+
+msgid "No responses found"
+msgstr "Geen antwoorden gevonden"
+
+msgid "Insert"
+msgstr "Invoegen"
+
+msgid "Failed to send message"
+msgstr "Bericht versturen mislukt"
+
+msgid "Hand back to bot?"
+msgstr "Teruggeven aan de bot?"
+
+msgid "Close conversation?"
+msgstr "Gesprek sluiten?"
+
+msgid "Are you sure you want to BLOCK this user? They will no longer be able to use the chat."
+msgstr "Weet je zeker dat je deze gebruiker wilt BLOKKEREN? De gebruiker kan de chat dan niet meer gebruiken."
+
+msgid "Reason (optional):"
+msgstr "Reden (optioneel):"
+
+msgid "Select a reason..."
+msgstr "Kies een reden..."
+
+msgid "Abusive Behavior"
+msgstr "Beledigend gedrag"
+
+msgid "Spam"
+msgstr "Spam"
+
+msgid "Fraud Attempt"
+msgstr "Fraudepoging"
+
+msgid "Harassment"
+msgstr "Intimidatie"
+
+msgid "Please specify:"
+msgstr "Geef een toelichting:"
+
+msgid "Enter the reason for blocking this user..."
+msgstr "Vul de reden in voor het blokkeren van deze gebruiker..."
+
+msgid "Please enter a reason for blocking this user."
+msgstr "Vul een reden in voor het blokkeren van deze gebruiker."
+
+msgid "User blocked successfully"
+msgstr "Gebruiker geblokkeerd"
+
+msgid "Error blocking user"
+msgstr "Fout bij het blokkeren van de gebruiker"
+
+msgid "Confirm"
+msgstr "Bevestigen"
+
+msgid "Add tag"
+msgstr "Label toevoegen"
+
+msgid "First"
+msgstr "Eerste"
+
+msgid "First page"
+msgstr "Eerste pagina"
+
+msgid "Prev"
+msgstr "Vorige"
+
+msgid "Previous page"
+msgstr "Vorige pagina"
+
+msgid "Next"
+msgstr "Volgende"
+
+msgid "Next page"
+msgstr "Volgende pagina"
+
+msgid "Last"
+msgstr "Laatste"
+
+msgid "Last page"
+msgstr "Laatste pagina"
+
+#, php-format
+msgid "Page %1$d of %2$d"
+msgstr "Pagina %1$d van %2$d"
+
+msgid "Network error — please try again."
+msgstr "Netwerkfout — probeer het opnieuw."
+
+msgid "Site Pages"
+msgstr "Sitepagina's"
+
+msgid "Teach the AI what it needs to know about your business."
+msgstr "Leer de AI wat die over je bedrijf moet weten."
+
+#, php-format
+msgid "%s ago"
+msgstr "%s geleden"
+
+msgid "Welcome — let's give the AI something to work with."
+msgstr "Welkom — laten we de AI iets geven om mee te werken."
+
+msgid "Your Knowledge Base is empty. Pick the path that fits — you can always add more later."
+msgstr "Je kennisbank is leeg. Kies de route die bij je past — je kunt later altijd meer toevoegen."
+
+msgid "Start with Base Knowledge"
+msgstr "Begin met basiskennis"
+
+msgid "Your business identity, in 2-3 paragraphs"
+msgstr "Je bedrijfsidentiteit in 2-3 alinea's"
+
+msgid "Or upload a PDF"
+msgstr "Of upload een PDF"
+
+msgid "A manual the AI can link to"
+msgstr "Een handleiding waar de AI naar kan linken"
+
+msgid "Knowledge Base Guide"
+msgstr "Handleiding kennisbank"
+
+msgid "KB Health"
+msgstr "Gezondheid kennisbank"
+
+msgid "Recalculate"
+msgstr "Opnieuw berekenen"
+
+msgid "Coverage Score"
+msgstr "Dekkingsscore"
+
+msgid "Coverage Score formula"
+msgstr "Formule dekkingsscore"
+
+msgid "Excellent — the AI has rich context."
+msgstr "Uitstekend — de AI heeft veel context."
+
+msgid "Good — add more sources for better answers."
+msgstr "Goed — voeg meer bronnen toe voor betere antwoorden."
+
+msgid "Fair — consider adding snippets and documents."
+msgstr "Redelijk — overweeg fragmenten en documenten toe te voegen."
+
+msgid "Thin — the AI has very little to work with."
+msgstr "Mager — de AI heeft heel weinig om mee te werken."
+
+msgid "Base knowledge"
+msgstr "Basiskennis"
+
+msgid "Base"
+msgstr "Basis"
+
+msgid "Snippets"
+msgstr "Fragmenten"
+
+msgid "PDF reference documents — admin-uploaded PDFs the AI can link customers to (full content not embedded in the prompt)."
+msgstr "PDF-referentiedocumenten — door de beheerder geüploade PDF's waar de AI klanten naar kan verwijzen (de volledige inhoud staat niet in de prompt)."
+
+msgid "PDF"
+msgstr "PDF"
+
+msgid "Synced site pages currently visible to the AI (excluded pages are not counted)."
+msgstr "Gesynchroniseerde sitepagina's die nu zichtbaar zijn voor de AI (uitgesloten pagina's tellen niet mee)."
+
+msgid "Pages"
+msgstr "Pagina's"
+
+msgid "chars in AI prompt"
+msgstr "tekens in AI-prompt"
+
+msgid "(untitled)"
+msgstr "(zonder titel)"
+
+msgid "Knowledge Gaps"
+msgstr "Kennishiaten"
+
+msgid "Questions that stumped the AI (last 60 days)"
+msgstr "Vragen waar de AI geen antwoord op had (afgelopen 60 dagen)"
+
+msgid "No gaps detected"
+msgstr "Geen hiaten gevonden"
+
+msgid "Either your AI is answering well, or there isn't enough conversation data yet."
+msgstr "Of je AI antwoordt goed, of er zijn nog niet genoeg gespreksgegevens."
+
+msgid "Triggered escalation"
+msgstr "Escalatie geactiveerd"
+
+msgid "escalated"
+msgstr "geëscaleerd"
+
+msgid "Low satisfaction rating"
+msgstr "Lage tevredenheidsscore"
+
+msgid "low"
+msgstr "laag"
+
+msgid "Create a snippet to answer this"
+msgstr "Maak een fragment om dit te beantwoorden"
+
+msgid "Answer"
+msgstr "Antwoord"
+
+msgid "Dismiss this gap — it will not show in this list again, even if the question keeps recurring."
+msgstr "Dit hiaat negeren — het verschijnt niet meer in deze lijst, ook niet als de vraag blijft terugkomen."
+
+msgid "Dismiss gap"
+msgstr "Hiaat negeren"
+
+msgid "Base Knowledge"
+msgstr "Basiskennis"
+
+msgid "Enter free-form knowledge about your business: policies, FAQs, brand voice, shipping info, etc. This is injected into every AI prompt."
+msgstr "Vul vrije tekst in over je bedrijf: beleid, veelgestelde vragen, merkstem, verzendinformatie enz. Dit wordt aan elke AI-prompt toegevoegd."
+
+msgid "Our company was founded in 2020. We offer free shipping on orders over $50. Our return policy allows returns within 30 days…"
+msgstr "Ons bedrijf is opgericht in 2020. We bieden gratis verzending bij bestellingen boven € 50. Volgens ons retourbeleid kun je binnen 30 dagen retourneren…"
+
+#, php-format
+msgid "%d characters used."
+msgstr "%d tekens gebruikt."
+
+msgid "Save Base Knowledge"
+msgstr "Basiskennis opslaan"
+
+msgid "Knowledge Snippets"
+msgstr "Kennisfragmenten"
+
+msgid "Open the Add Snippet form below to create a custom snippet from scratch."
+msgstr "Open het formulier Fragment toevoegen hieronder om helemaal zelf een fragment te maken."
+
+msgid "+ Add Snippet"
+msgstr "+ Fragment toevoegen"
+
+msgid "Install 10 pre-written starter snippets covering common e-commerce topics. Existing snippets are kept."
+msgstr "Installeer 10 kant-en-klare startfragmenten over veelvoorkomende webshoponderwerpen. Bestaande fragmenten blijven behouden."
+
+msgid "Delete every starter snippet and reinstall the shipped templates from scratch. Your custom snippets are kept. Cannot be undone."
+msgstr "Verwijder alle startfragmenten en installeer de meegeleverde sjablonen opnieuw. Je eigen fragmenten blijven behouden. Kan niet ongedaan worden gemaakt."
+
+msgid "Search snippets by title or content…"
+msgstr "Fragmenten zoeken op titel of inhoud…"
+
+msgid "Search snippets"
+msgstr "Fragmenten zoeken"
+
+msgid "Weight"
+msgstr "Gewicht"
+
+msgid "No snippets match your search. Try a different query or click ✕ to clear."
+msgstr "Geen fragmenten gevonden. Probeer een andere zoekterm of klik op ✕ om te wissen."
+
+msgid "No snippets yet. Add one below."
+msgstr "Nog geen fragmenten. Voeg er hieronder een toe."
+
+msgid "This snippet contains __REPLACE_ME_*__ placeholders. Edit it to fill in your store-specific values — placeholder-bearing snippets are skipped at runtime so customers never see literal placeholder text."
+msgstr "Dit fragment bevat __REPLACE_ME_*__-plaatshouders. Bewerk het en vul de gegevens van je eigen winkel in — fragmenten met plaatshouders worden tijdens gebruik overgeslagen, zodat klanten nooit letterlijke plaatshoudertekst zien."
+
+msgid "Needs customization"
+msgstr "Moet nog worden aangepast"
+
+msgid "Add Snippet"
+msgstr "Fragment toevoegen"
+
+msgid "Return Policy"
+msgstr "Retourbeleid"
+
+msgid "We accept returns within 30 days of purchase…"
+msgstr "We accepteren retouren binnen 30 dagen na aankoop…"
+
+msgid "Priority Weight"
+msgstr "Prioriteitsgewicht"
+
+msgid "Higher weight = placed earlier in the AI context."
+msgstr "Hoger gewicht = eerder geplaatst in de AI-context."
+
+msgid "Save Snippet"
+msgstr "Fragment opslaan"
+
+msgid "AI prompt status:"
+msgstr "Status AI-prompt:"
+
+#, php-format
+msgid "%1$d of %2$d discovered page(s) reach the AI prompt (rest are excluded via the toggle)."
+msgstr "%1$d van %2$d gevonden pagina('s) bereiken de AI-prompt (de rest is uitgesloten met de schakelaar)."
+
+msgid "Enable Site Content Sync"
+msgstr "Synchronisatie van site-inhoud inschakelen"
+
+msgid "Post types to sync"
+msgstr "Berichttypen om te synchroniseren"
+
+msgid "Choose which content types to discover. Pages are recommended (FAQ, shipping, contact). Posts add your blog content. WooCommerce products are excluded — they're already synced separately via the Product Catalog."
+msgstr "Kies welke inhoudstypen worden gezocht. Pagina's worden aanbevolen (veelgestelde vragen, verzending, contact). Berichten voegen je bloginhoud toe. WooCommerce-producten worden uitgesloten — die worden al apart gesynchroniseerd via de productcatalogus."
+
+msgid "Inline content limit (chars)"
+msgstr "Limiet voor volledige inhoud (tekens)"
+
+msgid "Pages shorter than this get their full content embedded in the AI's knowledge. Longer pages render as a title + URL + short summary so the AI can recommend the link without bloating the prompt. Default 1500 fits typical FAQ / contact pages inline."
+msgstr "Van pagina's die korter zijn dan dit wordt de volledige inhoud in de kennis van de AI opgenomen. Langere pagina's worden weergegeven als titel + URL + korte samenvatting, zodat de AI de link kan aanbevelen zonder de prompt op te blazen. De standaardwaarde 1500 past voor gewone FAQ- / contactpagina's."
+
+msgid "Sync now"
+msgstr "Nu synchroniseren"
+
+#, php-format
+msgid "Last synced: %s"
+msgstr "Laatst gesynchroniseerd: %s"
+
+msgid "Never synced yet — click \"Sync now\" to discover your site content."
+msgstr "Nog nooit gesynchroniseerd — klik op “Nu synchroniseren” om de inhoud van je site te vinden."
+
+msgid "Mode"
+msgstr "Modus"
+
+msgid "Length"
+msgstr "Lengte"
+
+msgid "Last Synced"
+msgstr "Laatst gesynchroniseerd"
+
+msgid "Included"
+msgstr "Inbegrepen"
+
+msgid "No pages synced yet."
+msgstr "Nog geen pagina's gesynchroniseerd."
+
+msgid "Click \"Sync now\" above to discover your published pages, then choose which ones the AI can use."
+msgstr "Klik hierboven op “Nu synchroniseren” om je gepubliceerde pagina's te vinden en kies daarna welke de AI mag gebruiken."
+
+msgid "Last sync failed"
+msgstr "Laatste synchronisatie mislukt"
+
+#, php-format
+msgid "Auto (%s)"
+msgstr "Auto (%s)"
+
+msgid "Inline"
+msgstr "Volledig"
+
+msgid "Link"
+msgstr "Link"
+
+msgid "Re-sync from current post content"
+msgstr "Opnieuw synchroniseren vanuit de huidige inhoud"
+
+msgid "Remove this page from the AI's knowledge (the WordPress page itself is not deleted)"
+msgstr "Deze pagina uit de kennis van de AI verwijderen (de WordPress-pagina zelf wordt niet verwijderd)"
+
+msgid "Import from Document"
+msgstr "Importeren uit document"
+
+msgid "Drop files here or click to browse"
+msgstr "Sleep bestanden hierheen of klik om te bladeren"
+
+msgid "Drop files here"
+msgstr "Sleep bestanden hierheen"
+
+msgid "or click to browse"
+msgstr "of klik om te bladeren"
+
+msgid "PDF, DOCX, TXT — max 5MB"
+msgstr "PDF, DOCX, TXT — max. 5 MB"
+
+msgid "Parsed Content Preview"
+msgstr "Voorbeeld van de ingelezen inhoud"
+
+msgid "Snippet Title"
+msgstr "Titel van het fragment"
+
+msgid "Imported: filename.pdf"
+msgstr "Geïmporteerd: bestandsnaam.pdf"
+
+msgid "Import Content"
+msgstr "Inhoud importeren"
+
+msgid "PDF Reference Documents (sent as links in the chat)"
+msgstr "PDF-referentiedocumenten (als link in de chat verstuurd)"
+
+msgid "PDFs uploaded here are stored on the server. The AI receives only each file's title + URL + a short 80-word summary — NOT the full content — so the assistant can send customers a link to the file rather than pasting its contents into a reply. Maximum 20 PDFs."
+msgstr "PDF's die je hier uploadt, worden op de server opgeslagen. De AI krijgt van elk bestand alleen de titel + URL + een korte samenvatting van 80 woorden — NIET de volledige inhoud — zodat de assistent klanten een link naar het bestand kan sturen in plaats van de inhoud in een antwoord te plakken. Maximaal 20 PDF's."
+
+msgid "Size"
+msgstr "Grootte"
+
+msgid "File"
+msgstr "Bestand"
+
+msgid "No PDFs uploaded yet. Use the \"Import from Document\" section above to store one."
+msgstr "Nog geen PDF's geüpload. Gebruik de sectie “Importeren uit document” hierboven om er een op te slaan."
+
+msgid "Include products in AI context"
+msgstr "Producten opnemen in de AI-context"
+
+msgid "The AI will know your product names, prices, stock, and descriptions."
+msgstr "De AI kent dan je productnamen, prijzen, voorraad en beschrijvingen."
+
+#, php-format
+msgid "%d published products will be included (up to 20 are injected per request)."
+msgstr "%d gepubliceerde producten worden opgenomen (per verzoek worden er maximaal 20 meegestuurd)."
+
+msgid "PDF Reference Documents"
+msgstr "PDF-referentiedocumenten"
+
+#, php-format
+msgid "%d chars"
+msgstr "%d tekens"
+
+#, php-format
+msgid "%s KB"
+msgstr "%s kB"
+
+#, php-format
+msgid "%s chars"
+msgstr "%s tekens"
+
+msgid "What does the AI currently know?"
+msgstr "Wat weet de AI op dit moment?"
+
+#, php-format
+msgid "Total: %d characters"
+msgstr "Totaal: %d tekens"
+
+msgid "No knowledge configured yet."
+msgstr "Nog geen kennis ingesteld."
+
+msgid "Test My Knowledge"
+msgstr "Mijn kennis testen"
+
+msgid "Simulator"
+msgstr "Simulator"
+
+msgid "Customer question"
+msgstr "Vraag van de klant"
+
+msgid "e.g. What's your return policy? / How long does shipping take? / Do you have this in red?"
+msgstr "bijv. Wat is jullie retourbeleid? / Hoe lang duurt de verzending? / Hebben jullie dit ook in het rood?"
+
+msgid "Advanced context (optional)"
+msgstr "Geavanceerde context (optioneel)"
+
+msgid "Page context"
+msgstr "Paginacontext"
+
+msgid "General page"
+msgstr "Algemene pagina"
+
+msgid "What page the simulated customer is on. Affects page-aware sections of the system prompt."
+msgstr "Op welke pagina de gesimuleerde klant zit. Heeft invloed op de paginagevoelige delen van de systeemprompt."
+
+msgid "Run test"
+msgstr "Test uitvoeren"
+
+msgid "AI response"
+msgstr "Antwoord van de AI"
+
+msgid "Type a question above and click \"Run test\" to see what the AI would say."
+msgstr "Typ hierboven een vraag en klik op “Test uitvoeren” om te zien wat de AI zou zeggen."
+
+msgid "Knowledge Base Guide table of contents"
+msgstr "Inhoudsopgave van de handleiding kennisbank"
+
+msgid "Jump to"
+msgstr "Ga naar"
+
+msgid "How the AI uses your knowledge"
+msgstr "Hoe de AI je kennis gebruikt"
+
+msgid "Every entry on this page is compiled into a single block of text — the \"system prompt\" — that the AI receives BEFORE every customer message. The AI can quote, summarize, or paraphrase anything in there. Whatever isn't here, the AI doesn't know."
+msgstr "Alle items op deze pagina worden samengevoegd tot één tekstblok — de “systeemprompt” — die de AI VÓÓR elk bericht van een klant ontvangt. De AI kan alles daaruit citeren, samenvatten of in eigen woorden weergeven. Wat hier niet staat, weet de AI niet."
+
+msgid "What gets included"
+msgstr "Wat wordt meegenomen"
+
+msgid "Base Knowledge — full text, always."
+msgstr "Basiskennis — volledige tekst, altijd."
+
+msgid "Snippets — full text, sorted by Priority Weight."
+msgstr "Fragmenten — volledige tekst, gesorteerd op prioriteitsgewicht."
+
+msgid "Site Pages (auto-synced) — full content for short pages, title + URL + summary for long ones."
+msgstr "Sitepagina's (automatisch gesynchroniseerd) — volledige inhoud voor korte pagina's, titel + URL + samenvatting voor lange."
+
+msgid "PDF Reference Documents — title + URL + an 80-word summary (NOT the full content; the AI sends a link)."
+msgstr "PDF-referentiedocumenten — titel + URL + een samenvatting van 80 woorden (NIET de volledige inhoud; de AI stuurt een link)."
+
+msgid "Token budget matters"
+msgstr "Het tokenbudget telt"
+
+msgid "Every character in the system prompt costs tokens (and money) on every customer message. Use the \"What does the AI currently know?\" preview at the bottom of this page to see your current size; the per-source character counts in the Sources list tell you which entries are heaviest. Aim for under ~12,000 chars total for cost-effective performance."
+msgstr "Elk teken in de systeemprompt kost tokens (en geld) bij elk bericht van een klant. Gebruik het voorbeeld “Wat weet de AI op dit moment?” onderaan deze pagina om de huidige omvang te zien; het aantal tekens per bron in de lijst Bronnen laat zien welke items het zwaarst zijn. Mik op minder dan ~12.000 tekens in totaal voor een kostenefficiënt resultaat."
+
+msgid "Best for"
+msgstr "Het meest geschikt voor"
+
+msgid "Identity facts the AI must always know — your business name, what you sell, who you serve, your tone of voice."
+msgstr "Basisgegevens die de AI altijd moet kennen — je bedrijfsnaam, wat je verkoopt, voor wie, je tone of voice."
+
+msgid "Universal policies — return window, shipping zones, warranty terms, business hours."
+msgstr "Algemeen beleid — retourtermijn, verzendgebieden, garantievoorwaarden, openingstijden."
+
+msgid "Brand-voice instructions — \"Always sign off with our slogan\" / \"Don't mention competitor names\"."
+msgstr "Instructies voor de merkstem — “Sluit altijd af met onze slogan” / “Noem geen namen van concurrenten”."
+
+msgid "Not ideal for"
+msgstr "Minder geschikt voor"
+
+msgid "The Base Knowledge textarea auto-saves on blur and 700ms after each keystroke. The character counter under the textarea shows the live length."
+msgstr "Het tekstvak Basiskennis wordt automatisch opgeslagen als je het veld verlaat en 700 ms na elke toetsaanslag. De teller onder het tekstvak toont de actuele lengte."
+
+msgid "FAQ-style answers — \"How do I cancel my subscription?\" / \"Do you ship to Canada?\""
+msgstr "Antwoorden in FAQ-stijl — “Hoe zeg ik mijn abonnement op?” / “Verzenden jullie naar België?”"
+
+msgid "Per-product talking points that don't fit in the WooCommerce description — \"The X-Power V2 fixes the cooling issue from V1\"."
+msgstr "Gesprekspunten per product die niet in de WooCommerce-beschrijving passen — “De X-Power V2 lost het koelprobleem van de V1 op”."
+
+msgid "Edge-case policies — \"We accept returns past 30 days for orders flagged in our system as gift purchases\"."
+msgstr "Beleid voor uitzonderingen — “We accepteren retouren na 30 dagen voor bestellingen die in ons systeem als cadeau zijn gemarkeerd”."
+
+msgid "Higher weight = appears earlier in the system prompt. AIs read top-to-bottom and weight earlier content more heavily, so urgent / common / brand-voice entries should sit at 8–10. Edge cases and rare answers can sit at 1–3."
+msgstr "Hoger gewicht = eerder in de systeemprompt. AI-modellen lezen van boven naar beneden en laten eerdere inhoud zwaarder meetellen, dus dringende / veelvoorkomende / merkstem-items horen op 8–10. Uitzonderingen en zeldzame antwoorden kunnen op 1–3."
+
+msgid "Site Pages (automatic content sync)"
+msgstr "Sitepagina's (automatische synchronisatie van inhoud)"
+
+msgid "Smart hybrid mode"
+msgstr "Slimme hybride modus"
+
+msgid "Each page is automatically classified by length:"
+msgstr "Elke pagina wordt automatisch ingedeeld op lengte:"
+
+msgid "Short pages (under 1,500 chars)"
+msgstr "Korte pagina's (minder dan 1.500 tekens)"
+
+msgid "full content embedded inline. The AI reads it and answers from it directly. Typical fit: FAQ, shipping policy, contact page, \"About us\" intro."
+msgstr "de volledige inhoud wordt opgenomen. De AI leest die en antwoordt er direct uit. Geschikt voor: veelgestelde vragen, verzendbeleid, contactpagina, korte introductie “Over ons”."
+
+msgid "Long pages (1,500 chars or more)"
+msgstr "Lange pagina's (1.500 tekens of meer)"
+
+msgid "rendered as a title + URL + 200-char summary only. The AI knows the page exists and what it covers, and recommends the link to the customer instead of pasting the whole page. Typical fit: detailed buying guides, long blog posts, terms of service."
+msgstr "alleen weergegeven als titel + URL + samenvatting van 200 tekens. De AI weet dat de pagina bestaat en waar die over gaat, en raadt de klant de link aan in plaats van de hele pagina te plakken. Geschikt voor: uitgebreide koopgidsen, lange blogberichten, algemene voorwaarden."
+
+msgid "The Mode column — what each value means"
+msgstr "De kolom Modus — wat elke waarde betekent"
+
+msgid "The Mode dropdown on each row in the Site Pages table controls how that page is sent to the AI in the system prompt. Three values:"
+msgstr "Het keuzemenu Modus in elke rij van de tabel Sitepagina's bepaalt hoe die pagina in de systeemprompt naar de AI gaat. Drie waarden:"
+
+msgid "Auto (inline) / Auto (link)"
+msgstr "Auto (volledig) / Auto (link)"
+
+msgid "the default. The plugin decides automatically based on the page's character length, compared against the \"Inline content limit\" you set in the section's settings (default 1,500 chars). If the page is shorter than the limit it shows \"Auto (inline)\" — full content gets embedded inline. If the page is longer it shows \"Auto (link)\" — only title + URL + summary gets included. The mode in parentheses is what auto-detection chose for THIS page based on its current length."
+msgstr "de standaard. De plugin beslist automatisch op basis van het aantal tekens van de pagina, vergeleken met de “Limiet voor volledige inhoud” die je in de instellingen van de sectie hebt ingesteld (standaard 1.500 tekens). Is de pagina korter dan de limiet, dan staat er “Auto (volledig)” — de volledige inhoud wordt opgenomen. Is de pagina langer, dan staat er “Auto (link)” — alleen titel + URL + samenvatting worden meegenomen. De modus tussen haakjes is wat de automatische detectie voor DEZE pagina heeft gekozen op basis van de huidige lengte."
+
+msgid "Inline (manual override)"
+msgstr "Volledig (handmatig ingesteld)"
+
+msgid "forces full content into the AI's knowledge regardless of length. Use this for a critical page (e.g. an FAQ that's 3,000 chars) where you want the AI to be able to quote every line directly, even though it's above the auto threshold."
+msgstr "zet de volledige inhoud altijd in de kennis van de AI, ongeacht de lengte. Gebruik dit voor een belangrijke pagina (bijv. een FAQ van 3.000 tekens) waarvan de AI elke regel direct moet kunnen citeren, ook al zit die boven de automatische grens."
+
+msgid "Link (manual override)"
+msgstr "Link (handmatig ingesteld)"
+
+msgid "forces title + URL + summary only, regardless of length. Use this for a short page (e.g. a 500-char \"Sign up for our newsletter\" page) where you don't want the full content cluttering the prompt — the AI just knows the page exists and can recommend the link."
+msgstr "neemt altijd alleen titel + URL + samenvatting op, ongeacht de lengte. Gebruik dit voor een korte pagina (bijv. een pagina “Schrijf je in voor onze nieuwsbrief” van 500 tekens) waarvan je de volledige inhoud niet in de prompt wilt — de AI weet alleen dat de pagina bestaat en kan de link aanraden."
+
+msgid "Effect on the AI's behavior:"
+msgstr "Effect op het gedrag van de AI:"
+
+msgid "Inline pages"
+msgstr "Volledige pagina's"
+
+msgid "the AI reads the full content and can quote/paraphrase any part of it. Best for FAQ, shipping policy, contact info, anything the AI must answer DIRECTLY from."
+msgstr "de AI leest de volledige inhoud en kan elk deel ervan citeren of in eigen woorden weergeven. Het beste voor veelgestelde vragen, verzendbeleid, contactgegevens en alles waar de AI DIRECT antwoord uit moet geven."
+
+msgid "Link pages"
+msgstr "Linkpagina's"
+
+msgid "the AI knows the page exists, what it covers (from the summary), and where to send the customer. It recommends the link rather than pasting content. Best for long blog posts, detailed buying guides, terms of service."
+msgstr "de AI weet dat de pagina bestaat, waar die over gaat (uit de samenvatting) en waar de klant heen moet. De AI raadt de link aan in plaats van de inhoud te plakken. Het beste voor lange blogberichten, uitgebreide koopgidsen en algemene voorwaarden."
+
+msgid "Token cost trade-off"
+msgstr "Afweging tokenkosten"
+
+msgid "Inline pages bloat every customer message's prompt by their full character count. Link pages cost ~50 tokens regardless of the actual page length. If you have a 10,000-char policy page, leaving it as Link saves ~2,500 tokens on every chat — and the AI still recommends the link when the topic comes up."
+msgstr "Volledige pagina's maken de prompt van elk klantbericht groter met hun volledige aantal tekens. Linkpagina's kosten ~50 tokens, ongeacht de echte lengte van de pagina. Heb je een beleidspagina van 10.000 tekens, dan bespaar je met Link ~2.500 tokens per chat — en de AI raadt de link nog steeds aan als het onderwerp ter sprake komt."
+
+msgid "Live updates"
+msgstr "Live updates"
+
+msgid "Edit a page in WordPress → save → the AI picks up the new content automatically (via the save_post hook)."
+msgstr "Bewerk een pagina in WordPress → sla op → de AI neemt de nieuwe inhoud automatisch over (via de save_post-hook)."
+
+msgid "Unpublish a page → the row is removed from the AI's knowledge automatically."
+msgstr "Zet een pagina terug naar niet-gepubliceerd → de rij wordt automatisch uit de kennis van de AI verwijderd."
+
+msgid "Delete a page in WordPress → the row is removed automatically."
+msgstr "Verwijder een pagina in WordPress → de rij wordt automatisch verwijderd."
+
+msgid "A daily cron also runs as a catch-all to pick up changes any hook missed (direct DB writes, plugin imports, WP-CLI updates)."
+msgstr "Een dagelijkse cron-taak draait ook als vangnet om wijzigingen op te pikken die een hook heeft gemist (directe databasewijzigingen, imports door plugins, updates via WP-CLI)."
+
+msgid "What's automatically excluded"
+msgstr "Wat automatisch wordt uitgesloten"
+
+msgid "Three types of content are auto-skipped because the AI doesn't need to (and shouldn't) read them:"
+msgstr "Drie soorten inhoud worden automatisch overgeslagen, omdat de AI ze niet hoeft (en niet moet) lezen:"
+
+msgid "WooCommerce Cart, Checkout, and My Account pages"
+msgstr "De WooCommerce-pagina's Winkelwagen, Checkout en Mijn account"
+
+msgid "WooCommerce products"
+msgstr "WooCommerce-producten"
+
+msgid "already synced separately via the Product Catalog system. Syncing them here would duplicate the data and cost more tokens."
+msgstr "die worden al apart gesynchroniseerd via het productcatalogussysteem. Ze hier synchroniseren zou de gegevens verdubbelen en meer tokens kosten."
+
+msgid "Pages you leave inactive"
+msgstr "Pagina's die je inactief laat"
+
+msgid "switch off the per-row Included toggle for legal boilerplate, internal-use pages, or anything else you want to keep out of the AI's knowledge without deleting from your site."
+msgstr "zet de schakelaar Inbegrepen in de rij uit voor juridische standaardteksten, interne pagina's of alles wat je buiten de kennis van de AI wilt houden zonder het van je site te verwijderen."
+
+msgid "Pages worth syncing"
+msgstr "Pagina's die het synchroniseren waard zijn"
+
+msgid "These WC system pages are NOT auto-skipped — they typically have legitimate informational content the AI should be able to quote:"
+msgstr "Deze WooCommerce-systeempagina's worden NIET automatisch overgeslagen — ze bevatten meestal nuttige informatie die de AI moet kunnen citeren:"
+
+msgid "Shop page (admin-authored intro text, if any)."
+msgstr "Winkelpagina (introductietekst van de beheerder, als die er is)."
+
+msgid "Terms & Conditions / Privacy Policy / Refund Policy — often required by law and frequently asked about."
+msgstr "Algemene voorwaarden / Privacybeleid / Terugbetalingsbeleid — vaak wettelijk verplicht en vaak gevraagd."
+
+msgid "About / Contact / FAQ — universal \"AI must know this\" content."
+msgstr "Over ons / Contact / FAQ — algemene inhoud die “de AI moet weten”."
+
+msgid "How to set it up"
+msgstr "Zo stel je het in"
+
+msgid "Different model from every other section: instead of putting the parsed content into the system prompt, the AI receives only the file's title + URL + an 80-word summary. When relevant, the AI sends the customer a link to the file rather than pasting its contents."
+msgstr "Werkt anders dan alle andere secties: in plaats van de ingelezen inhoud in de systeemprompt te zetten, krijgt de AI alleen de titel + URL + een samenvatting van 80 woorden van het bestand. Als het relevant is, stuurt de AI de klant een link naar het bestand in plaats van de inhoud te plakken."
+
+msgid "User manuals, datasheets, warranty certificates, terms of service — long documents the customer should read in their original layout, not summarized in a chat reply."
+msgstr "Handleidingen, datasheets, garantiecertificaten, algemene voorwaarden — lange documenten die de klant in de originele opmaak moet lezen, niet samengevat in een chatantwoord."
+
+msgid "Files with images, diagrams, or formatting that don't survive being pasted as plain text."
+msgstr "Bestanden met afbeeldingen, diagrammen of opmaak die niet overleven als je ze als platte tekst plakt."
+
+msgid "Why not just paste the content?"
+msgstr "Waarom niet gewoon de inhoud plakken?"
+
+msgid "A 50-page PDF would dominate the system prompt — every customer message would cost a fortune in tokens, and other knowledge would get crowded out. The link-only model lets the AI surface the file when relevant without bloating every conversation."
+msgstr "Een PDF van 50 pagina's zou de systeemprompt overheersen — elk klantbericht zou een fortuin aan tokens kosten en andere kennis zou worden verdrongen. Met alleen een link kan de AI het bestand aanbieden als het relevant is, zonder elk gesprek te verzwaren."
+
+msgid "Compiled Knowledge preview"
+msgstr "Voorbeeld van de samengestelde kennis"
+
+msgid "Two parts of the preview"
+msgstr "Twee delen van het voorbeeld"
+
+msgid "A monospace text excerpt — the first 1,500 characters of the actual compiled prompt. Useful for verifying instruction phrasing."
+msgstr "Een tekstfragment in monospace — de eerste 1.500 tekens van de echte samengestelde prompt. Handig om de formulering van instructies te controleren."
+
+msgid "Test My Knowledge (simulator)"
+msgstr "Mijn kennis testen (simulator)"
+
+msgid "A safe sandbox at the bottom of the page that lets you ask the AI a question — exactly as a customer would — and see what it would answer based on your CURRENT knowledge base. Lets you verify coverage before customers test it for you."
+msgstr "Een veilige testomgeving onderaan de pagina waarin je de AI een vraag stelt — precies zoals een klant dat zou doen — en ziet wat die zou antwoorden op basis van je HUIDIGE kennisbank. Zo controleer je de dekking voordat klanten het voor je testen."
+
+msgid "What you can configure per test"
+msgstr "Wat je per test kunt instellen"
+
+msgid "The question"
+msgstr "De vraag"
+
+msgid "free-form textarea. Type whatever a customer might ask (Cmd/Ctrl+Enter to run)."
+msgstr "vrij tekstvak. Typ wat een klant zou kunnen vragen (Cmd/Ctrl+Enter om uit te voeren)."
+
+msgid "general / product / cart / checkout / account / category. Some prompt sections are page-context-aware."
+msgstr "algemeen / product / winkelwagen / checkout / account / categorie. Sommige delen van de prompt houden rekening met de paginacontext."
+
+msgid "What you see in the result"
+msgstr "Wat je in het resultaat ziet"
+
+msgid "The AI's reply, rendered with markdown (bold, links, code)."
+msgstr "Het antwoord van de AI, weergegeven met markdown (vet, links, code)."
+
+msgid "This is a simulator — nothing real happens"
+msgstr "Dit is een simulator — er gebeurt niets echt"
+
+msgid "When to use it"
+msgstr "Wanneer je het gebruikt"
+
+msgid "After adding new snippets / site pages — verify the AI uses them correctly."
+msgstr "Na het toevoegen van nieuwe fragmenten / sitepagina's — controleer of de AI ze goed gebruikt."
+
+msgid "Before going live — run 5-10 common customer questions to stress-test coverage."
+msgstr "Voordat je live gaat — stel 5-10 veelgestelde klantvragen om de dekking grondig te testen."
+
+msgid "When a customer reports an unexpected answer — feed their question into the simulator to reproduce and diagnose."
+msgstr "Als een klant een onverwacht antwoord meldt — voer de vraag in de simulator in om het na te bootsen en te onderzoeken."
+
+msgid "Your session may have expired. Please reload the page (F5) and try again."
+msgstr "Je sessie is mogelijk verlopen. Laad de pagina opnieuw (F5) en probeer het nog eens."
+
+msgid "Failed to dismiss gap."
+msgstr "Hiaat negeren mislukt."
+
+#, php-format
+msgid "%d source"
+msgstr "%d bron"
+
+#, php-format
+msgid "%d sources"
+msgstr "%d bronnen"
+
+msgid "Starter snippets installed."
+msgstr "Startfragmenten geïnstalleerd."
+
+msgid "Failed to install starter snippets."
+msgstr "Installeren van startfragmenten mislukt."
+
+msgid "Default snippets restored."
+msgstr "Standaardfragmenten hersteld."
+
+msgid "Failed to restore default snippets."
+msgstr "Herstellen van standaardfragmenten mislukt."
+
+msgid "Install Starter Snippets"
+msgstr "Startfragmenten installeren"
+
+msgid "Install Snippets"
+msgstr "Fragmenten installeren"
+
+msgid "Restore Default Snippets"
+msgstr "Standaardfragmenten herstellen"
+
+msgid "This will DELETE every starter snippet currently in your knowledge base — including any you have customized — and reinstall the 10 shipped templates fresh. Your custom snippets (ones you authored from scratch, not from a template) are NOT touched. Each reinstalled snippet will need to be customized again to replace the __REPLACE_ME_*__ placeholders. This action cannot be undone. Continue?"
+msgstr "Hiermee worden ALLE startfragmenten in je kennisbank VERWIJDERD — ook de fragmenten die je hebt aangepast — en worden de 10 meegeleverde sjablonen opnieuw geïnstalleerd. Je eigen fragmenten (die je zelf hebt geschreven, niet op basis van een sjabloon) blijven ongemoeid. Elk opnieuw geïnstalleerd fragment moet je weer aanpassen om de __REPLACE_ME_*__-plaatshouders te vervangen. Dit kan niet ongedaan worden gemaakt. Doorgaan?"
+
+msgid "Upload failed."
+msgstr "Uploaden mislukt."
+
+msgid "Please enter a question first."
+msgstr "Vul eerst een vraag in."
+
+msgid "Asking the AI…"
+msgstr "De AI wordt gevraagd…"
+
+msgid "Server returned an unexpected response."
+msgstr "De server gaf een onverwacht antwoord."
+
+msgid "Test failed."
+msgstr "Test mislukt."
+
+msgid "Prompt:"
+msgstr "Prompt:"
+
+msgid "Done."
+msgstr "Klaar."
+
+msgid "Network error — try again."
+msgstr "Netwerkfout — probeer het opnieuw."
+
+msgid "Syncing…"
+msgstr "Synchroniseren…"
+
+msgid "Sync complete."
+msgstr "Synchronisatie voltooid."
+
+msgid "Last synced:"
+msgstr "Laatst gesynchroniseerd:"
+
+msgid "Sync failed."
+msgstr "Synchronisatie mislukt."
+
+msgid "Page refreshed."
+msgstr "Pagina vernieuwd."
+
+msgid "Refresh failed."
+msgstr "Vernieuwen mislukt."
+
+msgid "Page removed from AI knowledge."
+msgstr "Pagina verwijderd uit de kennis van de AI."
+
+msgid "Remove failed."
+msgstr "Verwijderen mislukt."
+
+msgid "Remove from AI knowledge?"
+msgstr "Verwijderen uit de kennis van de AI?"
+
+msgid "This only removes the page from the AI's knowledge. The WordPress page itself is not deleted. You can re-sync it later via \"Sync now\"."
+msgstr "Hiermee wordt de pagina alleen uit de kennis van de AI verwijderd. De WordPress-pagina zelf wordt niet verwijderd. Je kunt hem later opnieuw synchroniseren via “Nu synchroniseren”."
+
+msgid "Remove this page from the AI knowledge?"
+msgstr "Deze pagina uit de kennis van de AI verwijderen?"
+
+msgid "Could not save include state."
+msgstr "Kan de status Inbegrepen niet opslaan."
+
+msgid "Mode updated."
+msgstr "Modus bijgewerkt."
+
+msgid "Mode update failed."
+msgstr "Bijwerken van de modus mislukt."
+
+msgid "Maybe later"
+msgstr "Misschien later"
+
+msgid "Is everything working right now?"
+msgstr "Werkt alles op dit moment?"
+
+msgid "How's the chatbot performing this period?"
+msgstr "Hoe presteert de chatbot in deze periode?"
+
+msgid "What revenue is the chatbot driving + quick actions."
+msgstr "Welke omzet levert de chatbot op + snelle acties."
+
+msgid "Daily volume + when customers chat."
+msgstr "Dagelijks volume + wanneer klanten chatten."
+
+msgid "Are customers happy and what are they asking about?"
+msgstr "Zijn klanten tevreden en waar vragen ze naar?"
+
+msgid "How's your team performing right now?"
+msgstr "Hoe presteert je team op dit moment?"
+
+msgid "Knowledge base and per-page chat activity."
+msgstr "Kennisbank en chatactiviteit per pagina."
+
+msgid "Print / Save as PDF"
+msgstr "Afdrukken / Opslaan als PDF"
+
+msgid "Clear Cache"
+msgstr "Cache legen"
+
+msgid "Total Sessions"
+msgstr "Totaal aantal sessies"
+
+#, php-format
+msgid "%d ratings"
+msgstr "%d beoordelingen"
+
+msgid "AI Resolution Rate"
+msgstr "Oplossingspercentage AI"
+
+msgid "Active Right Now"
+msgstr "Nu actief"
+
+msgid "Live now"
+msgstr "Nu live"
+
+msgid "Chat Revenue"
+msgstr "Chatomzet"
+
+msgid "orders"
+msgstr "bestellingen"
+
+msgid "Chat Orders"
+msgstr "Chatbestellingen"
+
+#, php-format
+msgid "%s today"
+msgstr "%s vandaag"
+
+msgid "Conversations → Orders"
+msgstr "Gesprekken → bestellingen"
+
+msgid "Avg Order Value"
+msgstr "Gem. bestelwaarde"
+
+msgid "vs site avg"
+msgstr "t.o.v. gem. site"
+
+msgid "No comparison data yet"
+msgstr "Nog geen vergelijkingsgegevens"
+
+msgid "Revenue Today"
+msgstr "Omzet vandaag"
+
+msgid "Top Products from Chat"
+msgstr "Topproducten uit de chat"
+
+msgid "Sold"
+msgstr "Verkocht"
+
+msgid "Revenue"
+msgstr "Omzet"
+
+msgid "No chat-attributed orders yet. Revenue data will appear as orders are placed through the chatbot."
+msgstr "Nog geen bestellingen die aan de chat worden toegeschreven. Omzetgegevens verschijnen zodra er bestellingen via de chatbot worden geplaatst."
+
+msgid "Test Chatbot"
+msgstr "Chatbot testen"
+
+msgid "Preview the chatbot in a modal window."
+msgstr "Bekijk een voorbeeld van de chatbot in een pop-upvenster."
+
+msgid "Open Preview"
+msgstr "Voorbeeld openen"
+
+msgid "View Conversations"
+msgstr "Gesprekken bekijken"
+
+#, php-format
+msgid "%d active conversations today."
+msgstr "%d actieve gesprekken vandaag."
+
+msgid "View Logs"
+msgstr "Logs bekijken"
+
+msgid "Force refresh product & knowledge cache."
+msgstr "Vernieuwen van de product- & kenniscache forceren."
+
+msgid "Clear Now"
+msgstr "Nu legen"
+
+msgid "Esc. Rate"
+msgstr "Esc.-perc."
+
+msgid "Chat Activity Heatmap"
+msgstr "Heatmap chatactiviteit"
+
+msgid "When customers chat most"
+msgstr "Wanneer klanten het meest chatten"
+
+msgid "Total Chats"
+msgstr "Totaal aantal chats"
+
+msgid "Peak Hour"
+msgstr "Piekuur"
+
+msgid "Busiest Day"
+msgstr "Drukste dag"
+
+msgid "Less"
+msgstr "Minder"
+
+msgid "More"
+msgstr "Meer"
+
+msgid "No chat activity data yet. The heatmap will populate as customers interact with the chatbot."
+msgstr "Nog geen gegevens over chatactiviteit. De heatmap vult zich zodra klanten de chatbot gebruiken."
+
+msgid "Satisfaction Ratings"
+msgstr "Tevredenheidsbeoordelingen"
+
+#, php-format
+msgid "Based on %d ratings"
+msgstr "Op basis van %d beoordelingen"
+
+msgid "No ratings yet. Ratings appear after conversations are closed."
+msgstr "Nog geen beoordelingen. Beoordelingen verschijnen nadat gesprekken zijn gesloten."
+
+msgid "Top Escalation Triggers"
+msgstr "Belangrijkste escalatietriggers"
+
+msgid "No escalation keyword data yet."
+msgstr "Nog geen gegevens over escalatietrefwoorden."
+
+msgid "Billing"
+msgstr "Facturatie"
+
+msgid "Shipping"
+msgstr "Verzending"
+
+msgid "Product Q&A"
+msgstr "Productvragen"
+
+msgid "Returns"
+msgstr "Retouren"
+
+msgid "Technical"
+msgstr "Technisch"
+
+msgid "Order Status"
+msgstr "Bestelstatus"
+
+msgid "After Sale"
+msgstr "Na verkoop"
+
+msgid "General"
+msgstr "Algemeen"
+
+msgid "Conversation Topics"
+msgstr "Gespreksonderwerpen"
+
+msgid "View all"
+msgstr "Alles bekijken"
+
+msgid "Tagged"
+msgstr "Gelabeld"
+
+msgid "Coverage"
+msgstr "Dekking"
+
+msgid "No tagged conversations yet. Tags are auto-assigned as customers chat."
+msgstr "Nog geen gelabelde gesprekken. Labels worden automatisch toegekend terwijl klanten chatten."
+
+msgid "Sentiment Distribution"
+msgstr "Verdeling van het sentiment"
+
+msgid "Analyzed"
+msgstr "Geanalyseerd"
+
+msgid "Positive"
+msgstr "Positief"
+
+msgid "No sentiment data yet. Sentiment is auto-classified as customers chat."
+msgstr "Nog geen sentimentgegevens. Het sentiment wordt automatisch bepaald terwijl klanten chatten."
+
+msgid "AI-generated trends from your data"
+msgstr "Door AI gevonden trends uit je gegevens"
+
+msgid "Dismiss this insight"
+msgstr "Dit inzicht verbergen"
+
+msgid "Dismiss (will reappear on refresh)"
+msgstr "Verbergen (komt terug na vernieuwen)"
+
+msgid "Not enough data for insights yet. Insights will appear as conversations accumulate tags and sentiment data."
+msgstr "Nog niet genoeg gegevens voor inzichten. Inzichten verschijnen zodra gesprekken labels en sentimentgegevens opbouwen."
+
+msgid "Topic × Sentiment Matrix"
+msgstr "Matrix onderwerp × sentiment"
+
+msgid "Topic"
+msgstr "Onderwerp"
+
+msgid "Total"
+msgstr "Totaal"
+
+msgid "Health"
+msgstr "Gezondheid"
+
+msgid "Avg Msgs / Session"
+msgstr "Gem. berichten / sessie"
+
+msgid "Avg Response Time"
+msgstr "Gem. reactietijd"
+
+msgid "Active Conversations"
+msgstr "Actieve gesprekken"
+
+msgid "View All"
+msgstr "Alles bekijken"
+
+msgid "No conversations are currently active."
+msgstr "Er zijn op dit moment geen actieve gesprekken."
+
+msgid "Msgs"
+msgstr "Ber."
+
+msgid "Last Activity"
+msgstr "Laatste activiteit"
+
+msgid "Manage"
+msgstr "Beheren"
+
+msgid "Documents"
+msgstr "Documenten"
+
+#, php-format
+msgid "Last updated: %s"
+msgstr "Laatst bijgewerkt: %s"
+
+msgid "Moderation"
+msgstr "Moderatie"
+
+msgid "Blocked Users"
+msgstr "Geblokkeerde gebruikers"
+
+msgid "Chat Inquiry Pages"
+msgstr "Pagina's met chatvragen"
+
+msgid "Top pages & products by chat activity"
+msgstr "Toppagina's & -producten op chatactiviteit"
+
+msgid "Chats"
+msgstr "Chats"
+
+msgid "No page data yet. Heatmap data will appear as users interact with the chatbot."
+msgstr "Nog geen paginagegevens. Heatmapgegevens verschijnen zodra gebruikers de chatbot gebruiken."
+
+msgid "Chatbot Preview"
+msgstr "Voorbeeld chatbot"
+
+msgid "Last 7 days"
+msgstr "Afgelopen 7 dagen"
+
+msgid "Media library is not available. Please refresh the page and try again."
+msgstr "De mediabibliotheek is niet beschikbaar. Vernieuw de pagina en probeer het opnieuw."
+
+msgid "A valid order ID and email address are required."
+msgstr "Een geldig bestelnummer en e-mailadres zijn verplicht."
+
+msgid "No tracking information is available for this order yet."
+msgstr "Er is nog geen trackinginformatie beschikbaar voor deze bestelling."
+
+#, php-format
+msgid "Total: %s"
+msgstr "Totaal: %s"
+
+msgid "Something went wrong. Please try again."
+msgstr "Er ging iets mis. Probeer het opnieuw."
+
+#, php-format
+msgid "API key for \"%s\" could not be decrypted. Please re-save it."
+msgstr "API-sleutel voor “%s” kon niet worden ontsleuteld. Sla hem opnieuw op."
+
+msgid "Unknown AI provider."
+msgstr "Onbekende AI-aanbieder."
+
+#, php-format
+msgid "Test failed with exception: %s"
+msgstr "Test mislukt met uitzondering: %s"
+
+#, php-format
+msgid "Test failed with error: %s"
+msgstr "Test mislukt met fout: %s"
+
+msgid "No API key saved for this provider."
+msgstr "Geen API-sleutel opgeslagen voor deze aanbieder"
+
+#, php-format
+msgid "Balance lookup is not supported by %s."
+msgstr "Saldo opvragen wordt niet ondersteund door %s."
+
+#, php-format
+msgid "DeepSeek balance request failed (HTTP %d)."
+msgstr "Saldoverzoek bij DeepSeek mislukt (HTTP %d)."
+
+msgid "DeepSeek returned no balance info."
+msgstr "DeepSeek gaf geen saldo-informatie terug."
+
+msgid "OpenAI does not expose balance for this account type."
+msgstr "OpenAI toont geen saldo voor dit type account."
+
+msgid "Could not reach the Gemini API. Check your network or the API key."
+msgstr "Kan de Gemini API niet bereiken. Controleer je netwerk of de API-sleutel."
+
+msgid "Gemini rejected the API key. Generate a new one at https://aistudio.google.com/apikey"
+msgstr "Gemini heeft de API-sleutel geweigerd. Maak een nieuwe aan op https://aistudio.google.com/apikey"
+
+#, php-format
+msgid "Gemini responded with HTTP %d."
+msgstr "Gemini antwoordde met HTTP %d."
+
+msgid "Google Gemini does not expose balance or usage via API key. View your real usage in the Google Cloud Console: https://console.cloud.google.com/billing"
+msgstr "Google Gemini toont geen saldo of gebruik via een API-sleutel. Bekijk je werkelijke gebruik in de Google Cloud Console: https://console.cloud.google.com/billing"
+
+#, php-format
+msgid "API key for provider \"%s\" is not configured."
+msgstr "API-sleutel voor aanbieder “%s” is niet ingesteld."
+
+msgid "Not allowed."
+msgstr "Niet toegestaan."
+
+msgid "Conversation transcript"
+msgstr "Gespreksverslag"
+
+msgid "Shipping & delivery times"
+msgstr "Verzending & levertijden"
+
+msgid "How long orders take to ship + deliver, plus free-shipping thresholds."
+msgstr "Hoe lang het duurt voordat bestellingen worden verzonden + geleverd, plus de drempels voor gratis verzending."
+
+msgid "Returns & refunds"
+msgstr "Retouren & terugbetalingen"
+
+msgid "Return window, conditions, and refund processing time."
+msgstr "Retourtermijn, voorwaarden en verwerkingstijd van terugbetalingen."
+
+msgid "Warranty period, what is and is not covered, claim process."
+msgstr "Garantieperiode, wat wel en niet wordt gedekt, hoe je een claim indient."
+
+msgid "Order tracking"
+msgstr "Bestelling volgen"
+
+msgid "How customers can track their shipped orders."
+msgstr "Hoe klanten hun verzonden bestellingen kunnen volgen."
+
+msgid "Payment methods"
+msgstr "Betaalmethoden"
+
+msgid "Accepted payment options and what to do if a payment fails."
+msgstr "Geaccepteerde betaalmethoden en wat te doen als een betaling mislukt."
+
+msgid "Order modification & cancellation"
+msgstr "Bestelling wijzigen & annuleren"
+
+msgid "How customers can cancel or modify orders before they ship."
+msgstr "Hoe klanten bestellingen kunnen annuleren of wijzigen voordat ze worden verzonden."
+
+msgid "International shipping"
+msgstr "Internationale verzending"
+
+msgid "Countries served, rates, and customs/duties responsibility."
+msgstr "Landen waarnaar wordt verzonden, tarieven en wie verantwoordelijk is voor douane/invoerrechten."
+
+msgid "Discount & coupon usage"
+msgstr "Kortingen & kortingscodes gebruiken"
+
+msgid "How to apply discount codes and common rules (stacking, minimums, expiry)."
+msgstr "Hoe je kortingscodes toepast en de gebruikelijke regels (combineren, minimumbedragen, vervaldatum)."
+
+msgid "Contact & support hours"
+msgstr "Contact & openingstijden support"
+
+msgid "How customers can reach support and when the team is available."
+msgstr "Hoe klanten support kunnen bereiken en wanneer het team beschikbaar is."
+
+msgid "Privacy & data protection"
+msgstr "Privacy & gegevensbescherming"
+
+msgid "Customer-facing summary of what data is collected and how it is used."
+msgstr "Samenvatting voor klanten van welke gegevens worden verzameld en hoe ze worden gebruikt."
+
+msgid "ESC Cancelled"
+msgstr "ESC geannuleerd"
+
+msgid "Neutral"
+msgstr "Neutraal"
+
+msgid "Frustrated"
+msgstr "Gefrustreerd"
+
+#, php-format
+msgid "With %s"
+msgstr "Bij %s"
+
+#, php-format
+msgid "%d conversation had tags reclassified."
+msgid_plural "%d conversations had tags reclassified."
+msgstr[0] "Labels van %d gesprek opnieuw ingedeeld."
+msgstr[1] "Labels van %d gesprekken opnieuw ingedeeld."
+
+#, php-format
+msgid "%d conversation had sentiment reclassified."
+msgid_plural "%d conversations had sentiment reclassified."
+msgstr[0] "Sentiment van %d gesprek opnieuw ingedeeld."
+msgstr[1] "Sentiment van %d gesprekken opnieuw ingedeeld."
+
+#, php-format
+msgid "%d conversation had tags and sentiment reclassified."
+msgid_plural "%d conversations had tags and sentiment reclassified."
+msgstr[0] "Labels en sentiment van %d gesprek opnieuw ingedeeld."
+msgstr[1] "Labels en sentiment van %d gesprekken opnieuw ingedeeld."
+
+msgid "Typing status updated"
+msgstr "Typstatus bijgewerkt"
+
+msgid "Agent typing status updated"
+msgstr "Typstatus van de medewerker bijgewerkt"
+
+msgid "Proceed to Checkout"
+msgstr "Doorgaan naar afrekenen"
+
+msgid "View Cart"
+msgstr "Winkelwagen bekijken"
+
+msgid "API key"
+msgstr "API-sleutel"
+
+msgid "+%d more"
+msgstr "+%d meer"
+
+msgid "Free edition"
+msgstr "Free-editie"
+
+msgid "Upgrade to Pro"
+msgstr "Upgraden naar Pro"
+
+#, php-format
+msgid "From %1$s to %2$s depending on the option"
+msgstr "Van %1$s tot %2$s, afhankelijk van de optie"
+
+#, php-format
+msgid "%1$s (on sale, regular price %2$s)"
+msgstr "%1$s (in de aanbieding, normale prijs %2$s)"
+
+#, php-format
+msgid "%1$d customer has been waiting %2$s — please take over."
+msgid_plural "%1$d customers waiting, oldest %2$s — please take over."
+msgstr[0] "%1$d klant wacht al %2$s — neem het gesprek over."
+msgstr[1] "%1$d klanten wachten, de oudste al %2$s — neem de gesprekken over."
+
+#, php-format
+msgid "%d conversation closed"
+msgid_plural "%d conversations closed"
+msgstr[0] "%d gesprek gesloten"
+msgstr[1] "%d gesprekken gesloten"
+
+#, php-format
+msgid "%d customer is waiting for an agent."
+msgid_plural "%d customers waiting for an agent."
+msgstr[0] "%d klant wacht op een medewerker."
+msgstr[1] "%d klanten wachten op een medewerker."
+
+#, php-format
+msgid "%d escalation has been waiting over 15 minutes. Check the queue."
+msgid_plural "%d escalations have been waiting over 15 minutes. Check the queue."
+msgstr[0] "%d escalatie wacht al langer dan 15 minuten. Bekijk de wachtrij."
+msgstr[1] "%d escalaties wachten al langer dan 15 minuten. Bekijk de wachtrij."
+
+#, php-format
+msgid "%d order"
+msgid_plural "%d orders"
+msgstr[0] "%d bestelling"
+msgstr[1] "%d bestellingen"
+
+#, php-format
+msgid "%d order attributed"
+msgid_plural "%d orders attributed"
+msgstr[0] "%d bestelling toegeschreven"
+msgstr[1] "%d bestellingen toegeschreven"
+
+#, php-format
+msgid "%d rating"
+msgid_plural "%d ratings"
+msgstr[0] "%d beoordeling"
+msgstr[1] "%d beoordelingen"
+
+#, php-format
+msgid "%d rating today"
+msgid_plural "%d ratings today"
+msgstr[0] "%d beoordeling vandaag"
+msgstr[1] "%d beoordelingen vandaag"
+
+#, php-format
+msgid "%d star"
+msgid_plural "%d stars"
+msgstr[0] "%d ster"
+msgstr[1] "%d sterren"
+
+#, php-format
+msgid "%d total"
+msgid_plural "%d total"
+msgstr[0] "%d totaal"
+msgstr[1] "%d totaal"
+
+#, php-format
+msgid "%d waiting"
+msgid_plural "%d waiting"
+msgstr[0] "%d wachtend"
+msgstr[1] "%d wachtend"
+
+#, php-format
+msgid "%d with agent"
+msgid_plural "%d with agent"
+msgstr[0] "%d bij medewerker"
+msgstr[1] "%d bij medewerker"
+
+#, php-format
+msgid "%d with bot"
+msgid_plural "%d with bot"
+msgstr[0] "%d bij bot"
+msgstr[1] "%d bij bot"
+
+#, php-format
+msgid "Handling %1$d · %2$d pending"
+msgid_plural "Handling %1$d · %2$d pending"
+msgstr[0] "%1$d in behandeling · %2$d openstaand"
+msgstr[1] "%1$d in behandeling · %2$d openstaand"
+
+msgid "Installed %1$d snippet; skipped %2$d already installed. Customize each one to replace the __REPLACE_ME_*__ placeholders."
+msgid_plural "Installed %1$d snippets; skipped %2$d already installed. Customize each one to replace the __REPLACE_ME_*__ placeholders."
+msgstr[0] "%1$d fragment geïnstalleerd; %2$d al geïnstalleerd en overgeslagen. Pas elk fragment aan om de __REPLACE_ME_*__-plaatshouders te vervangen."
+msgstr[1] "%1$d fragmenten geïnstalleerd; %2$d al geïnstalleerd en overgeslagen. Pas elk fragment aan om de __REPLACE_ME_*__-plaatshouders te vervangen."
+
+msgid "Installed %d starter snippet. Customize the placeholders before the snippet contributes to AI replies."
+msgid_plural "Installed %d starter snippets. Customize the placeholders in each one before they contribute to AI replies."
+msgstr[0] "%d startfragment geïnstalleerd. Vul de plaatshouders in voordat het fragment wordt gebruikt voor AI-antwoorden."
+msgstr[1] "%d startfragmenten geïnstalleerd. Vul in elk fragment de plaatshouders in voordat ze worden gebruikt voor AI-antwoorden."
+
+msgid "%d snippet failed to install — check debug.log."
+msgid_plural "%d snippets failed to install — check debug.log."
+msgstr[0] "%d fragment kon niet worden geïnstalleerd — bekijk debug.log."
+msgstr[1] "%d fragmenten konden niet worden geïnstalleerd — bekijk debug.log."
+
+msgid "Defaults restored: %d snippet. Customize the placeholders to make each one useful."
+msgid_plural "Defaults restored: %d snippets. Customize the placeholders in each one to make them useful."
+msgstr[0] "Standaard hersteld: %d fragment. Vul de plaatshouders in om het bruikbaar te maken."
+msgstr[1] "Standaard hersteld: %d fragmenten. Vul in elk fragment de plaatshouders in om ze bruikbaar te maken."
+
+msgid "%d conversation deleted."
+msgid_plural "%d conversations deleted."
+msgstr[0] "%d gesprek verwijderd."
+msgstr[1] "%d gesprekken verwijderd."
+
+msgid "%d conversation archived."
+msgid_plural "%d conversations archived."
+msgstr[0] "%d gesprek gearchiveerd."
+msgstr[1] "%d gesprekken gearchiveerd."
+
+msgid "%d conversation unarchived."
+msgid_plural "%d conversations unarchived."
+msgstr[0] "%d gesprek uit het archief gehaald."
+msgstr[1] "%d gesprekken uit het archief gehaald."
+
+msgid "Installed %d starter response."
+msgid_plural "Installed %d starter responses."
+msgstr[0] "%d startantwoord geïnstalleerd."
+msgstr[1] "%d startantwoorden geïnstalleerd."
+
+msgctxt "blocked banner date format"
+msgid "j F Y \\a\\t H:i"
+msgstr "j F Y \\o\\m H:i"
+
+msgid "%d conversation total"
+msgid_plural "%d conversations total"
+msgstr[0] "%d gesprek in totaal"
+msgstr[1] "%d gesprekken in totaal"
+
+msgid "%d filter active"
+msgid_plural "%d filters active"
+msgstr[0] "%d filter actief"
+msgstr[1] "%d filters actief"
+
+msgid "%d active"
+msgid_plural "%d active"
+msgstr[0] "%d actief"
+msgstr[1] "%d actief"
+
+msgid "%d WooCommerce order attributed to this conversation"
+msgid_plural "%d WooCommerce orders attributed to this conversation"
+msgstr[0] "%d WooCommerce-bestelling toegeschreven aan dit gesprek"
+msgstr[1] "%d WooCommerce-bestellingen toegeschreven aan dit gesprek"
+
+msgid "Checking…"
+msgstr "Controleren…"
+
+msgid "escalation waiting for an agent"
+msgid_plural "escalations waiting for an agent"
+msgstr[0] "escalatie wacht op een medewerker"
+msgstr[1] "escalaties wachten op een medewerker"
+
+msgid "low rating to review"
+msgid_plural "low ratings to review"
+msgstr[0] "lage beoordeling om te bekijken"
+msgstr[1] "lage beoordelingen om te bekijken"
+
+msgid "frustrated customer in chat"
+msgid_plural "frustrated customers in chat"
+msgstr[0] "gefrustreerde klant in de chat"
+msgstr[1] "gefrustreerde klanten in de chat"
+
+msgid "active conversation right now"
+msgid_plural "active conversations right now"
+msgstr[0] "actief gesprek op dit moment"
+msgstr[1] "actieve gesprekken op dit moment"
+
+msgid "escalation queued (no agent available)"
+msgid_plural "escalations queued (no agent available)"
+msgstr[0] "escalatie in de wachtrij (geen medewerker beschikbaar)"
+msgstr[1] "escalaties in de wachtrij (geen medewerker beschikbaar)"
+
+msgid "Send suggested reply: {reply}"
+msgstr "Voorgesteld antwoord versturen: {reply}"
+
+msgid "Inactive responses do not appear in the quick responses list."
+msgstr "Inactieve antwoorden verschijnen niet in de lijst met snelle antwoorden."
+
+msgid "This will install pre-written starter snippets covering common e-commerce topics (shipping, returns, warranty, payment, etc.). Each snippet contains __REPLACE_ME_*__ placeholders that you must replace before the snippet is used in AI replies — snippets that still contain placeholders are ignored, so customers never see placeholder text. Already-installed snippets are skipped. Your own snippets are not touched. Continue?"
+msgstr "Hiermee worden kant-en-klare startfragmenten geïnstalleerd over veelvoorkomende webshoponderwerpen (verzending, retouren, garantie, betaling enz.). Elk fragment bevat __REPLACE_ME_*__-plaatshouders die je moet vervangen voordat het fragment in AI-antwoorden wordt gebruikt — fragmenten met plaatshouders worden genegeerd, zodat klanten nooit plaatshoudertekst zien. Al geïnstalleerde fragmenten worden overgeslagen. Je eigen fragmenten blijven ongemoeid. Doorgaan?"
+
+msgid "Prices are approximate and providers change them: check your provider's current prices before deciding."
+msgstr "Prijzen zijn bij benadering en aanbieders passen ze aan: controleer de actuele prijzen van je aanbieder voordat je beslist."
+
+msgid "Prices are approximate: check your provider's current prices before deciding. The numbers assume prompt caching is enabled (most providers). The output token estimate is rough — actual costs vary with reply length."
+msgstr "Prijzen zijn bij benadering: controleer de actuele prijzen van je aanbieder voordat je beslist. De cijfers gaan ervan uit dat promptcaching is ingeschakeld (bij de meeste aanbieders). De schatting van de uitvoertokens is grof — de werkelijke kosten hangen af van de lengte van de antwoorden."
+
+msgid "Optional. Shown in the statistics below for context only; it does not change the prompt."
+msgstr "Optioneel. Alleen ter informatie getoond in de statistieken hieronder; verandert niets aan de prompt."
+
+msgid "now"
+msgstr "nu"
+
+#. Added 2.9.6 (strings used in the code but missing from this file)
+msgid "Delete All Data on Uninstall"
+msgstr "Alle gegevens wissen bij verwijderen"
+
+#. Added 2.9.6 (strings used in the code but missing from this file)
+msgid "Off: deleting the plugin keeps your settings, knowledge base and conversations, so a reinstall finds them again. On: deleting the plugin from the Plugins screen also removes all of them, for good."
+msgstr "Uit: als je de plugin verwijdert, blijven je instellingen, kennisbank en gesprekken bewaard, zodat een nieuwe installatie ze terugvindt. Aan: als je de plugin via het scherm Plugins verwijdert, wordt ook dit allemaal definitief verwijderd."
+
+#. Added 2.9.6 (strings used in the code but missing from this file)
+msgid "Leave \"system-ui\" to use each visitor's own system font (nothing is fetched). Or enter a Google Font name (e.g. Inter, Roboto, Open Sans): the font is then loaded from Google Fonts for every visitor."
+msgstr "Laat “system-ui” staan om het systeemlettertype van elke bezoeker te gebruiken (er wordt niets opgehaald). Of vul de naam van een Google Font in (bijv. Inter, Roboto, Open Sans): het lettertype wordt dan voor elke bezoeker van Google Fonts geladen."
+
+#. Added 2.9.6 (strings used in the code but missing from this file)
+msgid "Keep this plugin active. In WordPress, go to Plugins → Add New → Upload Plugin, choose the add-on file, install it and activate it."
+msgstr "Laat deze plugin actief. Ga in WordPress naar Plugins → Nieuwe plugin → Plugin uploaden, kies het bestand van de add-on, installeer het en activeer het."
+
+#. Added 2.9.6 (strings used in the code but missing from this file)
+msgid "Too many requests. Please try again later."
+msgstr "Te veel verzoeken. Probeer het later opnieuw."
+
+#. Added 2.9.6 (strings used in the code but missing from this file)
+msgid "A transcript was just sent to this address. Please wait a few minutes before requesting another one."
+msgstr "Er is net een gespreksverslag naar dit adres gestuurd. Wacht een paar minuten voordat je er nog een aanvraagt."
+
+#. Setup guide (2.9.8)
+msgid "your theme"
+msgstr "je thema"
+
+#. Setup guide (2.9.8)
+msgid "your shop e-mails"
+msgstr "de e-mails van je winkel"
+
+#. Setup guide (2.9.8)
+msgid "Paste your API key first."
+msgstr "Plak eerst je API-sleutel."
+
+#. Setup guide (2.9.8)
+msgid "The key was refused: %s"
+msgstr "De sleutel is geweigerd: %s"
+
+#. Setup guide (2.9.8)
+msgid "Choose at least one page."
+msgstr "Kies minstens één pagina."
+
+#. Setup guide (2.9.8)
+msgid "Connect the AI"
+msgstr "De AI koppelen"
+
+#. Setup guide (2.9.8)
+msgid "The assistant answers with an AI model. It needs the API key of your AI provider (OpenAI unless you chose another)."
+msgstr "De assistent antwoordt met een AI-model. Daarvoor is de API-sleutel van je AI-aanbieder nodig (OpenAI, tenzij je een andere hebt gekozen)."
+
+#. Setup guide (2.9.8)
+msgid "Match your brand"
+msgstr "In je eigen huisstijl"
+
+#. Setup guide (2.9.8)
+msgid "Give the chat your colour and your logo."
+msgstr "Geef de chat je eigen kleur en logo."
+
+#. Setup guide (2.9.8)
+msgid "Teach it your shop"
+msgstr "Leer de AI je winkel kennen"
+
+#. Setup guide (2.9.8)
+msgid "Add the pages customers ask about: delivery, returns, contact."
+msgstr "Voeg de pagina's toe waar klanten naar vragen: levering, retouren, contact."
+
+#. Setup guide (2.9.8)
+msgid "Try the chat"
+msgstr "Probeer de chat"
+
+#. Setup guide (2.9.8)
+msgid "Ask it a question the way a customer would."
+msgstr "Stel een vraag zoals een klant dat zou doen."
+
+#. Setup guide (2.9.8)
+msgid "Go live"
+msgstr "Live gaan"
+
+#. Setup guide (2.9.8)
+msgid "Show the chat to your visitors."
+msgstr "Toon de chat aan je bezoekers."
+
+#. Setup guide (2.9.8)
+msgid "Setup complete"
+msgstr "Installatie voltooid"
+
+#. Setup guide (2.9.8)
+msgid "Set up your assistant"
+msgstr "Stel je assistent in"
+
+#. Setup guide (2.9.8)
+msgid "%1$d of %2$d steps done"
+msgstr "%1$d van %2$d stappen klaar"
+
+#. Setup guide (2.9.8)
+msgid "Hide for now"
+msgstr "Nu verbergen"
+
+#. Setup guide (2.9.8)
+msgid "Done"
+msgstr "Klaar"
+
+#. Setup guide (2.9.8)
+msgid "Save and test"
+msgstr "Opslaan en testen"
+
+#. Setup guide (2.9.8)
+msgid "Where do I find my key?"
+msgstr "Waar vind ik mijn sleutel?"
+
+#. Setup guide (2.9.8)
+msgid "%1$s, found in %2$s"
+msgstr "%1$s, gevonden in %2$s"
+
+#. Setup guide (2.9.8)
+msgid "Use my logo as the chat picture"
+msgstr "Mijn logo als chatafbeelding gebruiken"
+
+#. Setup guide (2.9.8)
+msgid "Use these"
+msgstr "Deze gebruiken"
+
+#. Setup guide (2.9.8)
+msgid "No brand colour was found on your site. The chat uses this one."
+msgstr "Er is geen merkkleur op je site gevonden. De chat gebruikt deze."
+
+#. Setup guide (2.9.8)
+msgid "Keep it"
+msgstr "Behouden"
+
+#. Setup guide (2.9.8)
+msgid "Choose in Design"
+msgstr "Kiezen in Vormgeving"
+
+#. Setup guide (2.9.8)
+msgid "Pages to add"
+msgstr "Toe te voegen pagina's"
+
+#. Setup guide (2.9.8)
+msgid "Add these pages"
+msgstr "Deze pagina's toevoegen"
+
+#. Setup guide (2.9.8)
+msgid "Look for my pages"
+msgstr "Mijn pagina's zoeken"
+
+#. Setup guide (2.9.8)
+msgid "Open the Knowledge Base"
+msgstr "De kennisbank openen"
+
+#. Setup guide (2.9.8)
+msgid "Open my shop and try it"
+msgstr "Mijn winkel openen en uitproberen"
+
+#. Setup guide (2.9.8)
+msgid "Connect the AI first: without a key the chat cannot answer."
+msgstr "Koppel eerst de AI: zonder sleutel kan de chat niet antwoorden."
+
+#. Setup guide (2.9.8)
+msgid "Connect the AI first."
+msgstr "Koppel eerst de AI."
+
+#. Setup guide (2.9.8)
+msgid "Show the chat on my site"
+msgstr "De chat op mijn site tonen"
+
+#. Knowledge gaps (2.9.9)
+msgid "The assistant said it did not have the answer"
+msgstr "De assistent zei dat die het antwoord niet had"
+
+#. Knowledge gaps (2.9.9)
+msgid "no answer"
+msgstr "geen antwoord"
+
+#. Knowledge gaps (2.9.9)
+msgid "Customer question:"
+msgstr "Vraag van de klant:"
+
+#. Knowledge gaps (2.9.9)
+msgid "Answer:"
+msgstr "Antwoord:"
+
+#. Knowledge gaps (2.9.9)
+msgid "Write the answer after \"Answer:\" and save. The assistant will use it from then on."
+msgstr "Schrijf het antwoord na “Antwoord:” en sla op. De assistent gebruikt het vanaf dan."
+
+#. Knowledge gaps (2.9.9)
+msgid "Write the answer before saving: the assistant would learn nothing from this entry."
+msgstr "Schrijf het antwoord voordat je opslaat: anders leert de assistent niets van dit item."
+
+#. Knowledge gaps (2.9.9)
+msgid "Review and answer"
+msgstr "Bekijken en beantwoorden"
+
+#. Block (2.9.9)
+msgid "Chat inside the page"
+msgstr "Chat in de pagina"
+
+#. Block (2.9.9)
+msgid "The conversation sits in the page, where you put the block."
+msgstr "Het gesprek staat in de pagina, op de plek waar je het blok zet."
+
+#. Block (2.9.9)
+msgid "The chat of NeoAdaptive AI Support, inside this page."
+msgstr "De chat van NeoAdaptive AI Support, in deze pagina."
+
+#. Block (2.9.9)
+msgid "Shown on the published page. Use Preview to see it."
+msgstr "Wordt getoond op de gepubliceerde pagina. Gebruik Voorbeeld om het te zien."
+
+msgid "This conversation has been closed by our team. If you need anything else, just write here: our assistant will answer, and you can ask to speak to a person again."
+msgstr "Dit gesprek is door ons team gesloten. Heb je nog iets nodig? Schrijf het gewoon hier: onze assistent antwoordt, en je kunt opnieuw vragen om iemand van ons team te spreken."
+
+msgid "This conversation has been closed by our team. If you need anything else, just write here and our assistant will answer."
+msgstr "Dit gesprek is door ons team gesloten. Heb je nog iets nodig? Schrijf het gewoon hier en onze assistent antwoordt."
+
+msgid "Reopened"
+msgstr "Heropend"
+
+msgid "Track another order"
+msgstr "Een andere bestelling volgen"
+
+msgid "No escalation channel is configured. Set an escalation e-mail address first."
+msgstr "Er is geen escalatiekanaal ingesteld. Stel eerst een e-mailadres voor escalaties in."
+
+msgid "Dark mode"
+msgstr "Donkere modus"
+
+msgid "Focus mode"
+msgstr "Focusmodus"
+
+msgid "Exit focus mode"
+msgstr "Focusmodus verlaten"
+
+msgid "Hide the WordPress menu and use the full screen"
+msgstr "Het WordPress-menu verbergen en het volledige scherm gebruiken"
+
+msgid "Where is my order?"
+msgstr "Waar is mijn bestelling?"
+
+msgid "Too many attempts. Please wait a few minutes and try again."
+msgstr "Te veel pogingen. Wacht een paar minuten en probeer het opnieuw."
+
+msgid "We couldn't find an order with that number and e-mail address. Please check both and try again."
+msgstr "We kunnen geen bestelling vinden met dat nummer en e-mailadres. Controleer beide en probeer het opnieuw."
+
+msgid "Find your order"
+msgstr "Zoek je bestelling"
+
+#, php-format
+msgid "Order #%s"
+msgstr "Bestelling #%s"
+
+msgid "Start a return"
+msgstr "Retour starten"
+
+msgctxt "order status"
+msgid "Delivered"
+msgstr "Bezorgd"
+
+msgid "Track my order"
+msgstr "Mijn bestelling volgen"
+
+msgid "Please provide both your email address and order number."
+msgstr "Vul zowel je e-mailadres als je bestelnummer in."
+
+msgid "Couldn't find that order. Please check the details and try again."
+msgstr "Die bestelling is niet gevonden. Controleer de gegevens en probeer het opnieuw."
+
+#, php-format
+msgid "Status: %s"
+msgstr "Status: %s"
+
+#, php-format
+msgid "Placed: %s"
+msgstr "Geplaatst: %s"
+
+msgid "Items:"
+msgstr "Artikelen:"
+
+#, php-format
+msgid "Tracking: %s"
+msgstr "Tracking: %s"
+
+msgid "Avg agent response: {time}"
+msgstr "Gem. reactietijd medewerker: {time}"
+
+msgid "Connecting to an agent…"
+msgstr "Verbinden met een medewerker…"
+
+msgid "Chat unavailable"
+msgstr "Chat niet beschikbaar"
+
+msgid "Chat ended"
+msgstr "Chat beëindigd"
+
+msgid "Powered by NeoAdaptive AI Support"
+msgstr "Powered by NeoAdaptive AI Support"
+
+msgid "AI Assistant: contact and follow-up records"
+msgstr "AI-assistent: contact- en opvolggegevens"
+
+msgid "NeoAdaptive AI Support: contact and follow-up records"
+msgstr "NeoAdaptive AI Support: contact- en opvolggegevens"
+
+msgid "our contact page"
+msgstr "onze contactpagina"
+
+msgid "Visitor"
+msgstr "Bezoeker"
+
+msgid "Your assistant is not connected yet. Add an AI provider key and it starts answering."
+msgstr "Je assistent is nog niet gekoppeld. Voeg een sleutel van een AI-aanbieder toe en hij begint te antwoorden."
+
+msgid "Your assistant is ready. No conversation is open right now."
+msgstr "Je assistent is klaar. Er is op dit moment geen gesprek open."
+
+msgid ", and no one is waiting for a person."
+msgstr ", en niemand wacht op een persoon."
+
+msgid "At a glance"
+msgstr "In één oogopslag"
+
+msgid "This period"
+msgstr "Deze periode"
+
+msgid "Sales"
+msgstr "Verkoop"
+
+msgid "Activity"
+msgstr "Activiteit"
+
+msgid "Customers"
+msgstr "Klanten"
+
+msgid "Team"
+msgstr "Team"
+
+msgid "Live"
+msgstr "Live"
+
+msgid "Connected to %s"
+msgstr "Gekoppeld aan %s"
+
+msgid "with the assistant"
+msgstr "bij de assistent"
+
+msgid "waiting for a person"
+msgstr "wacht op een persoon"
+
+msgid "with a person"
+msgstr "bij een persoon"
+
+msgid "last message %d min ago"
+msgstr "laatste bericht %d min geleden"
+
+msgid "last message just now"
+msgstr "laatste bericht zojuist"
+
+msgid "Live, updated just now"
+msgstr "Live, zojuist bijgewerkt"
+
+msgid "Live, updated %d s ago"
+msgstr "Live, %d s geleden bijgewerkt"
+
+msgid "%d to handle"
+msgstr "%d af te handelen"
+
+msgid "all clear"
+msgstr "niets te doen"
+
+msgid "Needs you"
+msgstr "Heeft jou nodig"
+
+msgid "Nothing needs you right now."
+msgstr "Er is nu niets wat jou nodig heeft."
+
+msgid "Reports"
+msgstr "Rapporten"
+
+msgid "Your assistant is answering. %s conversation is open"
+msgid_plural "Your assistant is answering. %s conversations are open"
+msgstr[0] "Je assistent antwoordt. Er is %s gesprek open"
+msgstr[1] "Je assistent antwoordt. Er zijn %s gesprekken open"
+
+msgid ", and %s customer is waiting for a person."
+msgid_plural ", and %s customers are waiting for a person."
+msgstr[0] ", en %s klant wacht op een persoon."
+msgstr[1] ", en %s klanten wachten op een persoon."
+
+msgid "question your assistant could not answer"
+msgid_plural "questions your assistant could not answer"
+msgstr[0] "vraag die je assistent niet kon beantwoorden"
+msgstr[1] "vragen die je assistent niet kon beantwoorden"
+
+msgid "last message %d h ago"
+msgstr "laatste bericht %d u geleden"
+
+msgid "last message %d days ago"
+msgstr "laatste bericht %d dagen geleden"
+
+msgid "%d min"
+msgstr "%d min"
+
+msgid "%d h"
+msgstr "%d u"
+
+msgid "%d d"
+msgstr "%d d"
+
+msgid "Open conversations"
+msgstr "Open gesprekken"
+
+msgid "With AI"
+msgstr "Bij de AI"
+
+msgid "30-Day Trend"
+msgstr "Trend 30 dagen"
+
+msgid "Takeovers (30 Days)"
+msgstr "Overnames (30 dagen)"
+
+msgid "Reclassify Tags + Sentiment"
+msgstr "Labels + sentiment opnieuw indelen"
+
+msgid "Search messages, name, email, session ID…"
+msgstr "Zoeken in berichten, naam, e-mail, sessie-ID…"
+
+msgid "Or learn how each KB type works first"
+msgstr "Of lees eerst hoe elk type kennis werkt"
+
+msgid "View Knowledge Base Guide"
+msgstr "Handleiding kennisbank bekijken"
+
+msgid "Install starter snippets"
+msgstr "Startfragmenten installeren"
+
+msgid "Restore default snippets"
+msgstr "Standaardfragmenten herstellen"
+
+msgid "Sources in this prompt"
+msgstr "Bronnen in deze prompt"
+
+msgid "How AI uses your KB"
+msgstr "Hoe de AI je kennisbank gebruikt"
+
+msgid "Site Pages (auto-sync)"
+msgstr "Sitepagina's (automatisch gesynchroniseerd)"
+
+msgid "PDF References"
+msgstr "PDF-referenties"
+
+msgid "Compiled preview"
+msgstr "Samengesteld voorbeeld"
+
+msgid "Keep the menu open"
+msgstr "Het menu open houden"
+
+msgid "Let the menu fold away"
+msgstr "Het menu laten inklappen"
+
+msgid "Key saved"
+msgstr "Sleutel opgeslagen"
+
+msgid "Recompute"
+msgstr "Opnieuw berekenen"
+
+msgid "Generate Prompt"
+msgstr "Prompt genereren"
+
+msgid "Prompt generated."
+msgstr "Prompt gegenereerd."
+
+msgid "Copied to clipboard."
+msgstr "Gekopieerd naar het klembord."
+
+msgid "Copy to clipboard"
+msgstr "Kopiëren naar het klembord"
+
+msgid "Thank you for sharing your information. Our team will be in touch shortly!"
+msgstr "Bedankt voor je gegevens. Ons team neemt binnenkort contact met je op!"
+
+msgid "Average agent response time: %s"
+msgstr "Gemiddelde reactietijd van een medewerker: %s"
+
+msgid "Your request and this conversation have been sent to our team. They will answer as soon as they can, here or by e-mail."
+msgstr "Je verzoek en dit gesprek zijn naar ons team gestuurd. Ze antwoorden zo snel mogelijk, hier of per e-mail."
+
+msgid "In the meantime I can keep helping: just write your question."
+msgstr "Ondertussen kan ik je verder helpen: schrijf gewoon je vraag."
+
+msgid "Request for the team: %s"
+msgstr "Verzoek voor het team: %s"
+
+msgid "Order number: %s"
+msgstr "Bestelnummer: %s"
+
+msgid "What do you need help with?"
+msgstr "Waarmee heb je hulp nodig?"
+
+msgid "A few words are enough"
+msgstr "Een paar woorden is genoeg"
+
+msgid "Please tell us in a few words what you need."
+msgstr "Vertel ons in een paar woorden wat je nodig hebt."
+
+msgid "Order number (if you have one)"
+msgstr "Bestelnummer (als je dat hebt)"
+
+msgid "Keep Answering While a Customer Waits"
+msgstr "Blijven antwoorden terwijl een klant wacht"
+
+msgid "After a customer asks for a person and until someone on your team takes the conversation, the assistant goes on answering their questions. When off, they only get a short note that the team has been told and when to expect a reply."
+msgstr "Nadat een klant om een persoon heeft gevraagd en totdat iemand van je team het gesprek overneemt, blijft de assistent de vragen van de klant beantwoorden. Staat dit uit, dan krijgt de klant alleen een korte melding dat het team is ingelicht en wanneer er een antwoord te verwachten is."
+
+msgid "Fill them in"
+msgstr "Invullen"
+
+msgid "Your assistant ignores them until every __REPLACE_ME__ marker is replaced with your own information, so it has no answer on those subjects. They carry a warning in the list below: edit them, or delete the ones you do not need."
+msgstr "Je assistent negeert ze totdat elke __REPLACE_ME__-markering is vervangen door je eigen gegevens, dus over die onderwerpen heeft hij geen antwoord. Ze hebben een waarschuwing in de lijst hieronder: bewerk ze, of verwijder de items die je niet nodig hebt."
+
+msgid "knowledge entry is an unfinished template your assistant ignores"
+msgid_plural "knowledge entries are unfinished templates your assistant ignores"
+msgstr[0] "kennisitem is een onafgemaakt sjabloon dat je assistent negeert"
+msgstr[1] "kennisitems zijn onafgemaakte sjablonen die je assistent negeert"
+
+msgid "%1$d of your %2$d knowledge entries is a template that was never filled in."
+msgid_plural "%1$d of your %2$d knowledge entries are templates that were never filled in."
+msgstr[0] "%1$d van je %2$d kennisitems is een sjabloon dat nooit is ingevuld."
+msgstr[1] "%1$d van je %2$d kennisitems zijn sjablonen die nooit zijn ingevuld."
+
+msgid "Read by your assistant: %s characters"
+msgstr "Gelezen door je assistent: %s tekens"
+
+msgid "Could not be read: title and link only"
+msgstr "Kon niet worden gelezen: alleen titel en link"
+
+msgid "No text came out of them (a scanned document, a protected PDF or an unusual format), so your assistant only knows their title and can only offer the link. Upload a version with selectable text, or paste the important parts as a knowledge entry."
+msgstr "Er kwam geen tekst uit (een gescand document, een beveiligde PDF of een ongebruikelijk formaat), dus je assistent kent alleen de titel en kan alleen de link aanbieden. Upload een versie met selecteerbare tekst, of plak de belangrijke delen als kennisitem."
+
+msgid "%1$d of your %2$d documents could not be read."
+msgid_plural "%1$d of your %2$d documents could not be read."
+msgstr[0] "%1$d van je %2$d documenten kon niet worden gelezen."
+msgstr[1] "%1$d van je %2$d documenten konden niet worden gelezen."
+
+msgid "Read again"
+msgstr "Opnieuw lezen"
+
+msgid "The file of this document is no longer on the server. Upload it again."
+msgstr "Het bestand van dit document staat niet meer op de server. Upload het opnieuw."
+
+msgid "Read: %s characters. Your assistant can now answer from this document."
+msgstr "Gelezen: %s tekens. Je assistent kan nu antwoorden op basis van dit document."
+
+msgid "Daily Limit of AI Requests"
+msgstr "Daglimiet voor AI-verzoeken"
+
+msgid "Today so far: %s."
+msgstr "Vandaag tot nu toe: %s."
+
+msgid "[%s] The assistant reached its daily limit of AI requests"
+msgstr "[%s] De assistent heeft de daglimiet voor AI-verzoeken bereikt"
+
+msgid ""
+"The assistant has made %d AI requests today, which is the daily limit set in Settings > Behavior.\n"
+"\n"
+"Until midnight (site time) it tells customers it has a technical problem and offers to pass them to your team.\n"
+"\n"
+"If this is normal traffic, raise the limit. If it is not, someone may be abusing the chat: look at today's conversations."
+msgstr ""
+"De assistent heeft vandaag %d AI-verzoeken gedaan; dat is de daglimiet die is ingesteld in Instellingen > Gedrag.\n"
+"\n"
+"Tot middernacht (tijd van de site) vertelt hij klanten dat er een technisch probleem is en biedt hij aan ze door te verbinden met je team.\n"
+"\n"
+"Is dit normaal verkeer, verhoog dan de limiet. Is het dat niet, dan misbruikt iemand mogelijk de chat: bekijk de gesprekken van vandaag."
+
+msgid "The daily limit of AI requests has been reached."
+msgstr "De daglimiet voor AI-verzoeken is bereikt."
+
+msgid "%1$s (ends %2$s)"
+msgstr "%1$s (eindigt %2$s)"
+
+msgid "List received from the provider %s ago."
+msgstr "Lijst %s geleden van de aanbieder ontvangen."
+
+msgid "Built-in list: the provider's own list could not be read (no key saved, or the provider did not answer)."
+msgstr "Ingebouwde lijst: de lijst van de aanbieder zelf kon niet worden gelezen (geen sleutel opgeslagen, of de aanbieder antwoordde niet)."
+
+msgid "%s (no longer listed by the provider)"
+msgstr "%s (staat niet meer in de lijst van de aanbieder)"
+
+msgid "%1$s no longer accepts the model \"%2$s\". The assistant answered with \"%3$s\" instead; choose a current model to make this permanent."
+msgstr "%1$s accepteert het model “%2$s” niet meer. De assistent antwoordde in plaats daarvan met “%3$s”; kies een actueel model om dit blijvend te maken."
+
+msgid "%1$s ended the model \"%2$s\" on %3$s. Choose a current model."
+msgstr "%1$s heeft het model “%2$s” op %3$s stopgezet. Kies een actueel model."
+
+msgid "%1$s will end the model \"%2$s\" on %3$s. Choose a current model before that date."
+msgstr "%1$s zet het model “%2$s” stop op %3$s. Kies vóór die datum een actueel model."
+
+msgid "%1$s no longer lists the model \"%2$s\". It may still answer for a while, but it can stop without notice."
+msgstr "%1$s noemt het model “%2$s” niet meer in de lijst. Het kan nog een tijdje antwoorden, maar kan zonder waarschuwing stoppen."
+
+msgid "Change model"
+msgstr "Model wijzigen"
+
+msgid "Gemini Flash, Pro, and Flash-Lite models"
+msgstr "Gemini Flash-, Pro- en Flash-Lite-modellen"
+
+msgid "DeepSeek Flash and Pro models"
+msgstr "DeepSeek Flash- en Pro-modellen"
+
+msgid "Chat"
+msgstr "Chat"
+
+msgid "An AI model you chose needs your attention"
+msgid_plural "AI models you chose need your attention"
+msgstr[0] "Een AI-model dat je hebt gekozen vraagt je aandacht"
+msgstr[1] "AI-modellen die je hebt gekozen vragen je aandacht"
+
+msgid "Request a return"
+msgstr "Retour aanvragen"
+
+msgid "Contact support"
+msgstr "Contact opnemen met support"
+
+msgid "Compare products"
+msgstr "Producten vergelijken"
+
+msgid "View all products"
+msgstr "Alle producten bekijken"
+
+msgid "Speak to an agent"
+msgstr "Spreek een medewerker"
+
+msgid "View return policy"
+msgstr "Retourbeleid bekijken"
+
+msgid ""
+"How the score is calculated (max 100):\n"
+"\n"
+"• Base Knowledge present: 20 points\n"
+"• Snippets: up to 25 (2.5 each)\n"
+"• Documents: up to 20 (3 each)\n"
+"• Site pages: up to 35 (7 each)\n"
+"\n"
+"A score of 80+ means the AI has rich context to answer customer questions accurately. Below 50, consider adding more snippets covering common topics (returns, shipping, warranty, etc.)."
+msgstr ""
+"Zo wordt de score berekend (max. 100):\n"
+"\n"
+"• Basiskennis aanwezig: 20 punten\n"
+"• Fragmenten: tot 25 (2,5 per stuk)\n"
+"• Documenten: tot 20 (3 per stuk)\n"
+"• Sitepagina's: tot 35 (7 per stuk)\n"
+"\n"
+"Een score van 80+ betekent dat de AI veel context heeft om vragen van klanten nauwkeurig te beantwoorden. Onder de 50 kun je beter meer fragmenten toevoegen over veelvoorkomende onderwerpen (retouren, verzending, garantie enz.)."
+
+msgid "Recalculate KB Health stats — counts, coverage score and characters are read again from the server."
+msgstr "Statistieken van de gezondheid van de kennisbank opnieuw berekenen — aantallen, dekkingsscore en tekens worden opnieuw van de server gelezen."
+
+msgid "Upload a PDF, DOCX, or TXT file. PDFs are stored as downloadable files the AI can link to. Text is extracted from DOCX/TXT for snippet creation."
+msgstr "Upload een PDF-, DOCX- of TXT-bestand. PDF's worden opgeslagen als downloadbare bestanden waar de AI naar kan linken. Uit DOCX/TXT wordt de tekst gehaald om fragmenten te maken."
+
+msgid "Long reference documents — they bloat every prompt and crowd out other knowledge. Use Snippets or PDF references instead."
+msgstr "Lange referentiedocumenten — die maken elke prompt groter en verdringen andere kennis. Gebruik in plaats daarvan fragmenten of PDF-referenties."
+
+msgid "This file type is not accepted. Allowed: PDF, DOCX, TXT."
+msgstr "Dit bestandstype wordt niet geaccepteerd. Toegestaan: PDF, DOCX, TXT."
+
+msgid "No text could be read from this document. Upload a version with selectable text, or paste the important parts as a knowledge entry."
+msgstr "Uit dit document kon geen tekst worden gelezen. Upload een versie met selecteerbare tekst, of plak de belangrijke delen als kennisitem."
+
+#. translators: %s: names of PHP extensions, separated by commas.
+msgid "NeoAdaptive AI Support is not running: this server's PHP is missing the extension(s) %s. Ask your host to enable them."
+msgstr "NeoAdaptive AI Support werkt niet: in de PHP van deze server ontbreken de extensie(s) %s. Vraag je hostingprovider om ze in te schakelen."
+
+msgid "NeoAdaptive AI Support is waiting: another copy of the plugin (an older version under another name) is still active. Deactivate the older copy on the Plugins screen; your settings and conversations are kept."
+msgstr "NeoAdaptive AI Support wacht: een andere kopie van de plugin (een oudere versie onder een andere naam) is nog actief. Deactiveer de oudere kopie op het scherm Plugins; je instellingen en gesprekken blijven bewaard."
+
+msgid "Your support team in the chat: each person's hours and status, conversations shared out in turn, Slack and WhatsApp alerts, and \"reply later\" by e-mail."
+msgstr "Je supportteam in de chat: de werktijden en status van elke persoon, gesprekken die om de beurt worden verdeeld, meldingen via Slack en WhatsApp, en “later antwoorden” per e-mail."
+
+msgid "Draw guided conversations: questions, conditions, photos and invoices read by AI, e-mails and webhooks. Eight ready-made templates, from warranty claims to returns."
+msgstr "Teken begeleide gesprekken: vragen, voorwaarden, foto's en facturen die door AI worden gelezen, e-mails en webhooks. Acht kant-en-klare sjablonen, van garantieclaims tot retouren."
+
+msgid "Opens the chat when a shopper hesitates or is about to leave a full cart, mentions what is in it, and can offer a discount within the margin you set."
+msgstr "Opent de chat als een shopper twijfelt of op het punt staat een volle winkelwagen achter te laten, noemt wat erin zit en kan een korting aanbieden binnen de marge die jij instelt."
+
+msgid "Collects e-mail addresses in the chat, and sends review requests and product suggestions after a purchase."
+msgstr "Verzamelt e-mailadressen in de chat en verstuurt na een aankoop reviewverzoeken en productsuggesties."
+
+msgid "Tries two welcome messages, tones or triggers side by side and tells you which one brings more sales."
+msgstr "Test twee welkomstberichten, tonen of triggers naast elkaar en vertelt je welke meer verkoop oplevert."
+
+msgid "Google Sheets, Google Docs, Excel files and YouTube videos, refreshed on a schedule, and scanned documents or photos read by AI."
+msgstr "Google Sheets, Google Docs, Excel-bestanden en YouTube-video's, volgens schema vernieuwd, en gescande documenten of foto's die door AI worden gelezen."
+
+msgid "An after-sale help page: the customer's orders, live delivery updates, returns, damaged or missing parcels, cancellations and invoice resends passed to your team."
+msgstr "Een helppagina voor na de verkoop: de bestellingen van de klant, live bezorgupdates, retouren, beschadigde of ontbrekende pakketten, annuleringen en het opnieuw versturen van facturen, doorgegeven aan je team."
+
+msgid "Six more AI providers (Anthropic, Mistral, Meta Llama, xAI Grok, Alibaba Qwen or your own address) and a backup provider that answers when the first one fails."
+msgstr "Zes extra AI-aanbieders (Anthropic, Mistral, Meta Llama, xAI Grok, Alibaba Qwen of je eigen adres) en een reserve-aanbieder die antwoordt als de eerste faalt."
+
+msgid "Orders found with e-mail and phone, the carrier's live updates, and voice messages and photos sent by customers in the chat."
+msgstr "Bestellingen opzoeken met e-mailadres en telefoonnummer, live updates van de vervoerder, en spraakberichten en foto's die klanten in de chat sturen."
+
+msgid "Webhooks for Zapier, Make or your CRM, and a daily or weekly e-mail with your numbers."
+msgstr "Webhooks voor Zapier, Make of je CRM, en een dagelijkse of wekelijkse e-mail met je cijfers."
+
+msgid "For one shop"
+msgstr "Voor één winkel"
+
+msgid "For up to five shops"
+msgstr "Voor maximaal vijf winkels"
+
+msgid "For all your clients' shops, no limit"
+msgstr "Voor alle winkels van je klanten, zonder limiet"
+
+msgid "What Pro adds to your assistant"
+msgstr "Wat Pro aan je assistent toevoegt"
+
+#. translators: %s: edition name, e.g. "Free edition".
+msgid "You are using the %s. Pro is a second plugin installed next to this one: your settings, knowledge and conversations stay where they are, and the menu gains the sections below."
+msgstr "Je gebruikt de %s. Pro is een tweede plugin die naast deze wordt geïnstalleerd: je instellingen, kennis en gesprekken blijven waar ze zijn, en het menu krijgt de secties hieronder erbij."
+
+msgid "The menu with Pro"
+msgstr "Het menu met Pro"
+
+msgid "Your menu with Pro"
+msgstr "Jouw menu met Pro"
+
+msgid "new section"
+msgstr "nieuwe sectie"
+
+msgid "more in a screen you have"
+msgstr "extra in een scherm dat je al hebt"
+
+msgid "New section"
+msgstr "Nieuwe sectie"
+
+msgid "Added to this screen"
+msgstr "Toegevoegd aan dit scherm"
+
+msgid "Choose your plan"
+msgstr "Kies je abonnement"
+
+msgid "Every plan has every Pro feature, updates and priority support. Only the number of sites changes. Yearly subscription, prices excluding VAT, 30-day money-back guarantee."
+msgstr "Elk abonnement heeft alle Pro-functies, updates en voorrangssupport. Alleen het aantal sites verschilt. Jaarabonnement, prijzen exclusief btw, 30 dagen geld-terug-garantie."
+
+msgid "/year"
+msgstr "/jaar"
+
+#. translators: %s: plan name, e.g. "5 sites".
+msgid "Get Pro for %s"
+msgstr "Pro nemen voor %s"
+
+msgid "How to switch"
+msgstr "Zo stap je over"
+
+msgid "Buy a plan. Your licence key and the Pro add-on arrive by e-mail and in your account."
+msgstr "Koop een abonnement. Je licentiesleutel en de Pro-add-on ontvang je per e-mail en in je account."
+
+msgid "Open AI Assistant → License and enter your key. The new sections appear in the menu straight away."
+msgstr "Open AI-assistent → Licentie en vul je sleutel in. De nieuwe secties verschijnen direct in het menu."
+
+msgid "1 site"
+msgstr "1 site"
+
+msgid "5 sites"
+msgstr "5 sites"
+
+msgid "Agency"
+msgstr "Bureau"
+
+#. translators: 1: conversations handled without a person, 2: all conversations of the period
+#, php-format
+msgid "%1$d of %2$d without a person"
+msgstr "%1$d van %2$d zonder persoon"
+
+msgid "Nothing to compare with yet"
+msgstr "Nog niets om mee te vergelijken"
+
+msgid "Discovers your published WordPress pages, posts, and custom post types so you can choose which content the AI should use. Switch a page on to include it."
+msgstr "Vindt je gepubliceerde WordPress-pagina's, berichten en aangepaste berichttypen, zodat je kunt kiezen welke inhoud de AI gebruikt. Zet een pagina aan om die mee te nemen."
+
+msgid "Discovers your published WordPress pages, posts, and any custom post types you opt into. Every page you switch on is included in the AI prompt."
+msgstr "Vindt je gepubliceerde WordPress-pagina's, berichten en de aangepaste berichttypen die je kiest. Elke pagina die je aanzet, wordt in de AI-prompt opgenomen."
+
+msgid "(No text could be extracted from this PDF. It may be image-based or scanned.)"
+msgstr "(Er kon geen tekst uit deze PDF worden gehaald. Mogelijk bestaat die uit afbeeldingen of is die gescand.)"
+
+msgid "0 characters"
+msgstr "0 tekens"
+
+msgid "Bulk action failed."
+msgstr "Bulkactie mislukt."
+
+msgid "Changes reverted."
+msgstr "Wijzigingen teruggedraaid."
+
+msgid "Clearing…"
+msgstr "Legen…"
+
+#. translators: words in braces are filled in by the screen; keep them as they are.
+msgid "Connected ({ms} ms)"
+msgstr "Verbonden ({ms} ms)"
+
+#. translators: words in braces are filled in by the screen; keep them as they are.
+msgid "Connected to {provider} ({ms} ms)"
+msgstr "Verbonden met {provider} ({ms} ms)"
+
+#. translators: words in braces are filled in by the screen; keep them as they are.
+msgid "Connected: {ms} ms"
+msgstr "Verbonden: {ms} ms"
+
+msgid "Connection failed."
+msgstr "Verbinding mislukt."
+
+msgid "Connection test error: "
+msgstr "Fout bij verbindingstest: "
+
+msgid "Content imported. Click \"Save Snippet\" to add it."
+msgstr "Inhoud geïmporteerd. Klik op “Fragment opslaan” om hem toe te voegen."
+
+msgid "Delete failed."
+msgstr "Verwijderen mislukt."
+
+msgid "Done. Refreshing rows…"
+msgstr "Klaar. Rijen vernieuwen…"
+
+msgid "Edit Snippet"
+msgstr "Fragment bewerken"
+
+msgid "Error sending test escalation."
+msgstr "Fout bij het versturen van de testescalatie."
+
+msgid "Failed to save API key."
+msgstr "Opslaan van de API-sleutel mislukt."
+
+msgid "Failed to send test escalation."
+msgstr "Versturen van de testescalatie mislukt."
+
+msgid "Maximum 6 starters allowed."
+msgstr "Maximaal 6 starters toegestaan."
+
+msgid "New escalated conversation(s) detected!"
+msgstr "Nieuw(e) geëscaleerd(e) gesprek(ken) gevonden!"
+
+msgid "No conversations selected."
+msgstr "Geen gesprekken gekozen."
+
+msgid "Please enter an API key first."
+msgstr "Vul eerst een API-sleutel in."
+
+msgid "Please select a bulk action."
+msgstr "Kies een bulkactie."
+
+msgid "Please select a provider first."
+msgstr "Kies eerst een aanbieder."
+
+msgid "Sending test…"
+msgstr "Test versturen…"
+
+msgid "Snippet saved."
+msgstr "Fragment opgeslagen."
+
+msgid "Sound on — click to mute"
+msgstr "Geluid aan — klik om te dempen"
+
+msgid "Test escalation sent!"
+msgstr "Testescalatie verzonden!"
+
+msgid "Testing…"
+msgstr "Testen…"
+
+msgid "The document could not be read."
+msgstr "Het document kon niet worden gelezen."
+
+msgid "URL copied to clipboard."
+msgstr "URL gekopieerd naar het klembord."
+
+msgid "URL copied."
+msgstr "URL gekopieerd."
+
+#. translators: words in braces are filled in by the screen; keep them as they are.
+msgid "{file} stored as a document, text extracted."
+msgstr "{file} opgeslagen als document, tekst uitgelezen."
+
+#. translators: words in braces are filled in by the screen; keep them as they are.
+msgid "{file} stored as a document. Text could not be extracted (image-based PDF)."
+msgstr "{file} opgeslagen als document. De tekst kon niet worden uitgelezen (PDF op basis van afbeeldingen)."
+
+#. translators: words in braces are filled in by the screen; keep them as they are.
+msgid "{file} uploaded: review the parsed text below."
+msgstr "{file} geüpload: controleer hieronder de ingelezen tekst."
+
+#. translators: words in braces are filled in by the screen; keep them as they are.
+msgid "{file}: unsupported format."
+msgstr "{file}: niet-ondersteund formaat."
+
+msgid "Our website has a chat assistant. When you write to it, your messages and the earlier messages of the conversation are sent to the artificial-intelligence service we use to answer you (for example OpenAI, Google or DeepSeek), together with the information needed to answer: our product and shop information and, if you ask about an order, the details of that order."
+msgstr "Onze website heeft een chatassistent. Als je die een bericht stuurt, worden je berichten en de eerdere berichten uit het gesprek naar de dienst voor kunstmatige intelligentie gestuurd die we gebruiken om je te antwoorden (bijvoorbeeld OpenAI, Google of DeepSeek), samen met de informatie die nodig is om te antwoorden: informatie over onze producten en winkel en, als je naar een bestelling vraagt, de gegevens van die bestelling."
+
+msgid "If you ask to speak to a person, we also keep the name, e-mail address and phone number you give us, to reply to you."
+msgstr "Als je vraagt om iemand te spreken, bewaren we ook de naam, het e-mailadres en het telefoonnummer die je ons geeft, om je te antwoorden."
+
+msgid "Your IP address is stored only as a one-way code."
+msgstr "Je IP-adres wordt alleen als onomkeerbare code opgeslagen."
+
+#. translators: %d: number of days conversations are kept
+#, php-format
+msgid "Conversations are deleted automatically after %d days. You can ask us for a copy of your conversations or for their deletion."
+msgstr "Gesprekken worden na %d dagen automatisch verwijderd. Je kunt ons vragen om een kopie van je gesprekken of om ze te verwijderen."
+
+msgid "How each knowledge type works, what the AI actually sees from each entry, and when to use what, plus a tour of the Compiled Knowledge preview at the bottom of this page."
+msgstr "Hoe elk type kennis werkt, wat de AI precies van elk item ziet en wanneer je wat gebruikt, plus een rondleiding langs het voorbeeld van de samengestelde kennis onderaan deze pagina."
+
+msgid "A single free-form text field. Always visible to the AI on every customer message, in every chat."
+msgstr "Eén vrij tekstveld. Altijd zichtbaar voor de AI bij elk bericht van een klant, in elke chat."
+
+msgid "Short titled entries — typically 1–10 sentences each. Sorted by Priority Weight (1–10) so the most important entries appear earliest in the AI's prompt."
+msgstr "Korte items met een titel — meestal 1–10 zinnen per stuk. Gesorteerd op prioriteitsgewicht (1–10), zodat de belangrijkste items het eerst in de prompt van de AI staan."
+
+msgid "The collapsible \"What does the AI currently know?\" panel at the very bottom of this page shows you exactly what the AI is given."
+msgstr "Het inklapbare venster “Wat weet de AI op dit moment?” helemaal onderaan deze pagina laat precies zien wat de AI krijgt."
+
+msgid "See the exact system prompt the AI receives for any conversation, with all conditional sections expanded. Useful for debugging unexpected AI responses — verify the knowledge base reached the prompt, see which sections were added for a given chat or page, etc."
+msgstr "Bekijk de exacte systeemprompt die de AI bij elk gesprek krijgt, met alle voorwaardelijke secties uitgeklapt. Handig om onverwachte AI-antwoorden te onderzoeken — controleer of de kennisbank in de prompt is gekomen, zie welke secties voor een bepaalde chat of pagina zijn toegevoegd enz."
+
+msgid "GPT-6 Luna, Terra and Sol models"
+msgstr "GPT-6 Luna-, Terra- en Sol-modellen"
+
+msgid "Concise"
+msgstr "Beknopt"
+
+msgid "No key yet"
+msgstr "Nog geen sleutel"
+
+#. translators: %s: page title
+#, php-format
+msgid "Your page \"%s\" is still a draft. Check that its text fits your shop, publish it, then look again. Or write the answers yourself in the Knowledge Base."
+msgstr "Je pagina “%s” is nog een concept. Controleer of de tekst bij je winkel past, publiceer de pagina en kijk dan opnieuw. Of schrijf de antwoorden zelf in de kennisbank."
+
+msgid "No page about delivery, returns or contact was found on your site. Write those answers in the Knowledge Base, or publish such a page and look again."
+msgstr "Er is op je site geen pagina over levering, retouren of contact gevonden. Schrijf die antwoorden in de kennisbank, of publiceer zo'n pagina en kijk opnieuw."
+
+msgid "Signed in as an administrator, you see the chat only through this button. Visitors see it on every page."
+msgstr "Als je bent ingelogd als beheerder, zie je de chat alleen via deze knop. Bezoekers zien hem op elke pagina."
+
+msgid "You are chatting with an AI assistant. Answers can contain mistakes."
+msgstr "Je chat met een AI-assistent. Antwoorden kunnen fouten bevatten."
+
+msgid "Tell visitors they are chatting with an AI"
+msgstr "Bezoekers laten weten dat ze met een AI chatten"
+
+msgid "A short line under the chat. In the European Union the AI Act (Article 50) has required it since 2 August 2026, unless your chat already makes it obvious."
+msgstr "Een korte regel onder de chat. In de Europese Unie is dit sinds 2 augustus 2026 verplicht volgens de AI-verordening (artikel 50), tenzij je chat dit al duidelijk maakt."
+
+msgid "AI notice text"
+msgstr "Tekst van de AI-melding"
+
+msgid "Leave empty to use the default sentence, shown in each visitor's language."
+msgstr "Laat leeg om de standaardzin te gebruiken, getoond in de taal van elke bezoeker."
+
+msgid "Show Sources Under Answers"
+msgstr "Bronnen onder antwoorden tonen"
+
+msgid "Adds links to the pages or documents an answer came from (at most two)."
+msgstr "Voegt links toe naar de pagina's of documenten waar een antwoord vandaan komt (maximaal twee)."
+
+msgid "Source:"
+msgid_plural "Sources:"
+msgstr[0] "Bron:"
+msgstr[1] "Bronnen:"
+
+msgid "[%s] The assistant has used 80%% of its monthly AI budget"
+msgstr "[%s] De assistent heeft 80%% van het maandelijkse AI-budget gebruikt"
+
+msgid ""
+"The assistant has spent about %1$s of AI this month, out of a monthly budget of %2$s (estimated from the providers' list prices).\n"
+"\n"
+"When the budget is reached, the assistant stops calling the AI until the end of the month and offers customers your team instead. You can raise the budget in Settings > Behavior."
+msgstr ""
+"De assistent heeft deze maand ongeveer %1$s aan AI uitgegeven, van een maandbudget van %2$s (geschat op basis van de catalogusprijzen van de aanbieders).\n"
+"\n"
+"Als het budget is bereikt, roept de assistent de AI tot het einde van de maand niet meer aan en biedt hij klanten in plaats daarvan je team aan. Je kunt het budget verhogen in Instellingen > Gedrag."
+
+msgid "[%s] The assistant reached its monthly AI budget"
+msgstr "[%s] De assistent heeft het maandelijkse AI-budget bereikt"
+
+msgid ""
+"The assistant has spent its monthly AI budget of %s (estimated from the providers' list prices).\n"
+"\n"
+"Until the end of the month it tells customers it has a technical problem and offers to pass them to your team. Raise the budget in Settings > Behavior to start it again."
+msgstr ""
+"De assistent heeft het maandelijkse AI-budget van %s opgebruikt (geschat op basis van de catalogusprijzen van de aanbieders).\n"
+"\n"
+"Tot het einde van de maand vertelt hij klanten dat er een technisch probleem is en biedt hij aan ze door te verbinden met je team. Verhoog het budget in Instellingen > Gedrag om hem weer te starten."
+
+msgid "The monthly AI budget has been reached."
+msgstr "Het maandelijkse AI-budget is bereikt."
+
+msgid "Monthly AI Budget (US dollars)"
+msgstr "Maandelijks AI-budget (Amerikaanse dollars)"
+
+msgid "This month so far: about %s."
+msgstr "Deze maand tot nu toe: ongeveer %s."
+
+msgid "Estimated from your AI provider's list prices and the tokens each answer used. You get an e-mail at 80%. When the budget is reached, the assistant stops calling the AI until the end of the month and offers customers your team. Set 0 for no budget. Each conversation shows its own cost on the Conversations screen."
+msgstr "Geschat op basis van de catalogusprijzen van je AI-aanbieder en de tokens die elk antwoord gebruikte. Bij 80% krijg je een e-mail. Als het budget is bereikt, roept de assistent de AI tot het einde van de maand niet meer aan en biedt hij klanten je team aan. Zet op 0 voor geen budget. Elk gesprek toont de eigen kosten op het scherm Gesprekken."
+
+msgid "AI cost: %1$s (%2$s AI request, estimated from list prices)"
+msgid_plural "AI cost: %1$s (%2$s AI requests, estimated from list prices)"
+msgstr[0] "AI-kosten: %1$s (%2$s AI-verzoek, geschat op basis van catalogusprijzen)"
+msgstr[1] "AI-kosten: %1$s (%2$s AI-verzoeken, geschat op basis van catalogusprijzen)"
+
+msgid "Ask a question about this product"
+msgstr "Stel een vraag over dit product"
+
+#. translators: {product} is the product name; keep the placeholder. Put in the message box when the visitor clicks "Ask a question about this product".
+msgid "I have a question about \"{product}\": "
+msgstr "Ik heb een vraag over “{product}”: "
+
+msgid "\"Ask About This Product\" Button"
+msgstr "Knop “Stel een vraag over dit product”"
+
+msgid "Adds a button on product pages that opens the chat with a question about that product. With a page builder, place the shortcode [ecomai_ask_product] where you want it."
+msgstr "Voegt op productpagina's een knop toe die de chat opent met een vraag over dat product. Gebruik je een pagebuilder, plaats dan de shortcode [ecomai_ask_product] waar je hem wilt hebben."
+
+msgid "Automatic (the first connected provider)"
+msgstr "Automatisch (de eerste gekoppelde aanbieder)"
+
+msgid "WordPress AI needs WordPress 7.0 or later with AI allowed on this site."
+msgstr "WordPress AI vereist WordPress 7.0 of hoger, met AI toegestaan op deze site."
+
+msgid "No AI provider is connected in WordPress yet. In Settings > Connectors, install a provider and add its API key."
+msgstr "Er is nog geen AI-aanbieder gekoppeld in WordPress. Installeer in Instellingen > Connectors een aanbieder en voeg de API-sleutel toe."
+
+msgid "WordPress AI is not available on this site."
+msgstr "WordPress AI is niet beschikbaar op deze site."
+
+msgid "There is no question to answer."
+msgstr "Er is geen vraag om te beantwoorden."
+
+#. translators: %s: error message
+msgid "WordPress AI failed: %s"
+msgstr "WordPress AI mislukt: %s"
+
+msgid "Key from WordPress Settings > Connectors"
+msgstr "Sleutel uit WordPress Instellingen > Connectors"
+
+msgid "WordPress AI uses the AI providers connected in Settings > Connectors: nothing to enter here."
+msgstr "WordPress AI gebruikt de AI-aanbieders die zijn gekoppeld in Instellingen > Connectors: je hoeft hier niets in te vullen."
+
+msgid "Using the key saved in WordPress Settings > Connectors. A key saved here takes priority."
+msgstr "De sleutel uit WordPress Instellingen > Connectors wordt gebruikt. Een sleutel die je hier opslaat, gaat voor."
+
+msgid "WordPress AI"
+msgstr "WordPress AI"
+
+msgid "Any AI provider connected in Settings > Connectors"
+msgstr "Elke AI-aanbieder die is gekoppeld in Instellingen > Connectors"
+
+msgid "(Preview: this is a sample answer. With an AI key, the assistant answers any question from your products, pages and documents.)"
+msgstr "(Voorbeeld: dit is een voorbeeldantwoord. Met een AI-sleutel beantwoordt de assistent elke vraag op basis van je producten, pagina's en documenten.)"
+
+#. translators: 1: product name, 2: price, 3: short description
+msgid "Here is what I found: %1$s, %2$s. %3$s"
+msgstr "Dit heb ik gevonden: %1$s, %2$s. %3$s"
+
+msgid "To follow an order, I ask for its number and the e-mail address used for it, then show its status and tracking link. A signed-in customer sees their recent orders at once."
+msgstr "Om een bestelling te volgen, vraag ik het bestelnummer en het e-mailadres dat ervoor is gebruikt, en laat ik daarna de status en de trackinglink zien. Een ingelogde klant ziet direct de recente bestellingen."
+
+#. translators: %s: a product name of the shop
+msgid "Hello! This is a preview of the shop assistant. Ask me about a product, for example \"%s\", or about an order."
+msgstr "Hallo! Dit is een voorbeeld van de winkelassistent. Vraag me iets over een product, bijvoorbeeld “%s”, of over een bestelling."
+
+msgid "Hello! This is a preview of the shop assistant. Ask me about a product or about an order."
+msgstr "Hallo! Dit is een voorbeeld van de winkelassistent. Vraag me iets over een product of over een bestelling."
+
+msgid "Review request"
+msgstr "Reviewverzoek"
+
+msgid "Is the assistant helping your shop?"
+msgstr "Helpt de assistent je winkel?"
+
+msgid "A short review on WordPress.org helps other shop owners find it. It only takes a minute."
+msgstr "Een korte review op WordPress.org helpt andere winkeliers om hem te vinden. Het kost maar een minuutje."
+
+msgid "Leave a review"
+msgstr "Review schrijven"
+
+msgid "Don't ask again"
+msgstr "Niet meer vragen"
+
+#. translators: %d: number of days
+msgid "%d day"
+msgid_plural "%d days"
+msgstr[0] "%d dag"
+msgstr[1] "%d dagen"
+
+msgid "Keeps your chat conversation going from one page to the next."
+msgstr "Houdt je chatgesprek gaande van de ene pagina naar de volgende."
+
+msgid "Shows your recent chat messages again on the next page."
+msgstr "Toont je recente chatberichten opnieuw op de volgende pagina."
+
+msgid "Chat messages"
+msgstr "Chatberichten"
+
+msgid "Chat settings: unread replies, sound off, contact form already sent."
+msgstr "Chatinstellingen: ongelezen antwoorden, geluid uit, contactformulier al verstuurd."
+
+msgid "Use Custom Fields (ACF)"
+msgstr "Aangepaste velden (ACF) gebruiken"
+
+msgid "Reads the Advanced Custom Fields of your pages and products (for example sizes, materials, opening hours), so answers can use them. Synced pages pick them up at their next sync."
+msgstr "Leest de Advanced Custom Fields van je pagina's en producten (bijvoorbeeld maten, materialen, openingstijden), zodat antwoorden ze kunnen gebruiken. Gesynchroniseerde pagina's nemen ze mee bij de volgende synchronisatie."
+
+msgid "Use Product Reviews"
+msgstr "Productreviews gebruiken"
+
+msgid "Gives the AI each product's rating, and a few recent reviews when a visitor asks what customers think (on the product's page, or naming the product). Reviewer names are never shared."
+msgstr "Geeft de AI de beoordeling van elk product, en een paar recente reviews als een bezoeker vraagt wat klanten ervan vinden (op de productpagina, of als het product bij naam wordt genoemd). Namen van reviewers worden nooit gedeeld."
+
+msgid "Only you see this: you are signed in as shop staff, so the assistant shows you any order from its number. Customers must also give the e-mail address used for the order."
+msgstr "Alleen jij ziet dit: je bent ingelogd als winkelmedewerker, dus de assistent laat je elke bestelling zien op basis van het nummer. Klanten moeten ook het e-mailadres geven dat voor de bestelling is gebruikt."
+
+#. Default escalation keywords: a customer message containing one hands the chat to a person. Comma-separated, lower case; translate each word/phrase (keep the commas).
+msgid "human, agent, talk to someone, speak to, call me, urgent, emergency, problem with, issue with"
+msgstr "mens, medewerker, iemand spreken, spreken met, bel me, dringend, noodgeval, probleem met, moeite met"
+
+#. Default welcome message of the chat (shown while the shop keeps the default). Aria is the default assistant name.
+msgid "Hi there! I'm Aria, your AI assistant. How can I help you today?"
+msgstr "Hoi! Ik ben Aria, je AI-assistent. Waarmee kan ik je vandaag helpen?"
+
+#. Older default welcome message of the chat.
+msgid "Hi! How can I help you today?"
+msgstr "Hoi! Waarmee kan ik je vandaag helpen?"
+
+#. Default role of the chat assistant, shown under its name in the chat header.
+msgid "Support Assistant"
+msgstr "Supportassistent"
+
+#. Default conversation starter button in the chat.
+msgid "What products do you offer?"
+msgstr "Welke producten bieden jullie aan?"
+
+#. Default conversation starter button in the chat.
+msgid "Return & refund policy"
+msgstr "Retour- en terugbetalingsbeleid"
+
+#. Chat error (cancel escalation).
+msgid "Session ID required."
+msgstr "Sessie-ID vereist."
+
+#. Chat error: the customer tried to cancel the hand-over but an agent already joined.
+msgid "Agent already connected — cannot cancel."
+msgstr "Er is al een medewerker verbonden — annuleren is niet mogelijk."
+
+#. Chat error (cancel escalation).
+msgid "Conversation unavailable."
+msgstr "Gesprek niet beschikbaar."
+
+#. Chat widget (customer): shown when the shop blocked the visitor; the script adds a 🚫 in front. public/class-ecomai-chat-widget.php i18n.accessRevoked
+msgid "Your access to this chat has been revoked. You cannot send messages."
+msgstr "Je toegang tot deze chat is ingetrokken. Je kunt geen berichten versturen."
+
+#. Chat widget (customer): the visitor clicks Cancel while waiting for an agent, but an agent has already joined. i18n.cancelAgentConnected
+msgid "⚠️ Cannot cancel — an agent is already connected."
+msgstr "⚠️ Annuleren niet mogelijk — er is al een medewerker verbonden."
+
+#. Chat widget (customer): system line when the agent hands the conversation back to the AI; the script adds ✅ in front. i18n.handedBackToAi
+msgid "You've been handed back to our AI assistant."
+msgstr "Je praat weer met onze AI-assistent."
+
+#. Floating chat button (customer): screen-reader label of the unread-messages badge. templates/chat-widget.php
+msgid "Unread messages"
+msgstr "Ongelezen berichten"
+
+#. Starter knowledge snippet content (includes/templates/kb-starter-snippets.php). Keep every __REPLACE_ME_*__ marker unchanged.
+msgid ""
+"We aim to ship orders within __REPLACE_ME_PROCESSING_DAYS__ business days after payment confirmation.\n"
+"\n"
+"Standard delivery times:\n"
+"- Domestic standard: __REPLACE_ME_DOMESTIC_STANDARD_DAYS__ business days\n"
+"- Domestic express: __REPLACE_ME_DOMESTIC_EXPRESS_DAYS__ business days\n"
+"\n"
+"You'll receive a tracking link by email as soon as your order ships.\n"
+"\n"
+"Free shipping: orders over __REPLACE_ME_FREE_SHIPPING_THRESHOLD__ qualify for free standard shipping."
+msgstr ""
+"We verzenden bestellingen binnen __REPLACE_ME_PROCESSING_DAYS__ werkdagen na bevestiging van de betaling.\n"
+"\n"
+"Standaard levertijden:\n"
+"- Binnenland standaard: __REPLACE_ME_DOMESTIC_STANDARD_DAYS__ werkdagen\n"
+"- Binnenland express: __REPLACE_ME_DOMESTIC_EXPRESS_DAYS__ werkdagen\n"
+"\n"
+"Je ontvangt een track-and-tracelink per e-mail zodra je bestelling is verzonden.\n"
+"\n"
+"Gratis verzending: bestellingen boven __REPLACE_ME_FREE_SHIPPING_THRESHOLD__ worden gratis standaard verzonden."
+
+#. Starter knowledge snippet content (includes/templates/kb-starter-snippets.php). Keep every __REPLACE_ME_*__ marker unchanged.
+msgid ""
+"You can return any item within __REPLACE_ME_RETURN_WINDOW_DAYS__ days of delivery for a full refund.\n"
+"\n"
+"Conditions:\n"
+"- Item must be in its original condition and packaging\n"
+"- Original receipt or order confirmation required\n"
+"- __REPLACE_ME_ADDITIONAL_CONDITIONS__\n"
+"\n"
+"To start a return, contact us at __REPLACE_ME_RETURNS_EMAIL__ with your order number.\n"
+"\n"
+"Refunds are processed within __REPLACE_ME_REFUND_PROCESSING_DAYS__ business days after we receive the returned item, back to your original payment method."
+msgstr ""
+"Je kunt elk artikel binnen __REPLACE_ME_RETURN_WINDOW_DAYS__ dagen na levering retourneren en krijgt dan het volledige bedrag terug.\n"
+"\n"
+"Voorwaarden:\n"
+"- Het artikel moet in de originele staat en verpakking zijn\n"
+"- Originele bon of orderbevestiging vereist\n"
+"- __REPLACE_ME_ADDITIONAL_CONDITIONS__\n"
+"\n"
+"Wil je iets retourneren? Mail ons op __REPLACE_ME_RETURNS_EMAIL__ met je bestelnummer.\n"
+"\n"
+"Terugbetalingen worden binnen __REPLACE_ME_REFUND_PROCESSING_DAYS__ werkdagen na ontvangst van het geretourneerde artikel verwerkt, via je oorspronkelijke betaalmethode."
+
+#. Starter knowledge snippet content (includes/templates/kb-starter-snippets.php). Keep every __REPLACE_ME_*__ marker unchanged.
+msgid ""
+"Our products come with a __REPLACE_ME_WARRANTY_PERIOD__ warranty covering manufacturing defects.\n"
+"\n"
+"What's covered:\n"
+"- Manufacturing defects\n"
+"- __REPLACE_ME_COVERED_DEFECTS__\n"
+"\n"
+"What's not covered:\n"
+"- Normal wear and tear\n"
+"- Damage from misuse, accidents, or unauthorized repairs\n"
+"- __REPLACE_ME_EXCLUSIONS__\n"
+"\n"
+"To claim warranty: contact __REPLACE_ME_WARRANTY_EMAIL__ with your order number, a description of the issue, and a photo or video showing the defect. Most claims are reviewed within __REPLACE_ME_WARRANTY_REVIEW_DAYS__ business days."
+msgstr ""
+"Op onze producten zit __REPLACE_ME_WARRANTY_PERIOD__ garantie op fabricagefouten.\n"
+"\n"
+"Wat valt eronder:\n"
+"- Fabricagefouten\n"
+"- __REPLACE_ME_COVERED_DEFECTS__\n"
+"\n"
+"Wat valt er niet onder:\n"
+"- Normale slijtage\n"
+"- Schade door verkeerd gebruik, ongelukken of niet-geautoriseerde reparaties\n"
+"- __REPLACE_ME_EXCLUSIONS__\n"
+"\n"
+"Garantie aanvragen: mail __REPLACE_ME_WARRANTY_EMAIL__ met je bestelnummer, een beschrijving van het probleem en een foto of video waarop het defect te zien is. De meeste aanvragen worden binnen __REPLACE_ME_WARRANTY_REVIEW_DAYS__ werkdagen beoordeeld."
+
+#. Starter knowledge snippet content (includes/templates/kb-starter-snippets.php). Keep every __REPLACE_ME_*__ marker unchanged.
+msgid ""
+"Once your order ships, you'll receive a shipping confirmation email with a tracking link.\n"
+"\n"
+"To track your order:\n"
+"1. Open the shipping confirmation email\n"
+"2. Click the tracking link, OR\n"
+"3. Visit __REPLACE_ME_TRACKING_PAGE_URL__ and enter your tracking number\n"
+"\n"
+"If you can't find your shipping email, check your spam folder. If it's still missing, contact us with your order number.\n"
+"\n"
+"Most orders are delivered within __REPLACE_ME_TYPICAL_DELIVERY_WINDOW__ business days after shipping. Tracking updates can take up to 24 hours to appear after the carrier picks up the parcel."
+msgstr ""
+"Zodra je bestelling is verzonden, ontvang je een verzendbevestiging per e-mail met een track-and-tracelink.\n"
+"\n"
+"Zo volg je je bestelling:\n"
+"1. Open de verzendbevestiging\n"
+"2. Klik op de track-and-tracelink, OF\n"
+"3. Ga naar __REPLACE_ME_TRACKING_PAGE_URL__ en vul je trackingnummer in\n"
+"\n"
+"Kun je de verzendmail niet vinden? Kijk dan in je spammap. Is hij er nog steeds niet, neem dan contact met ons op met je bestelnummer.\n"
+"\n"
+"De meeste bestellingen worden binnen __REPLACE_ME_TYPICAL_DELIVERY_WINDOW__ werkdagen na verzending bezorgd. Het kan tot 24 uur duren voordat de tracking wordt bijgewerkt nadat de vervoerder het pakket heeft opgehaald."
+
+#. Starter knowledge snippet content (includes/templates/kb-starter-snippets.php). Keep every __REPLACE_ME_*__ marker unchanged.
+msgid ""
+"We accept the following payment methods:\n"
+"- __REPLACE_ME_ACCEPTED_PAYMENT_METHODS__\n"
+"\n"
+"All payments are processed securely. We never store your full card details on our servers.\n"
+"\n"
+"If your payment fails:\n"
+"1. Verify your card details and billing address are correct\n"
+"2. Check with your bank that the transaction is permitted\n"
+"3. Try a different payment method\n"
+"\n"
+"For payment-related questions, contact __REPLACE_ME_BILLING_EMAIL__."
+msgstr ""
+"We accepteren de volgende betaalmethoden:\n"
+"- __REPLACE_ME_ACCEPTED_PAYMENT_METHODS__\n"
+"\n"
+"Alle betalingen worden veilig verwerkt. We slaan je volledige kaartgegevens nooit op onze servers op.\n"
+"\n"
+"Mislukt je betaling?\n"
+"1. Controleer of je kaartgegevens en factuuradres kloppen\n"
+"2. Vraag je bank of de transactie is toegestaan\n"
+"3. Probeer een andere betaalmethode\n"
+"\n"
+"Voor vragen over betalingen kun je mailen naar __REPLACE_ME_BILLING_EMAIL__."
+
+#. Starter knowledge snippet content (includes/templates/kb-starter-snippets.php). Keep every __REPLACE_ME_*__ marker unchanged.
+msgid ""
+"You can modify or cancel your order within __REPLACE_ME_MODIFICATION_WINDOW__ after placing it, before it enters our shipping queue.\n"
+"\n"
+"To modify or cancel:\n"
+"1. Email __REPLACE_ME_ORDERS_EMAIL__ with your order number in the subject line\n"
+"2. Include the word \"Cancel\" or \"Modify\" + the change you need\n"
+"\n"
+"Once an order has been shipped, it cannot be cancelled. To return it, please follow our standard returns process.\n"
+"\n"
+"For changes after shipping (delivery address corrections, etc.), contact us as soon as possible — we'll work with the carrier to update what we can, but we can't guarantee changes once the parcel is in transit."
+msgstr ""
+"Je kunt je bestelling binnen __REPLACE_ME_MODIFICATION_WINDOW__ na het plaatsen wijzigen of annuleren, zolang ze nog niet klaarstaat voor verzending.\n"
+"\n"
+"Zo wijzig of annuleer je:\n"
+"1. Mail __REPLACE_ME_ORDERS_EMAIL__ met je bestelnummer in de onderwerpregel\n"
+"2. Zet het woord “Annuleren” of “Wijzigen” in je mail, plus de gewenste wijziging\n"
+"\n"
+"Een verzonden bestelling kan niet meer worden geannuleerd. Wil je haar terugsturen, volg dan onze gewone retourprocedure.\n"
+"\n"
+"Voor wijzigingen na verzending (bijvoorbeeld een correctie van het bezorgadres) neem je zo snel mogelijk contact met ons op — we kijken samen met de vervoerder wat er nog kan, maar we kunnen geen wijzigingen garanderen zodra het pakket onderweg is."
+
+#. Starter knowledge snippet content (includes/templates/kb-starter-snippets.php). Keep every __REPLACE_ME_*__ marker unchanged.
+msgid ""
+"We ship to: __REPLACE_ME_SHIPPING_COUNTRIES__.\n"
+"\n"
+"International rates and delivery times:\n"
+"- __REPLACE_ME_REGION_1_NAME__: __REPLACE_ME_REGION_1_DAYS__ business days, from __REPLACE_ME_REGION_1_PRICE__\n"
+"- __REPLACE_ME_REGION_2_NAME__: __REPLACE_ME_REGION_2_DAYS__ business days, from __REPLACE_ME_REGION_2_PRICE__\n"
+"\n"
+"Customs and import duties:\n"
+"Recipients are responsible for any customs duties, taxes, or import fees imposed by their destination country. These charges are not included in the shipping cost we collect at checkout.\n"
+"\n"
+"International tracking handover between carriers can take 24–72 hours, so please allow extra time before assuming a parcel is delayed."
+msgstr ""
+"We verzenden naar: __REPLACE_ME_SHIPPING_COUNTRIES__.\n"
+"\n"
+"Internationale tarieven en levertijden:\n"
+"- __REPLACE_ME_REGION_1_NAME__: __REPLACE_ME_REGION_1_DAYS__ werkdagen, vanaf __REPLACE_ME_REGION_1_PRICE__\n"
+"- __REPLACE_ME_REGION_2_NAME__: __REPLACE_ME_REGION_2_DAYS__ werkdagen, vanaf __REPLACE_ME_REGION_2_PRICE__\n"
+"\n"
+"Douane- en invoerrechten:\n"
+"De ontvanger betaalt eventuele douanerechten, belastingen of invoerkosten van het land van bestemming. Deze kosten zitten niet in de verzendkosten die we bij het afrekenen in rekening brengen.\n"
+"\n"
+"Bij internationale zendingen kan de overdracht tussen vervoerders 24–72 uur duren. Geef het dus wat extra tijd voordat je ervan uitgaat dat een pakket vertraagd is."
+
+#. Starter knowledge snippet content (includes/templates/kb-starter-snippets.php). Keep every __REPLACE_ME_*__ marker unchanged.
+msgid ""
+"To apply a discount or coupon code at checkout:\n"
+"1. Add items to your cart\n"
+"2. Go to the checkout page\n"
+"3. Enter the code in the \"Discount code\" field\n"
+"4. Click \"Apply\"\n"
+"\n"
+"Important rules:\n"
+"- Only one discount code can be used per order — codes don't stack\n"
+"- Some codes have a minimum order value (shown when the code fails to apply)\n"
+"- Codes have expiration dates — make sure yours is still valid\n"
+"- __REPLACE_ME_ADDITIONAL_DISCOUNT_RULES__\n"
+"\n"
+"If your code isn't working, double-check the spelling (codes are case-sensitive). For help, contact __REPLACE_ME_SUPPORT_EMAIL__."
+msgstr ""
+"Zo gebruik je een kortingscode bij het afrekenen:\n"
+"1. Voeg artikelen toe aan je winkelwagen\n"
+"2. Ga naar de afrekenpagina\n"
+"3. Vul de code in bij het veld “Kortingscode”\n"
+"4. Klik op “Toepassen”\n"
+"\n"
+"Belangrijke regels:\n"
+"- Per bestelling kan maar één kortingscode worden gebruikt — codes zijn niet te combineren\n"
+"- Sommige codes hebben een minimaal bestelbedrag (dat zie je als de code niet wordt toegepast)\n"
+"- Codes hebben een vervaldatum — controleer of de jouwe nog geldig is\n"
+"- __REPLACE_ME_ADDITIONAL_DISCOUNT_RULES__\n"
+"\n"
+"Werkt je code niet? Controleer de spelling (hoofdletters en kleine letters tellen mee). Hulp nodig? Mail __REPLACE_ME_SUPPORT_EMAIL__."
+
+#. Starter knowledge snippet content (includes/templates/kb-starter-snippets.php). Keep every __REPLACE_ME_*__ marker unchanged.
+msgid ""
+"You can reach our support team by:\n"
+"- Email: __REPLACE_ME_SUPPORT_EMAIL__\n"
+"- Phone: __REPLACE_ME_SUPPORT_PHONE__\n"
+"- Live chat: this chatbot, or click the chat icon on any page\n"
+"\n"
+"Support hours (__REPLACE_ME_TIMEZONE__):\n"
+"- Monday–Friday: __REPLACE_ME_WEEKDAY_HOURS__\n"
+"- Saturday: __REPLACE_ME_SATURDAY_HOURS__\n"
+"- Sunday: __REPLACE_ME_SUNDAY_HOURS__\n"
+"\n"
+"We typically respond to emails within __REPLACE_ME_EMAIL_RESPONSE_TIME__ during business hours. Outside business hours, expect replies on the next business day.\n"
+"\n"
+"For urgent matters, please use live chat or phone — emails may take longer outside hours."
+msgstr ""
+"Je kunt ons supportteam bereiken via:\n"
+"- E-mail: __REPLACE_ME_SUPPORT_EMAIL__\n"
+"- Telefoon: __REPLACE_ME_SUPPORT_PHONE__\n"
+"- Livechat: deze chatbot, of klik op het chaticoon op elke pagina\n"
+"\n"
+"Openingstijden support (__REPLACE_ME_TIMEZONE__):\n"
+"- Maandag–vrijdag: __REPLACE_ME_WEEKDAY_HOURS__\n"
+"- Zaterdag: __REPLACE_ME_SATURDAY_HOURS__\n"
+"- Zondag: __REPLACE_ME_SUNDAY_HOURS__\n"
+"\n"
+"Tijdens openingstijden beantwoorden we e-mails meestal binnen __REPLACE_ME_EMAIL_RESPONSE_TIME__. Buiten openingstijden krijg je de volgende werkdag antwoord.\n"
+"\n"
+"Gebruik bij dringende zaken de livechat of de telefoon — e-mails kunnen buiten openingstijden langer duren."
+
+#. Starter knowledge snippet content (includes/templates/kb-starter-snippets.php). Keep every __REPLACE_ME_*__ marker unchanged.
+msgid ""
+"We take your privacy seriously. Here's a plain-English summary:\n"
+"\n"
+"What we collect:\n"
+"- Order information (name, address, email, phone) for fulfillment\n"
+"- Payment data (processed by our secure payment provider, never stored by us)\n"
+"- Browsing data (cookies and analytics) to improve our service\n"
+"\n"
+"How we use it:\n"
+"- Fulfilling your orders and providing customer support\n"
+"- Improving our website and products\n"
+"- __REPLACE_ME_OTHER_DATA_USES__\n"
+"\n"
+"We never sell your data to third parties.\n"
+"\n"
+"Your rights:\n"
+"- Request a copy of your data\n"
+"- Ask us to delete your data\n"
+"- Opt out of marketing communications\n"
+"\n"
+"For privacy requests, contact __REPLACE_ME_PRIVACY_EMAIL__. Our full privacy policy is at __REPLACE_ME_PRIVACY_POLICY_URL__."
+msgstr ""
+"We nemen je privacy serieus. Hier is een samenvatting in gewone taal:\n"
+"\n"
+"Wat we verzamelen:\n"
+"- Bestelgegevens (naam, adres, e-mail, telefoon) om je bestelling af te handelen\n"
+"- Betaalgegevens (verwerkt door onze beveiligde betaalprovider, nooit door ons opgeslagen)\n"
+"- Surfgegevens (cookies en statistieken) om onze service te verbeteren\n"
+"\n"
+"Waarvoor we ze gebruiken:\n"
+"- Je bestellingen afhandelen en klantenservice bieden\n"
+"- Onze website en producten verbeteren\n"
+"- __REPLACE_ME_OTHER_DATA_USES__\n"
+"\n"
+"We verkopen je gegevens nooit aan derden.\n"
+"\n"
+"Je rechten:\n"
+"- Een kopie van je gegevens opvragen\n"
+"- Ons vragen je gegevens te verwijderen\n"
+"- Je afmelden voor marketingberichten\n"
+"\n"
+"Voor privacyverzoeken kun je mailen naar __REPLACE_ME_PRIVACY_EMAIL__. Ons volledige privacybeleid vind je op __REPLACE_ME_PRIVACY_POLICY_URL__."
+
+msgid "Your conversation has been closed and you have been blocked from accessing this chat."
+msgstr "Je gesprek is gesloten en je toegang tot deze chat is geblokkeerd."
+
+msgid "A customer asked to speak to a person"
+msgstr "Een klant heeft gevraagd om met een persoon te spreken"
+
+msgid "Their details and the conversation are below. You can answer them from the Conversations page of the plugin."
+msgstr "De gegevens van de klant en het gesprek staan hieronder. Je kunt antwoorden vanaf de pagina Gesprekken van de plugin."
+
+msgid "⓵ Auto-excluded: WooCommerce Cart, Checkout, and My Account pages (they show different content to each customer, no static knowledge needed). WooCommerce products are also excluded (already synced via Product Catalog). See the Knowledge Base Guide → \"Site Pages\" section for full details."
+msgstr "⓵ Automatisch uitgesloten: de WooCommerce-pagina's Winkelwagen, Checkout en Mijn account (ze tonen elke klant andere inhoud, daar is geen vaste kennis voor nodig). WooCommerce-producten worden ook uitgesloten (die worden al gesynchroniseerd via de productcatalogus). Zie Handleiding kennisbank → sectie “Sitepagina's” voor alle details."
+
+msgid "ℹ This is a simulator — no conversation was saved."
+msgstr "ℹ Dit is een simulator — er is geen gesprek opgeslagen."
+
+msgid "these are dynamic transactional UI. Their static content is just shortcodes (e.g. [woocommerce_cart]) that render different content per user (empty cart, login prompt, etc.). No static knowledge needed."
+msgstr "dit zijn dynamische transactiepagina's. Hun vaste inhoud bestaat alleen uit shortcodes (bijv. [woocommerce_cart]) die per gebruiker andere inhoud tonen (lege winkelwagen, inlogvraag enz.). Vaste kennis is niet nodig."
+
+msgid "No conversation is saved and nobody is alerted. The simulator just runs the prompt-build → AI-call → render pipeline so you see the AI's answer without any side effects. Each call costs one AI API request at your provider's rate (see Cost Estimator on the AI Provider page for the math)."
+msgstr "Er wordt geen gesprek opgeslagen en er wordt niemand gewaarschuwd. De simulator doorloopt alleen prompt opbouwen → AI aanroepen → weergeven, zodat je het antwoord van de AI zonder bijwerkingen ziet. Elke aanroep kost één AI-API-verzoek tegen het tarief van je aanbieder (zie Kostenraming op de pagina AI-aanbieder voor de berekening)."
+
+msgid "A ceiling on what the assistant can spend in one day, whatever happens: every request sent to the AI provider counts. When it is reached, you get an e-mail and customers are offered your team until midnight. Set 0 for no limit."
+msgstr "Een plafond voor wat de assistent op één dag kan uitgeven, wat er ook gebeurt: elk verzoek aan de AI-aanbieder telt mee. Wordt het bereikt, dan krijg je een e-mail en krijgen klanten tot middernacht je team aangeboden. Zet op 0 voor geen limiet."
+
+msgid "When OFF, every escalation pathway is silently suppressed: keyword triggers, frustration auto-escalation and max-turn auto-escalation all become no-ops. The AI continues responding to every message itself. The fields below stay editable but become inert until the master is flipped back on. Existing in-flight escalated conversations are not affected — they finish their handover normally."
+msgstr "Staat deze UIT, dan wordt elke escalatieroute zonder melding onderdrukt: trefwoordtriggers, automatische escalatie bij frustratie en automatische escalatie bij het maximum aantal beurten doen dan allemaal niets. De AI blijft zelf op elk bericht reageren. De velden hieronder blijven bewerkbaar, maar hebben geen effect totdat de hoofdschakelaar weer aan staat. Lopende geëscaleerde gesprekken worden niet beïnvloed — hun overdracht wordt normaal afgerond."
+
+msgid "Cart, checkout, and my-account pages show different content to each customer and aren't synced."
+msgstr "Winkelwagen-, checkout- en mijn-account-pagina's tonen elke klant andere inhoud en worden niet gesynchroniseerd."
+
+msgid "Reclassify Tags"
+msgstr "Labels opnieuw indelen"
+
+msgid "Reclassify Sentiment"
+msgstr "Sentiment opnieuw indelen"
+
+msgid "1. Open the Site Pages section. 2. Toggle \"Enable Site Content Sync\" ON (default). 3. Pick which post types to discover (Page is on by default; tick \"Post\" if you also want blog content). 4. Click \"Sync now\" — the table populates with eligible published pages. 5. Switch on the pages the AI should use. 6. From now on, edits in WordPress propagate automatically."
+msgstr "1. Open de sectie Sitepagina's. 2. Zet “Synchronisatie van site-inhoud inschakelen” AAN (standaard). 3. Kies welke berichttypen worden gezocht (Pagina staat standaard aan; vink “Bericht” aan als je ook bloginhoud wilt). 4. Klik op “Nu synchroniseren” — de tabel wordt gevuld met geschikte gepubliceerde pagina's. 5. Zet de pagina's aan die de AI moet gebruiken. 6. Vanaf nu worden wijzigingen in WordPress automatisch doorgevoerd."
+
+msgid "A two-line summary of each chat written by AI."
+msgstr "Een door AI geschreven samenvatting van twee regels van elke chat."
+
+msgid "Send a test escalation alert using a fake conversation, so you can verify delivery end-to-end."
+msgstr "Stuur met een nepgesprek een test-escalatiemelding, zodat je de bezorging van begin tot eind kunt controleren."
+
+msgid "Type a sample customer question and see what the AI would actually answer based on your current Knowledge Base + system prompt. No real conversation is saved — this is a pure diagnostic. Useful for verifying coverage before going live and debugging \"why didn't the AI find that?\"."
+msgstr "Typ een voorbeeldvraag van een klant en zie wat de AI echt zou antwoorden op basis van je huidige kennisbank + systeemprompt. Er wordt geen echt gesprek opgeslagen — dit is puur een diagnose. Handig om de dekking te controleren voordat je live gaat en om uit te zoeken “waarom vond de AI dat niet?”."
+
+msgid "A \"Sources in this prompt\" list — every entry the AI has access to, grouped by category, with character counts (or file size for PDFs). The canonical reference for \"what's actually in here\"."
+msgstr "Een lijst “Bronnen in deze prompt” — elk item waar de AI toegang toe heeft, gegroepeerd per categorie, met het aantal tekens (of de bestandsgrootte voor PDF's). Het officiële overzicht van “wat er echt in zit”."
+
+msgid "Diagnostic stats — model used, prompt size in chars + tokens, response time in ms. Useful for spotting bloated prompts or slow models."
+msgstr "Diagnosegegevens — gebruikt model, promptgrootte in tekens + tokens, responstijd in ms. Handig om te grote prompts of trage modellen op te sporen."
+
+msgid "Any rating"
+msgstr "Elke beoordeling"
+
+msgid "Sort by"
+msgstr "Sorteren op"
+
+msgid "Latest activity"
+msgstr "Laatste activiteit"
+
+msgid "Lowest rating first"
+msgstr "Laagste beoordeling eerst"
+
+msgid "Highest rating first"
+msgstr "Hoogste beoordeling eerst"
+
+msgid "Escalation cancelled."
+msgstr "Escalatie geannuleerd."
+
+msgid "Invalid presence value."
+msgstr "Ongeldige aanwezigheidswaarde."
+
+msgid "Close conversation"
+msgstr "Gesprek sluiten"
+
+msgid "Customer rated {agent}"
+msgstr "De klant heeft {agent} beoordeeld"
+
+msgid "No messages in this conversation."
+msgstr "Geen berichten in dit gesprek."
+
+msgid "Could not load conversation."
+msgstr "Het gesprek kon niet worden geladen."
+
+msgid "Error loading conversation: {error}"
+msgstr "Fout bij het laden van het gesprek: {error}"
+
+msgid "Delete Conversation"
+msgstr "Gesprek verwijderen"
+
+msgid "Delete this conversation permanently? This cannot be undone."
+msgstr "Dit gesprek definitief verwijderen? Dit kan niet ongedaan worden gemaakt."
+
+msgid "Bulk Delete"
+msgstr "Meerdere verwijderen"
+
+msgid "Delete {count} conversation(s) permanently? This cannot be undone."
+msgstr "{count} gesprek(ken) definitief verwijderen? Dit kan niet ongedaan worden gemaakt."
+
+msgid "Delete All"
+msgstr "Alles verwijderen"
+
+msgid "Bulk Archive"
+msgstr "Meerdere archiveren"
+
+msgid "Archive {count} conversation(s)?"
+msgstr "{count} gesprek(ken) archiveren?"
+
+msgid "Archive"
+msgstr "Archiveren"
+
+msgid "Delete Document"
+msgstr "Document verwijderen"
+
+msgid "Delete this document? The file will be permanently removed."
+msgstr "Dit document verwijderen? Het bestand wordt definitief verwijderd."
+
+msgid "No documents uploaded yet. Upload a PDF above to store it."
+msgstr "Nog geen documenten geüpload. Upload hierboven een pdf om deze op te slaan."
+
+msgid "Delete Snippet"
+msgstr "Fragment verwijderen"
+
+msgid "Are you sure you want to delete this snippet?"
+msgstr "Weet je zeker dat je dit fragment wilt verwijderen?"
+
+msgid "Starter {n}…"
+msgstr "Suggestie {n}…"
+
+msgid "Delete Conversation Starter"
+msgstr "Gesprekssuggestie verwijderen"
+
+msgid "Delete the starter \"{name}\"? This cannot be undone."
+msgstr "De suggestie ‘{name}’ verwijderen? Dit kan niet ongedaan worden gemaakt."
+
+msgid "Delete this conversation starter? This cannot be undone."
+msgstr "Deze gesprekssuggestie verwijderen? Dit kan niet ongedaan worden gemaakt."
+
+msgid "No provider selected"
+msgstr "Geen provider geselecteerd"
+
+msgid "Could not load models"
+msgstr "Modellen konden niet worden geladen"
+
+msgid "— select after entering API key —"
+msgstr "— kies na het invoeren van de API-sleutel —"
+
+msgid "Failed to clear cache."
+msgstr "De cache kon niet worden geleegd."
+
+msgid "Invalid color(s):"
+msgstr "Ongeldige kleur(en):"
+
+msgid "Select Avatar Image"
+msgstr "Avatarafbeelding selecteren"
+
+msgid "Use this image"
+msgstr "Deze afbeelding gebruiken"
+
+msgid "Password-protected pages cannot be synced."
+msgstr "Pagina’s met een wachtwoord kunnen niet worden gesynchroniseerd."
+
+msgid "Not every page was read this time, to keep your site responsive. Click “Sync now” again to continue."
+msgstr "Deze keer zijn niet alle pagina's gelezen, zodat je site snel blijft reageren. Klik nogmaals op ‘Nu synchroniseren’ om verder te gaan."
+
+msgid "Not every page of your site was read yet. Look again to continue."
+msgstr "Nog niet alle pagina's van je site zijn gelezen. Zoek opnieuw om verder te gaan."

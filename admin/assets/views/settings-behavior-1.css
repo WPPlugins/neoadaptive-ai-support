@@ -1,0 +1,30 @@
+/* v2.8.84 — Bot Identity 3-column grid mobile fallback. */
+@media (max-width: 900px) {
+	.ecomai-bot-identity-grid { grid-template-columns: 1fr 1fr !important; }
+}
+@media (max-width: 600px) {
+	.ecomai-bot-identity-grid { grid-template-columns: 1fr !important; }
+}
+.ecomai-feature-group {
+	margin-top: 22px;
+}
+.ecomai-feature-group:first-child {
+	margin-top: 0;
+}
+.ecomai-feature-group-title {
+	margin: 0 0 10px;
+	font-size: 12px;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+	color: var(--ecomai-primary, #6366f1);
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-feature-group-title {
+	color: var(--ecomai-primary-light, #a5b4fc);
+}
+.ecomai-feature-name {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	flex-wrap: wrap;
+}

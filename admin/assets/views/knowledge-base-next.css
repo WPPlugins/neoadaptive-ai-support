@@ -1,0 +1,134 @@
+/* Knowledge Base, 2.10 layout.
+ *
+ * Same language as the Dashboard and Conversations: quiet outlined cards and tiles, plain
+ * labels, one accent, colour only for state. The screen's own stylesheets are printed after this one,
+ * so every rule starts from the wrapper's id to win over them, in light and in dark mode.
+ * Motion uses transform and opacity only, and stops under prefers-reduced-motion.
+ */
+#ecomai-kb {
+	--kb-ease: cubic-bezier(.2, .8, .2, 1);
+	--kb-radius: 16px;
+	--kb-shadow: 0 1px 2px rgba(15, 16, 36, .05), 0 10px 26px -14px rgba(15, 16, 36, .16);
+	--kb-ok: #17a673;
+	--kb-wait: #f2a31b;
+	--kb-bad: #e5484d;
+	font-variant-numeric: tabular-nums;
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) #ecomai-kb {
+	--kb-shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 12px 30px -14px rgba(0, 0, 0, .6);
+	--kb-ok: #34d399;
+}
+@keyframes ecomai-kb-rise { from { opacity: 0; transform: translateY(8px); } }
+@keyframes ecomai-kb-open { from { opacity: 0; transform: translateY(-6px); } }
+
+/* ---------- header ---------- */
+#ecomai-kb > .ecomai-view-header { margin-bottom: 12px; align-items: center; }
+#ecomai-kb > .ecomai-view-header h1 { font-size: 22px; font-weight: 600; letter-spacing: -.02em; margin: 0; }
+#ecomai-kb > .ecomai-view-header .ecomai-subtitle { margin: 3px 0 0; font-size: 13px; color: var(--ecomai-text-secondary); }
+#ecomai-kb .ecomai-header-actions .ecomai-btn { border-radius: 10px; padding: 7px 12px; font-size: 13px; font-weight: 500; transition: transform .15s var(--kb-ease), border-color .2s; }
+#ecomai-kb .ecomai-header-actions .ecomai-btn:active { transform: scale(.97); }
+
+/* ---------- the guide and the first-run offer: a quiet line, not a banner ---------- */
+#ecomai-kb .ecomai-kb-docs-launcher { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 10px 14px; margin-bottom: 14px; background: var(--ecomai-surface-elevated); border: 1px solid var(--ecomai-border-default); border-left: 1px solid var(--ecomai-border-default); border-radius: var(--kb-radius); box-shadow: none; }
+#ecomai-kb .ecomai-kb-docs-launcher__icon, #ecomai-kb .ecomai-kb-quickstart-icon, #ecomai-kb .ecomai-kb-quickstart-btn-icon{ display: none; }
+#ecomai-kb .ecomai-kb-docs-launcher__body { flex: 1 1 320px; min-width: 0; }
+#ecomai-kb .ecomai-kb-docs-launcher__body strong { font-size: 13.5px; font-weight: 600; color: var(--ecomai-text-primary); }
+#ecomai-kb .ecomai-kb-docs-launcher__sub { font-size: 12.5px; line-height: 1.45; color: var(--ecomai-text-secondary); margin: 1px 0 0; }
+#ecomai-kb .ecomai-kb-docs-launcher .ecomai-btn { border-radius: 10px; padding: 6px 12px; font-size: 13px; font-weight: 500; flex: none; }
+#ecomai-kb .ecomai-kb-quickstart-banner { border-radius: var(--kb-radius); background: color-mix(in srgb, var(--ecomai-primary) 6%, var(--ecomai-surface-elevated)); border: 1px solid color-mix(in srgb, var(--ecomai-primary) 40%, var(--ecomai-border-default)); box-shadow: none; margin-bottom: 14px; }
+#ecomai-kb .ecomai-kb-quickstart-banner h3 { font-size: 15px; font-weight: 600; }
+
+/* ---------- cards ---------- */
+#ecomai-kb .ecomai-card { border: 1px solid var(--ecomai-border-default); border-radius: var(--kb-radius); background: var(--ecomai-surface-elevated); box-shadow: var(--kb-shadow); min-width: 0; transition: border-color .2s; }
+#ecomai-kb .ecomai-card > .ecomai-card-header h2 { margin: 0; font-size: 14px; font-weight: 600; letter-spacing: -.005em; line-height: 1.35; color: var(--ecomai-text-primary); }
+#ecomai-kb .ecomai-kb-icon { width: 26px !important; height: 26px !important; border-radius: 8px !important; }
+#ecomai-kb .ecomai-help { font-size: 12.5px; line-height: 1.45; color: var(--ecomai-text-secondary); }
+#ecomai-kb .ecomai-label { font-size: 12.5px; font-weight: 500; }
+#ecomai-kb .ecomai-input, #ecomai-kb .ecomai-select, #ecomai-kb textarea.ecomai-input { border-radius: 10px; font-size: 13px; transition: border-color .15s, box-shadow .15s; }
+#ecomai-kb .ecomai-input:focus, #ecomai-kb .ecomai-select:focus { border-color: var(--ecomai-primary); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ecomai-primary) 18%, transparent); outline: none; }
+#ecomai-kb .ecomai-card .ecomai-btn { border-radius: 10px; }
+#ecomai-kb .ecomai-card .ecomai-btn.ecomai-btn-xs { border-radius: 8px; }
+#ecomai-kb .ecomai-badge { border-radius: 999px; font-weight: 500; }
+
+/* ---------- health and gaps, side by side ---------- */
+#ecomai-kb .ecomai-kb-top-grid { gap: 12px; margin-bottom: 14px; }
+#ecomai-kb .ecomai-kb-top-grid > .ecomai-card { margin: 0; animation: ecomai-kb-rise .5s var(--kb-ease) backwards; }
+#ecomai-kb .ecomai-kb-top-grid > .ecomai-card:nth-child(2) { animation-delay: .06s; }
+#ecomai-kb .ecomai-kb-top-grid > .ecomai-card > .ecomai-card-header { padding: 14px 16px 0; border-bottom: 0; background: none; min-height: 28px; }
+#ecomai-kb .ecomai-kb-top-grid > .ecomai-card > .ecomai-card-body { padding: 12px 16px 16px; }
+#ecomai-kb .ecomai-kb-score-label { font-size: 14px; font-weight: 600; }
+#ecomai-kb .ecomai-kb-gauge-fill { transition: stroke-dashoffset .9s var(--kb-ease), stroke .3s; }
+/* what the knowledge is made of: eight small figures, four to a row, names in full */
+#ecomai-kb .ecomai-kb-source-chips { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+#ecomai-kb .ecomai-kb-source-chip { display: flex; flex-direction: column; align-items: flex-start; gap: 0; min-width: 0; padding: 7px 10px; background: none; border: 1px solid var(--ecomai-border-default); border-radius: 10px; text-align: left; transition: border-color .2s, transform .25s var(--kb-ease); }
+#ecomai-kb .ecomai-kb-source-chip:hover { border-color: var(--ecomai-primary); transform: translateY(-1px); }
+#ecomai-kb .ecomai-kb-chip-count { font-size: 17px; font-weight: 600; letter-spacing: -.01em; line-height: 1.25; color: var(--ecomai-text-primary); }
+#ecomai-kb .ecomai-kb-chip-label { max-width: 100%; font-size: 11.5px; font-weight: 400; text-transform: none; letter-spacing: 0; color: var(--ecomai-text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#ecomai-kb .ecomai-kb-health-footer { font-size: 12.5px; color: var(--ecomai-text-secondary); border-top: 1px solid var(--ecomai-border-default); }
+
+#ecomai-kb .ecomai-kb-gaps-list { display: flex; flex-direction: column; }
+#ecomai-kb .ecomai-kb-gap-row { padding: 10px 16px; gap: 12px; transition: background .15s; }
+#ecomai-kb .ecomai-kb-gap-row:hover { background: color-mix(in srgb, var(--ecomai-primary) 5%, transparent); }
+#ecomai-kb .ecomai-kb-gap-question { font-size: 13.5px; font-weight: 500; color: var(--ecomai-text-primary); overflow-wrap: anywhere; }
+#ecomai-kb .ecomai-kb-gap-count-badge, #ecomai-kb .ecomai-kb-gap-signal { border-radius: 999px; font-size: 11.5px; font-weight: 500; padding: 1px 8px; }
+#ecomai-kb .ecomai-kb-gap-count-badge { background: color-mix(in srgb, var(--ecomai-text-secondary) 14%, transparent); color: var(--ecomai-text-secondary); }
+#ecomai-kb .ecomai-kb-gap-signal--escalated { background: color-mix(in srgb, var(--kb-bad) 10%, transparent); color: var(--kb-bad); border: 1px solid color-mix(in srgb, var(--kb-bad) 45%, transparent); }
+#ecomai-kb .ecomai-kb-gap-actions .ecomai-btn { border-radius: 9px; }
+#ecomai-kb .ecomai-kb-gap-dismiss { border-radius: 9px; transition: border-color .2s, color .2s; }
+
+/* ---------- the sources: one tight list of sections that open in place ---------- */
+#ecomai-kb .ecomai-card--collapsible { margin-bottom: 8px; box-shadow: none; }
+#ecomai-kb .ecomai-card--collapsible:hover { border-color: color-mix(in srgb, var(--ecomai-primary) 45%, var(--ecomai-border-default)); }
+#ecomai-kb .ecomai-card--collapsible:not(.ecomai-collapsed) { border-color: var(--ecomai-primary); box-shadow: var(--kb-shadow); margin-bottom: 14px; }
+#ecomai-kb .ecomai-card--collapsible > .ecomai-card-header { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; min-height: 0; padding: 11px 14px; background: none; border-bottom: 0; cursor: pointer; }
+#ecomai-kb .ecomai-card--collapsible:not(.ecomai-collapsed) > .ecomai-card-header { border-bottom: 1px solid var(--ecomai-border-default); }
+/* the name takes the room, so the count and the arrow always sit at the right edge */
+#ecomai-kb .ecomai-card--collapsible > .ecomai-card-header > h2 { flex: 1 1 auto; min-width: 0; display: flex !important; align-items: center; gap: 10px !important; }
+#ecomai-kb .ecomai-card--collapsible > .ecomai-card-header > h2 .ecomai-kb-icon { margin-right: 0 !important; flex: none; }
+#ecomai-kb .ecomai-card--collapsible > .ecomai-card-header > .ecomai-badge { flex: none; margin: 0; padding: 2px 9px; font-size: 11.5px; }
+#ecomai-kb .ecomai-card--collapsible > .ecomai-card-header > .ecomai-collapse-chevron { flex: none; margin: 0; color: var(--ecomai-text-secondary); transition: transform .3s var(--kb-ease); }
+#ecomai-kb .ecomai-snippets-header-actions { flex: none; margin: 0 !important; }
+#ecomai-kb .ecomai-card--collapsible:not(.ecomai-collapsed) > .ecomai-card-body { animation: ecomai-kb-open .3s var(--kb-ease); }
+
+/* tables inside a section */
+#ecomai-kb .ecomai-table th { background: none; text-transform: none; letter-spacing: 0; font-size: 12px; font-weight: 500; color: var(--ecomai-text-secondary); }
+#ecomai-kb .ecomai-table tbody tr { transition: background .15s; }
+#ecomai-kb .ecomai-table tbody tr:hover { background: color-mix(in srgb, var(--ecomai-primary) 5%, transparent); }
+#ecomai-kb .ecomai-table td { font-size: 13px; vertical-align: middle; }
+/* switches: the word carries the state */
+#ecomai-kb span[style*="font-size:16px"]:first-child { display: none; }
+
+/* ---------- smaller screens ---------- */
+@media (max-width: 782px) {
+	#ecomai-kb .ecomai-kb-source-chips { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	#ecomai-kb .ecomai-card--collapsible > .ecomai-card-header > h2 { flex-basis: 60%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	#ecomai-kb *, #ecomai-kb *::before, #ecomai-kb *::after { animation-duration: .001s !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: .001s !important; }
+}
+
+/* Site Pages: room for the page name, and a mode menu wide enough for its longest choice */
+#ecomai-kb #ecomai-pages-table th:first-child, #ecomai-kb #ecomai-pages-table td:first-child { width: 26%; min-width: 150px; }
+#ecomai-kb #ecomai-pages-table select { min-width: 128px; border-radius: 9px; font-size: 12.5px; }
+#ecomai-kb .ecomai-page-state-pill { font-weight: 500 !important; font-size: 11px !important; }
+#ecomai-kb .ecomai-page-toggle-label { font-weight: 500 !important; }
+
+
+/* Knowledge the assistant cannot use as it stands. */
+#ecomai-kb .ecomai-kb-unusable {
+	margin: 0 0 16px;
+	padding: 14px 16px;
+	border: 1px solid #d97706;
+	border-left-width: 4px;
+	border-radius: 10px;
+	background: var(--ecomai-surface-elevated, #fff);
+	color: var(--ecomai-text-secondary, #4b5563);
+	scroll-margin-top: 60px;
+}
+#ecomai-kb .ecomai-kb-unusable p { margin: 0; font-size: 13px; line-height: 1.55; max-width: 110ch; }
+#ecomai-kb .ecomai-kb-unusable p + p { margin-top: 10px; }
+#ecomai-kb .ecomai-kb-unusable strong { display: block; font-size: 14px; color: var(--ecomai-text-primary, #111827); }
+
+/* The Add Snippet form shows only once opened (by "+ Add Snippet" or Edit), not as a second "Add Snippet" row. */
+#ecomai-kb.ecomai-kbn #ecomai-kb-section-addsnippet.ecomai-collapsed { display: none; }

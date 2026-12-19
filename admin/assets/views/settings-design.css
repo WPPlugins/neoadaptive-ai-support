@@ -1,0 +1,167 @@
+/* Top-level Design page tabs (Widget Design vs. Charts). */
+.ecomai-design-section-tabs {
+	display: flex;
+	gap: 4px;
+	border-bottom: 1px solid var(--ecomai-gray-200);
+	margin-bottom: 20px;
+	padding: 0 4px;
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-design-section-tabs { border-bottom-color: #3f4a5c; }
+.ecomai-design-section-tab {
+	background: transparent;
+	border: 0;
+	border-bottom: 2px solid transparent;
+	padding: 10px 16px;
+	font-size: 14px;
+	font-weight: 500;
+	color: var(--ecomai-gray-600);
+	cursor: pointer;
+	transition: var(--ecomai-transition);
+	margin-bottom: -1px;
+}
+.ecomai-design-section-tab:hover { color: var(--ecomai-primary); }
+.ecomai-design-section-tab.active {
+	color: var(--ecomai-primary);
+	border-bottom-color: var(--ecomai-primary);
+	font-weight: 600;
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-design-section-tab { color: #9ca3af; }
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-design-section-tab:hover,
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-design-section-tab.active { color: var(--ecomai-primary); }
+
+/* Chart colours. Scoped to the design view. */
+.ecomai-form-grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+@media (max-width: 900px) {
+	.ecomai-form-grid-5 { grid-template-columns: repeat(2, 1fr); }
+	}
+.ecomai-chart-subsection-title {
+	font-size: 14px;
+	font-weight: 600;
+	color: var(--ecomai-gray-700);
+	margin: 0 0 6px;
+	letter-spacing: 0.2px;
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-chart-subsection-title { color: #e5e7eb; }
+.ecomai-chart-subsection-divider {
+	border: 0;
+	border-top: 1px dashed var(--ecomai-gray-200);
+	margin: 24px 0 18px;
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-chart-subsection-divider { border-top-color: #3f4a5c; }
+/* Avatar picker (v2.6.68) — thumbnail + URL input + Media Library button. */
+.ecomai-avatar-picker {
+	display: flex;
+	gap: 16px;
+	align-items: flex-start;
+}
+.ecomai-avatar-thumb {
+	flex-shrink: 0;
+	width: 80px;
+	height: 80px;
+	border-radius: var(--ecomai-radius);
+	overflow: hidden;
+	border: 1px solid var(--ecomai-gray-200);
+	background: var(--ecomai-gray-50);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-avatar-thumb { border-color: #3f4a5c; background: #1e2a3a; }
+.ecomai-avatar-thumb img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	display: block;
+}
+.ecomai-avatar-thumb--empty .ecomai-avatar-thumb-placeholder {
+	font-size: 28px;
+	color: var(--ecomai-gray-400);
+}
+.ecomai-avatar-picker-controls {
+	flex: 1;
+	min-width: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+.ecomai-avatar-picker-buttons {
+	display: flex;
+	gap: 8px;
+	align-items: center;
+	flex-wrap: wrap;
+}
+@media (max-width: 600px) {
+	.ecomai-avatar-picker { flex-direction: column; }
+	.ecomai-avatar-thumb { width: 60px; height: 60px; }
+}
+.ecomai-chart-preset-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin-top: 8px; }
+.ecomai-chart-preset-card {
+	background: var(--ecomai-white);
+	border: 1px solid var(--ecomai-gray-200);
+	border-radius: var(--ecomai-radius);
+	padding: 10px;
+	cursor: pointer;
+	transition: var(--ecomai-transition);
+	text-align: left;
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+.ecomai-chart-preset-card:hover { border-color: var(--ecomai-primary); box-shadow: var(--ecomai-shadow-sm); transform: translateY(-1px); }
+.ecomai-chart-preset-bars { height: 24px; border-radius: 4px; overflow: hidden; }
+.ecomai-chart-preset-bars span { display: block; width: 100%; height: 100%; }
+.ecomai-chart-preset-scale { display: flex; gap: 2px; height: 14px; border-radius: 3px; overflow: hidden; }
+.ecomai-chart-preset-scale span { flex: 1; }
+.ecomai-chart-preset-label { font-size: 12px; font-weight: 600; color: var(--ecomai-gray-700); margin-top: 2px; }
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-chart-preset-card { background: #2a3441; border-color: #3f4a5c; }
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-chart-preset-label { color: #e5e7eb; }
+
+.ecomai-chart-preview-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 8px; }
+@media (max-width: 900px) { .ecomai-chart-preview-grid { grid-template-columns: 1fr; } }
+.ecomai-chart-preview-card {
+	background: var(--ecomai-gray-50);
+	border: 1px solid var(--ecomai-gray-200);
+	border-radius: var(--ecomai-radius);
+	padding: 12px;
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-chart-preview-card { background: #1e2a3a; border-color: #3f4a5c; }
+.ecomai-chart-preview-title { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; color: var(--ecomai-gray-500); margin-bottom: 8px; }
+/* Mini-preview chart wrapper.
+ * v2.6.68: bars now stack vertically per day-group to mirror the actual
+ * dashboard rendering (flex-direction: column;
+ * justify-content: flex-end pushes the largest bar to the bottom and
+ * stacks smaller bars on top — same as the live charts). */
+.ecomai-chart-preview-trend {
+	display: flex;
+	align-items: flex-end;
+	gap: 4px;
+	height: 80px;
+	padding: 4px;
+	background: var(--ecomai-white);
+	border-radius: 4px;
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-chart-preview-trend { background: #15202b; }
+.ecomai-chart-preview-trend-group {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-end;
+	align-items: center;
+	gap: 1px;
+	height: 100%;
+	min-width: 0;
+}
+.ecomai-chart-preview-trend-bar {
+	width: 100%;
+	max-width: 16px;
+	min-height: 3px;
+	border-radius: 2px 2px 0 0;
+	opacity: 0.85;
+	flex-shrink: 0;
+}
+.ecomai-chart-preview-scale { display: flex; gap: 2px; height: 28px; border-radius: 4px; overflow: hidden; }
+.ecomai-chart-preview-scale span { flex: 1; }
+
+.ecomai-chart-save-status { font-size: 13px; }
+.ecomai-chart-save-status.is-success { color: var(--ecomai-success, #10b981); }
+.ecomai-chart-save-status.is-error { color: var(--ecomai-danger, #ef4444); }

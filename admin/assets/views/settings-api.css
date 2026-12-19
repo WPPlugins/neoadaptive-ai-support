@@ -1,0 +1,293 @@
+.ecomai-api-health-card .ecomai-health-grid {
+	display: grid;
+	grid-template-columns: 1fr 1fr 1.2fr;
+	gap: 16px;
+	align-items: stretch;
+}
+.ecomai-api-health-card .ecomai-health-slot {
+	border: 1px solid var(--ecomai-gray-200, #e5e7eb);
+	border-radius: 8px;
+	padding: 14px;
+	background: #ffffff;
+	min-height: 148px;
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+	overflow: hidden;
+}
+.ecomai-api-health-card .ecomai-health-slot-body {
+	display: flex;
+	flex-direction: column;
+	flex: 1;
+	min-width: 0;
+}
+.ecomai-health-slot-label {
+	font-size: 11px;
+	text-transform: uppercase;
+	letter-spacing: 0.5px;
+	color: var(--ecomai-gray-500, #6b7280);
+	margin-bottom: 8px;
+	font-weight: 600;
+}
+.ecomai-health-slot-provider {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin-bottom: 10px;
+	color: var(--ecomai-gray-800, #1f2937);
+	min-width: 0;
+}
+.ecomai-health-slot-provider strong {
+	color: inherit;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	min-width: 0;
+}
+.ecomai-health-slot-provider svg { width: 22px; height: 22px; flex-shrink: 0; }
+.ecomai-health-icon { display: inline-flex; flex-shrink: 0; }
+.ecomai-health-model {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	font-size: 12px;
+	color: var(--ecomai-gray-600, #4b5563);
+	margin-top: -4px;
+	margin-bottom: 10px;
+	min-width: 0;
+}
+.ecomai-health-model-label {
+	color: var(--ecomai-gray-500, #6b7280);
+	flex-shrink: 0;
+}
+.ecomai-health-model-name {
+	font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+	font-size: 11.5px;
+	background: var(--ecomai-gray-100, #f3f4f6);
+	color: var(--ecomai-gray-800, #1f2937);
+	padding: 2px 6px;
+	border-radius: 4px;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	min-width: 0;
+	max-width: 100%;
+}
+.ecomai-health-status {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	font-size: 13px;
+	font-weight: 500;
+	color: var(--ecomai-gray-800, #1f2937);
+	min-width: 0;
+}
+.ecomai-health-status-txt {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	min-width: 0;
+}
+.ecomai-health-dot {
+	display: inline-block;
+	width: 12px;
+	height: 12px;
+	border-radius: 50%;
+	flex-shrink: 0;
+	margin-right: 2px;
+}
+.ecomai-health-dot--good { background: #10b981; box-shadow: 0 0 0 3px rgba(16,185,129,0.15); }
+.ecomai-health-dot--warn { background: #f59e0b; box-shadow: 0 0 0 3px rgba(245,158,11,0.15); }
+.ecomai-health-dot--bad  { background: #ef4444; box-shadow: 0 0 0 3px rgba(239,68,68,0.15); }
+.ecomai-health-dot--unknown { background: #9ca3af; box-shadow: 0 0 0 3px rgba(156,163,175,0.15); }
+.ecomai-health-sub {
+	font-size: 11px;
+	line-height: 1.4;
+	color: var(--ecomai-gray-500, #6b7280);
+	margin-top: 6px;
+	/* Wrap long error messages onto up to 2 lines, then ellipsize. Full text is in the title tooltip. */
+	display: -webkit-box;
+	-webkit-line-clamp: 2;
+	-webkit-box-orient: vertical;
+	overflow: hidden;
+	word-break: break-word;
+	overflow-wrap: anywhere;
+	max-height: 2.8em;
+}
+.ecomai-health-hint {
+	font-size: 11px;
+	color: var(--ecomai-gray-700, #374151);
+	background: #fef3c7;
+	border-radius: 4px;
+	padding: 6px 8px;
+	margin-top: 8px;
+	word-break: break-word;
+}
+.ecomai-usage-grid {
+	display: grid;
+	grid-template-columns: repeat(2, 1fr);
+	gap: 10px;
+}
+.ecomai-usage-grid > div {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+}
+.ecomai-usage-grid strong {
+	font-size: 20px;
+	font-weight: 700;
+	color: var(--ecomai-gray-900, #111827);
+}
+.ecomai-usage-grid small {
+	font-size: 11px;
+	color: var(--ecomai-gray-500, #6b7280);
+}
+
+/* ── Balance block ── */
+.ecomai-health-balance {
+	margin-top: 10px;
+	padding-top: 10px;
+	border-top: 1px dashed var(--ecomai-gray-200, #e5e7eb);
+	font-size: 11px;
+}
+.ecomai-health-balance-loading,
+.ecomai-health-balance-error,
+.ecomai-health-balance-unsupported {
+	color: var(--ecomai-gray-500, #6b7280);
+	font-style: italic;
+	line-height: 1.45;
+	word-break: break-word;
+}
+.ecomai-health-balance-error a,
+.ecomai-health-balance-unsupported a {
+	color: var(--ecomai-primary, #6366f1);
+	text-decoration: underline;
+	font-style: normal;
+	word-break: break-all;
+}
+.ecomai-health-balance-error a:hover,
+.ecomai-health-balance-unsupported a:hover { color: var(--ecomai-primary-dark, #4f46e5); }
+.ecomai-health-balance-main {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 8px;
+	margin-bottom: 4px;
+}
+.ecomai-health-balance-main-label {
+	text-transform: uppercase;
+	letter-spacing: 0.4px;
+	font-size: 10px;
+	color: var(--ecomai-gray-500, #6b7280);
+	font-weight: 600;
+}
+.ecomai-health-balance-main-value {
+	font-size: 17px;
+	font-weight: 700;
+	color: var(--ecomai-gray-900, #111827);
+	font-variant-numeric: tabular-nums;
+}
+.ecomai-health-balance-breakdown {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 4px 10px;
+	margin-top: 4px;
+	color: var(--ecomai-gray-600, #4b5563);
+}
+.ecomai-health-balance-row {
+	display: flex;
+	justify-content: space-between;
+	gap: 6px;
+	white-space: nowrap;
+}
+.ecomai-health-balance-row b {
+	font-weight: 600;
+	color: var(--ecomai-gray-800, #1f2937);
+	font-variant-numeric: tabular-nums;
+}
+.ecomai-health-balance-refresh {
+	background: none;
+	border: none;
+	padding: 2px;
+	margin-left: 4px;
+	cursor: pointer;
+	color: var(--ecomai-gray-400, #9ca3af);
+	vertical-align: middle;
+	line-height: 0;
+	border-radius: 4px;
+}
+.ecomai-health-balance-refresh:hover { color: var(--ecomai-primary, #6366f1); background: var(--ecomai-gray-100, #f3f4f6); }
+.ecomai-health-balance-refresh.is-loading { opacity: 0.5; pointer-events: none; }
+.ecomai-health-balance-refresh svg { animation: none; }
+.ecomai-health-balance-refresh.is-loading svg { animation: ecomai-spin 0.8s linear infinite; }
+@keyframes ecomai-spin { to { transform: rotate(360deg); } }
+
+@media (max-width: 900px) {
+	.ecomai-api-health-card .ecomai-health-grid { grid-template-columns: 1fr; }
+}
+
+/* ── Dark mode (higher-specificity so it wins against any cached / older rules) ── */
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-api-health-card .ecomai-health-slot {
+	background: #1f2937 !important;
+	border-color: #374151 !important;
+	color: #f3f4f6;
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-api-health-card .ecomai-health-slot-label { color: #9ca3af; }
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-api-health-card .ecomai-health-slot-provider,
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-api-health-card .ecomai-health-slot-provider strong,
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-api-health-card .ecomai-health-status,
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-api-health-card .ecomai-health-status-txt { color: #f3f4f6; }
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-api-health-card .ecomai-health-sub { color: #9ca3af; }
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-api-health-card .ecomai-health-model { color: #d1d5db; }
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-api-health-card .ecomai-health-model-label { color: #9ca3af; }
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-api-health-card .ecomai-health-model-name {
+	background: #374151;
+	color: #f3f4f6;
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-api-health-card .ecomai-usage-grid strong { color: #f3f4f6; }
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-api-health-card .ecomai-usage-grid small { color: #9ca3af; }
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-api-health-card .ecomai-health-hint {
+	background: rgba(245,158,11,0.15);
+	color: #fcd34d;
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-api-health-card .ecomai-health-balance { border-top-color: #374151; }
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-api-health-card .ecomai-health-balance-main-value { color: #f3f4f6; }
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-api-health-card .ecomai-health-balance-main-label,
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-api-health-card .ecomai-health-balance-breakdown { color: #9ca3af; }
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-api-health-card .ecomai-health-balance-row b { color: #f3f4f6; }
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-api-health-card .ecomai-health-balance-loading,
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-api-health-card .ecomai-health-balance-error,
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-api-health-card .ecomai-health-balance-unsupported { color: #9ca3af; }
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-api-health-card .ecomai-health-balance-error a,
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-api-health-card .ecomai-health-balance-unsupported a { color: #a5b4fc; }
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-api-health-card .ecomai-health-balance-error a:hover,
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-api-health-card .ecomai-health-balance-unsupported a:hover { color: #c7d2fe; }
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-api-health-card .ecomai-health-balance-refresh { color: #9ca3af; }
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-api-health-card .ecomai-health-balance-refresh:hover { background: #374151; color: #a5b4fc; }
+
+/* ── Temperature presets ── */
+.ecomai-temp-presets {
+	display: flex;
+	gap: 6px;
+	margin-top: 8px;
+	margin-bottom: 4px;
+}
+.ecomai-temp-preset {
+	font-size: 11px;
+	padding: 4px 10px;
+	border: 1px solid var(--ecomai-gray-200, #e5e7eb);
+	border-radius: 14px;
+	background: #fff;
+	color: var(--ecomai-gray-700, #374151);
+	cursor: pointer;
+	transition: all 0.15s ease;
+}
+.ecomai-temp-preset:hover {
+	border-color: var(--ecomai-primary, #6366f1);
+	color: var(--ecomai-primary, #6366f1);
+}
+.ecomai-temp-preset--active {
+	background: var(--ecomai-primary, #6366f1);
+	color: #fff !important;
+	border-color: var(--ecomai-primary, #6366f1);
+}

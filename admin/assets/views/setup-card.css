@@ -1,0 +1,27 @@
+/* Setup guide card on the Dashboard (ECOMAI_Admin_Setup). */
+.ecomai-setup{background:var(--ecomai-surface-elevated,#fff);border:1px solid var(--ecomai-border-default,#e5e7eb);border-radius:14px;padding:22px 24px;margin:0 0 24px;color:var(--ecomai-text-primary,#111827)}
+.ecomai-setup-head{display:flex;align-items:center;gap:14px 20px;flex-wrap:wrap;margin-bottom:6px}
+.ecomai-setup-head h2{margin:0;font-size:1.15rem;line-height:1.3}
+.ecomai-setup-head p{margin:2px 0 0;color:var(--ecomai-text-secondary,#4b5563);font-size:.9rem}
+.ecomai-setup-bar{flex:1 1 180px;height:8px;border-radius:999px;background:var(--ecomai-border-default,#e5e7eb);overflow:hidden}
+.ecomai-setup-bar span{display:block;height:100%;background:var(--ecomai-success,#10b981);border-radius:999px;transition:width .3s}
+.ecomai-setup-msg{margin:10px 0 0;padding:10px 14px;border-radius:8px;background:var(--ecomai-danger-bg,#fee2e2);color:var(--ecomai-danger-text,#991b1b);font-size:.92rem}
+.ecomai-setup-msg.is-info{background:var(--ecomai-primary-light,#eef2ff);color:var(--ecomai-text,#1f2937)}
+.ecomai-setup-steps{list-style:none;margin:14px 0 0;padding:0;display:grid}
+.ecomai-setup-step{display:flex;gap:14px;padding:14px 0;border-top:1px solid var(--ecomai-border-subtle,#f3f4f6);margin:0}
+.ecomai-setup-mark{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid var(--ecomai-border-default,#d1d5db);display:grid;place-items:center;font-size:.85rem;font-weight:700;line-height:1}
+.ecomai-setup-step.is-done .ecomai-setup-mark{background:var(--ecomai-success,#10b981);border-color:var(--ecomai-success,#10b981);color:#fff}
+.ecomai-setup-step.is-next .ecomai-setup-mark{border-color:var(--ecomai-primary,#6366f1)}
+.ecomai-setup-body{flex:1;min-width:0}
+.ecomai-setup-body h3{margin:2px 0 0;font-size:1rem;line-height:1.35}
+.ecomai-setup-step.is-done h3{color:var(--ecomai-text-secondary,#4b5563);font-weight:500}
+.ecomai-setup-done{font-size:.78rem;font-weight:600;color:var(--ecomai-success-text,#065f46);margin-left:6px}
+.ecomai-setup-body p{margin:4px 0 0;color:var(--ecomai-text-secondary,#4b5563)}
+.ecomai-setup-act{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;margin-top:12px}
+.ecomai-setup-step:not(.is-next):not(.is-done) .ecomai-setup-act{opacity:.92}
+.ecomai-setup-act .ecomai-input{flex:1 1 240px;max-width:380px;min-height:40px}
+.ecomai-setup-swatch{width:26px;height:26px;border-radius:7px;border:1px solid var(--ecomai-border-default,#d1d5db);flex:none}
+.ecomai-setup-logo{display:inline-flex;align-items:center;gap:8px}
+.ecomai-setup-logo img{width:28px;height:28px;object-fit:contain;border-radius:6px;background:#fff;border:1px solid var(--ecomai-border-default,#d1d5db)}
+.ecomai-setup-pages{border:0;margin:0;padding:0;display:grid;gap:6px;flex:1 1 100%}
+.ecomai-setup.is-busy{opacity:.6;pointer-events:none}

@@ -1,0 +1,340 @@
+
+
+.ecomai-canned-filters {
+	display: flex;
+	gap: 10px;
+}
+
+.ecomai-canned-filters select {
+	min-width: 150px;
+}
+
+.ecomai-cr-templates-card {
+	margin-bottom: 16px;
+}
+
+.ecomai-cr-templates-head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	flex-wrap: wrap;
+}
+
+.ecomai-cr-templates-head h2 {
+	margin: 0 0 4px;
+	font-size: 16px;
+	color: var(--ecomai-gray-900);
+}
+
+.ecomai-cr-templates-head p {
+	margin: 0;
+	color: var(--ecomai-gray-500);
+	font-size: 13px;
+	line-height: 1.5;
+	max-width: 680px;
+}
+
+.ecomai-cr-template-chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin-top: 14px;
+}
+
+.ecomai-cr-template-chips span {
+	display: inline-flex;
+	align-items: center;
+	border: 1px solid var(--ecomai-gray-200);
+	background: var(--ecomai-gray-50);
+	color: var(--ecomai-gray-700);
+	border-radius: 999px;
+	font-size: 12px;
+	font-weight: 600;
+	line-height: 1;
+	padding: 7px 10px;
+}
+
+.ecomai-status-badge {
+	display: inline-block;
+	padding: 3px 8px;
+	border-radius: 3px;
+	font-size: 12px;
+	font-weight: 500;
+}
+
+.ecomai-status-badge.active {
+	background: #d1fae5;
+	color: #065f46;
+}
+
+.ecomai-status-badge.inactive {
+	background: #fee2e2;
+	color: #991b1b;
+}
+
+/* Canned response status toggle */
+.ecomai-canned-status-toggle:checked + .ecomai-toggle-slider { background-color: #10b981 !important; }
+.ecomai-canned-status-toggle:checked + .ecomai-toggle-slider + .ecomai-toggle-circle { left: calc(100% - 21px) !important; }
+.ecomai-canned-status-toggle + .ecomai-toggle-slider:hover { opacity: 0.8; cursor: pointer; }
+.ecomai-canned-status-toggle:focus + .ecomai-toggle-slider { box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15); }
+
+.ecomai-canned-actions .button {
+	margin: 0 2px;
+}
+
+.ecomai-canned-drag-handle {
+	width: 30px;
+	text-align: center;
+	cursor: grab;
+	user-select: none;
+	transition: background 0.15s;
+}
+.ecomai-canned-drag-handle:hover {
+	background: var(--ecomai-gray-50, #f9fafb);
+}
+.ecomai-canned-drag-handle:active,
+.ecomai-canned-drag-handle.ecomai-grabbing {
+	cursor: grabbing;
+	background: var(--ecomai-gray-100, #f3f4f6);
+}
+.ecomai-canned-drag-handle svg {
+	pointer-events: none;
+}
+
+.ecomai-canned-row.ecomai-dragging {
+	opacity: 0.45;
+	background: #f5f5ff;
+}
+
+.ecomai-canned-row.ecomai-drop-above {
+	box-shadow: inset 0 3px 0 0 var(--ecomai-primary, #6366f1);
+}
+.ecomai-canned-row.ecomai-drop-below {
+	box-shadow: inset 0 -3px 0 0 var(--ecomai-primary, #6366f1);
+}
+
+/* Canned response modal — uses global ecomai-modal classes; only page-specific overrides here. */
+.ecomai-modal-large {
+	max-width: 640px;
+	max-height: 95vh;
+	display: flex;
+	flex-direction: column;
+}
+
+.ecomai-modal-large .ecomai-modal-body {
+	overflow-y: auto;
+	flex: 1;
+	padding-bottom: 20px;
+}
+
+.ecomai-modal-large .ecomai-modal-footer {
+	border-top: 1px solid var(--ecomai-gray-200);
+	padding-top: 20px;
+	margin-top: auto;
+	flex-shrink: 0;
+}
+
+.ecomai-form-group {
+	margin-bottom: 20px;
+}
+
+.ecomai-form-group label {
+	display: block;
+	margin-bottom: 8px;
+	font-weight: 500;
+	color: var(--ecomai-gray-700);
+}
+
+.ecomai-form-group input[type="text"],
+.ecomai-form-group textarea,
+.ecomai-form-group select {
+	width: 100%;
+	font-family: inherit;
+	font-size: 14px;
+	padding: 8px 12px;
+	border: 1px solid var(--ecomai-gray-300, #d1d5db);
+	border-radius: 6px;
+	background: #fff;
+	color: var(--ecomai-gray-900, #1f2937);
+}
+
+.ecomai-form-group input[type="text"]:focus,
+.ecomai-form-group textarea:focus,
+.ecomai-form-group select:focus {
+	outline: none;
+	border-color: var(--ecomai-primary);
+	box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+}
+
+.required {
+	color: var(--ecomai-danger, #ef4444);
+}
+
+.ecomai-canned-variables-hint {
+	margin-top: 8px;
+	padding: 10px;
+	background: #f0f9ff;
+	border: 1px solid #bae6fd;
+	border-radius: 6px;
+	font-size: 12px;
+	color: #0369a1;
+}
+
+.ecomai-hidden { display: none !important; }
+
+/* Responsive Design
+ * v2.6.63: rules below historically targeted `.wp-list-table` (WordPress's
+ * default table class) but this view uses `.ecomai-table`. The mobile rules
+ * never applied — Action column overflowed off-screen on tablet widths.
+ * Switched the selector AND added a horizontal-scroll fallback on the
+ * card body so even if specific column hides aren't enough, the user
+ * can scroll to reach the Action buttons. */
+.ecomai-card .ecomai-card-body {
+	/* Horizontal scroll fallback — the table can stay at its natural
+	 * width and the card body becomes scrollable. Combined with column
+	 * hides at narrow widths this kicks in only when really needed. */
+	max-width: 100%;
+	overflow-x: auto;
+}
+
+@media (max-width: 768px) {
+	.ecomai-table thead th {
+		padding: 8px 12px;
+		font-size: 12px;
+	}
+
+	.ecomai-table tbody td {
+		padding: 8px 12px;
+		font-size: 12px;
+	}
+
+	/* Hide Content column on tablets — column 3 with the drag-handle as
+	 * column 1, Title as column 2, Content as column 3. */
+	.ecomai-table th:nth-child(3),
+	.ecomai-table td:nth-child(3) {
+		display: none;
+	}
+
+	/* Hide Category column (column 4) on tablets too */
+	.ecomai-table th:nth-child(4),
+	.ecomai-table td:nth-child(4) {
+		display: none;
+	}
+
+	/* Tighten Title column */
+	.ecomai-table th:nth-child(2) {
+		width: 150px !important;
+	}
+
+	.ecomai-canned-actions {
+		display: flex;
+		flex-direction: column;
+		gap: 4px;
+		min-width: 80px;
+	}
+
+	.ecomai-canned-actions .ecomai-btn {
+		width: 100%;
+		margin: 0;
+		font-size: 11px;
+		padding: 4px 8px;
+	}
+}
+
+@media (max-width: 600px) {
+	/* v2.6.63: same correction — was `.wp-list-table`, now `.ecomai-table` */
+	.ecomai-table thead th {
+		padding: 6px 8px;
+		font-size: 11px;
+	}
+
+	.ecomai-table tbody td {
+		padding: 6px 8px;
+		font-size: 11px;
+	}
+
+	/* Hide Usage column (column 5) on mobile */
+	.ecomai-table th:nth-child(5),
+	.ecomai-table td:nth-child(5) {
+		display: none;
+	}
+
+	/* Hide Status column (column 6) on mobile, show actions instead */
+	.ecomai-table th:nth-child(6),
+	.ecomai-table td:nth-child(6) {
+		display: none;
+	}
+
+	/* Tighten Title column on mobile */
+	.ecomai-table th:nth-child(2) {
+		width: 120px !important;
+	}
+
+
+	#ecomai-btn-add-response {
+		width: 100%;
+	}
+
+	.ecomai-canned-filters {
+		flex-direction: column;
+		width: 100%;
+	}
+
+	.ecomai-canned-filters select {
+		width: 100%;
+		min-width: unset;
+	}
+
+}
+
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-modal-header {
+	border-bottom-color: #27272a;
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-modal-close {
+	color: #a1a1aa;
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-modal-close:hover {
+	color: #fafafa;
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-modal-footer {
+	border-top-color: #27272a;
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-form-group label {
+	color: #e4e4e7;
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-form-group small {
+	color: #71717a;
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-form-group input[type="text"].widefat,
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-form-group textarea.widefat {
+	background: #1f1f23;
+	border-color: #3f3f46;
+	color: #e4e4e7;
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-form-group input[type="text"].widefat:focus,
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-form-group textarea.widefat:focus {
+	border-color: var(--ecomai-primary, #6366f1);
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-canned-variables-hint {
+	background: #1e293b;
+	border-color: #334155;
+	color: #93c5fd;
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-canned-variables-hint code {
+	background: #27272a;
+	color: #a78bfa;
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-cr-templates-head h2 { color: #f3f4f6; }
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-cr-templates-head p { color: #9ca3af; }
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-cr-template-chips span {
+	background: #111827;
+	border-color: #374151;
+	color: #d1d5db;
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-canned-row.ecomai-dragging {
+	background: #27272a;
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-canned-drag-handle svg {
+	color: #71717a;
+}

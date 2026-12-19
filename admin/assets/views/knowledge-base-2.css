@@ -1,0 +1,976 @@
+/* Two-column top grid: KB Health (60%) + Gaps (40%) */
+.ecomai-kb-top-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 16px; }
+@media (max-width: 900px) { .ecomai-kb-top-grid { grid-template-columns: 1fr; } }
+
+/* Health Card */
+.ecomai-kb-score-row { display: flex; align-items: center; gap: 18px; margin-bottom: 20px; }
+.ecomai-kb-gauge { display: flex; align-items: center; gap: 20px; width: 100%; }
+.ecomai-kb-gauge-track { stroke: var(--ecomai-gray-200, #e5e7eb); }
+.ecomai-kb-gauge-fill {
+	stroke: #10b981;
+	stroke-linecap: round;
+	transition: stroke-dasharray 0.6s ease, stroke 0.3s ease;
+}
+.ecomai-kb-gauge[data-score^="1"] .ecomai-kb-gauge-fill,
+.ecomai-kb-gauge[data-score^="2"] .ecomai-kb-gauge-fill { stroke: #ef4444; }
+.ecomai-kb-gauge[data-score="30"] .ecomai-kb-gauge-fill,
+.ecomai-kb-gauge[data-score="40"] .ecomai-kb-gauge-fill,
+.ecomai-kb-gauge[data-score^="3"] .ecomai-kb-gauge-fill,
+.ecomai-kb-gauge[data-score^="4"] .ecomai-kb-gauge-fill { stroke: #f59e0b; }
+.ecomai-kb-gauge[data-score^="5"] .ecomai-kb-gauge-fill,
+.ecomai-kb-gauge[data-score^="6"] .ecomai-kb-gauge-fill,
+.ecomai-kb-gauge[data-score^="7"] .ecomai-kb-gauge-fill { stroke: #6366f1; }
+.ecomai-kb-gauge svg { flex-shrink: 0; }
+.ecomai-kb-gauge text { fill: var(--ecomai-text, #1f2937); font-family: inherit; }
+.ecomai-kb-score-label { display: flex; flex-direction: column; gap: 4px; }
+.ecomai-kb-score-label strong { font-size: 15px; display: inline-flex; align-items: center; gap: 6px; }
+.ecomai-kb-score-label span { color: var(--ecomai-gray-500, #6b7280); font-size: 13px; }
+/* v2.8.34 (M10) — Coverage Score formula tooltip glyph */
+.ecomai-kb-score-info {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 18px;
+	height: 18px;
+	border-radius: 50%;
+	background: rgba(99, 102, 241, 0.12);
+	color: var(--ecomai-primary, #6366f1);
+	font-size: 12px;
+	font-weight: 600;
+	cursor: help;
+	user-select: none;
+	transition: background 0.15s ease;
+}
+.ecomai-kb-score-info:hover { background: rgba(99, 102, 241, 0.22); }
+.ecomai-kb-score-info:focus { outline: 2px solid var(--ecomai-primary, #6366f1); outline-offset: 2px; }
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-kb-score-info { background: rgba(129, 140, 248, 0.18); color: #c7d2fe; }
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-kb-score-info:hover { background: rgba(129, 140, 248, 0.30); }
+
+/* Source breakdown chips
+   v2.8.45 — Bumped from 7 to 8 columns to fit the new "Pages" chip
+   alongside Base / Snippets / PDF and any further chips.
+   Slightly tightened padding + chip count font so the row stays
+   readable at typical admin widths (1200-1400px) without forcing
+   wraps. Mobile breakpoint also bumped from 4 cols → 4 cols (kept)
+   so the chips wrap to 2 rows of 4 cleanly on phone widths. */
+.ecomai-kb-source-chips { display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px; margin-bottom: 16px; }
+@media (max-width: 1100px) { .ecomai-kb-source-chips { grid-template-columns: repeat(4, 1fr); } }
+@media (max-width: 600px) { .ecomai-kb-source-chips { grid-template-columns: repeat(2, 1fr); } }
+.ecomai-kb-source-chip {
+	background: var(--ecomai-gray-50, #f9fafb);
+	border: 1px solid var(--ecomai-gray-200, #e5e7eb);
+	border-radius: 8px;
+	padding: 8px 4px;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 2px;
+	transition: transform 0.15s ease, border-color 0.15s ease;
+	min-width: 0;
+}
+.ecomai-kb-source-chip:hover { transform: translateY(-1px); border-color: var(--ecomai-primary, #6366f1); }
+.ecomai-kb-chip-count { font-size: 17px; font-weight: 700; color: var(--ecomai-text, #1f2937); line-height: 1.2; }
+.ecomai-kb-chip-label { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.4px; color: var(--ecomai-gray-500, #6b7280); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.ecomai-kb-chip-flash { animation: ecomai-kb-chip-flash 1.2s ease-out; }
+@keyframes ecomai-kb-chip-flash {
+	0%   { background: rgba(16, 185, 129, 0.25); border-color: #10b981; transform: scale(1.06); }
+	40%  { background: rgba(16, 185, 129, 0.15); border-color: #10b981; transform: scale(1.03); }
+	100% { background: var(--ecomai-gray-50, #f9fafb); border-color: var(--ecomai-gray-200, #e5e7eb); transform: scale(1); }
+}
+@keyframes ecomai-spin { from { transform: rotate(0); } to { transform: rotate(360deg); } }
+
+/* Footer metrics */
+.ecomai-kb-health-footer { display: flex; gap: 24px; padding-top: 12px; border-top: 1px solid var(--ecomai-gray-200, #e5e7eb); font-size: 13px; }
+.ecomai-kb-health-footer strong { font-size: 15px; color: var(--ecomai-text, #1f2937); margin-right: 4px; }
+
+/* v2.8.33 (M5) — Snippet table search/filter bar. Lives at the top
+   of the snippets card body when count >= 5. Pure client-side filter
+   on the snippets `<tbody>` rows — no AJAX, no debounce, runs per
+   keystroke (50-row scan is sub-millisecond). */
+.ecomai-snippets-search-bar {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 12px 16px;
+	background: var(--ecomai-bg-alt, #f9fafb);
+	border-bottom: 1px solid var(--ecomai-border, #e5e7eb);
+	position: relative;
+}
+.ecomai-snippets-search-icon {
+	color: var(--ecomai-text-muted, #6b7280);
+	flex-shrink: 0;
+}
+.ecomai-snippets-search-input {
+	flex: 1;
+	min-width: 0;
+	padding: 7px 10px;
+	border: 1px solid var(--ecomai-border, #e5e7eb);
+	border-radius: 6px;
+	font-size: 13px;
+	background: var(--ecomai-bg, #fff);
+	color: var(--ecomai-text, #1f2937);
+}
+.ecomai-snippets-search-input:focus {
+	outline: none;
+	border-color: var(--ecomai-primary, #6366f1);
+	box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.18);
+}
+.ecomai-snippets-search-clear {
+	background: transparent;
+	border: 1px solid var(--ecomai-border, #e5e7eb);
+	border-radius: 50%;
+	width: 24px;
+	height: 24px;
+	font-size: 14px;
+	font-weight: 600;
+	line-height: 1;
+	color: var(--ecomai-text-muted, #6b7280);
+	cursor: pointer;
+	flex-shrink: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 0;
+}
+.ecomai-snippets-search-clear:hover {
+	background: var(--ecomai-bg-alt, #f3f4f6);
+	color: var(--ecomai-text, #1f2937);
+}
+.ecomai-snippets-search-count {
+	font-size: 11px;
+	color: var(--ecomai-text-muted, #6b7280);
+	white-space: nowrap;
+	flex-shrink: 0;
+	font-variant-numeric: tabular-nums;
+}
+/* Empty-state row shown when search has zero matches. Reuses the
+   .ecomai-empty-row look from the no-snippets state. */
+#ecomai-snippets-empty-search {
+	display: none;
+}
+#ecomai-snippets-empty-search.is-visible {
+	display: table-row;
+}
+/* Dark mode */
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-snippets-search-bar { background: rgba(255, 255, 255, 0.03); border-bottom-color: rgba(255, 255, 255, 0.08); }
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-snippets-search-input { background: rgba(255, 255, 255, 0.05); border-color: rgba(255, 255, 255, 0.12); color: #f3f4f6; }
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-snippets-search-input:focus { border-color: var(--ecomai-primary, #818cf8); box-shadow: 0 0 0 3px rgba(129, 140, 248, 0.22); }
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-snippets-search-clear { border-color: rgba(255, 255, 255, 0.15); color: #9ca3af; }
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-snippets-search-clear:hover { background: rgba(255, 255, 255, 0.08); color: #f3f4f6; }
+
+/* Knowledge Gaps Card */
+.ecomai-kb-gaps-list { max-height: 360px; overflow-y: auto; }
+.ecomai-kb-gap-row {
+	display: flex;
+	align-items: flex-start;
+	gap: 12px;
+	padding: 12px 16px;
+	border-bottom: 1px solid var(--ecomai-gray-100, #f3f4f6);
+	transition: background 0.15s ease;
+}
+.ecomai-kb-gap-row:last-child { border-bottom: 0; }
+.ecomai-kb-gap-row:hover { background: var(--ecomai-gray-50, #f9fafb); }
+.ecomai-kb-gap-main { flex: 1; min-width: 0; }
+.ecomai-kb-gap-question {
+	font-size: 13px;
+	line-height: 1.45;
+	color: var(--ecomai-text, #1f2937);
+	margin-bottom: 4px;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	display: -webkit-box;
+	-webkit-line-clamp: 2;
+	-webkit-box-orient: vertical;
+}
+.ecomai-kb-gap-meta { display: flex; gap: 6px; flex-wrap: wrap; font-size: 11px; }
+.ecomai-kb-gap-count-badge {
+	background: var(--ecomai-primary, #6366f1);
+	color: white;
+	padding: 2px 8px;
+	border-radius: 10px;
+	font-weight: 600;
+}
+.ecomai-kb-gap-signal { padding: 2px 8px; border-radius: 10px; font-weight: 500; }
+.ecomai-kb-gap-signal--escalated { background: rgba(239, 68, 68, 0.1); color: #b91c1c; }
+.ecomai-kb-gap-signal--low { background: rgba(245, 158, 11, 0.12); color: #92400e; }
+.ecomai-kb-gap-create-snippet { flex-shrink: 0; }
+/* v2.8.35 — Dismiss action cluster on each gap row. The Answer button
+   stays the prominent action; the dismiss ✕ is a small ghost circle
+   to the right that doesn't compete visually. */
+.ecomai-kb-gap-actions {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	flex-shrink: 0;
+}
+.ecomai-kb-gap-dismiss {
+	background: transparent;
+	border: 1px solid var(--ecomai-border, #e5e7eb);
+	border-radius: 50%;
+	width: 26px;
+	height: 26px;
+	font-size: 16px;
+	font-weight: 600;
+	line-height: 1;
+	color: var(--ecomai-text-muted, #6b7280);
+	cursor: pointer;
+	padding: 0;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+.ecomai-kb-gap-dismiss:hover {
+	background: rgba(239, 68, 68, 0.10);
+	color: #b91c1c;
+	border-color: rgba(239, 68, 68, 0.30);
+}
+.ecomai-kb-gap-dismiss:focus {
+	outline: none;
+	box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.18);
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-kb-gap-dismiss { border-color: rgba(255, 255, 255, 0.15); color: #9ca3af; }
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-kb-gap-dismiss:hover { background: rgba(239, 68, 68, 0.18); color: #fca5a5; border-color: rgba(252, 165, 165, 0.30); }
+/* Smooth row dismiss animation */
+.ecomai-kb-gap-row.is-dismissing {
+	opacity: 0;
+	transform: translateX(20px);
+	transition: opacity 0.25s ease, transform 0.25s ease;
+}
+.ecomai-kb-gaps-empty { padding: 40px 20px; text-align: center; }
+.ecomai-kb-gaps-empty p { margin: 8px 0 4px; }
+
+@keyframes ecomai-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+/* v2.8.17 — Base Knowledge action row.
+   Sits at the bottom-right of the Base Knowledge card. Status indicator
+   is left-aligned (next to the right-aligned Save button via flex
+   space-between). Min-height on the status span reserves the vertical
+   slot so the row doesn't shift when text appears/clears. */
+.ecomai-kb-base-actions {
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+	gap: 12px;
+	margin-top: 16px;
+	padding-top: 12px;
+	border-top: 1px solid var(--ecomai-gray-100, #f3f4f6);
+}
+.ecomai-kb-base-status {
+	font-size: 12px;
+	color: var(--ecomai-text-muted, #6b7280);
+	transition: color 0.2s ease;
+	min-height: 16px;
+	min-width: 0;
+	flex: 1;
+	text-align: right;
+	font-weight: 500;
+}
+.ecomai-kb-base-status--saving { color: var(--ecomai-text-muted, #6b7280); }
+.ecomai-kb-base-status--saved  { color: #10b981; }
+.ecomai-kb-base-status--failed { color: #ef4444; cursor: pointer; text-decoration: underline; }
+.ecomai-kb-base-status--failed:hover { color: #b91c1c; }
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-kb-base-actions { border-top-color: #3f3f46; }
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-kb-base-status { color: #a1a1aa; }
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-kb-base-status--saving { color: #a1a1aa; }
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-kb-base-status--saved  { color: #34d399; }
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-kb-base-status--failed { color: #fca5a5; }
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-kb-base-status--failed:hover { color: #fecaca; }
+
+
+/* v2.8.37 (L6) — Test My Knowledge simulator card.
+   Lives at the bottom of the page, below the Compiled Knowledge preview.
+   Visual identity: purple (different from the rest of the page so admins
+   recognize it as a diagnostic, not a content-editing surface). Card is
+   collapsed by default (Q3 decision); admin clicks the header to expand.
+   The form, result panel, and empty state all live inside one .ecomai-card-body. */
+.ecomai-kb-test-form { display: flex; flex-direction: column; gap: 12px; }
+.ecomai-kb-test-question {
+	width: 100%;
+	min-height: 70px;
+	resize: vertical;
+	font-size: 14px;
+	line-height: 1.5;
+	padding: 10px 12px;
+	border-radius: 6px;
+}
+.ecomai-kb-test-options {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	padding: 12px 14px;
+	background: var(--ecomai-gray-50, #f9fafb);
+	border: 1px solid var(--ecomai-gray-200, #e5e7eb);
+	border-radius: 8px;
+}
+.ecomai-kb-test-advanced { margin-top: 4px; }
+.ecomai-kb-test-advanced summary {
+	cursor: pointer;
+	font-size: 12px;
+	font-weight: 500;
+	color: var(--ecomai-gray-600, #4b5563);
+	padding: 4px 0;
+	user-select: none;
+}
+.ecomai-kb-test-advanced summary:hover { color: #7c3aed; }
+.ecomai-kb-test-advanced[open] summary { margin-bottom: 10px; }
+.ecomai-kb-test-advanced-grid {
+	display: grid;
+	grid-template-columns: repeat( auto-fit, minmax( 220px, 1fr ) );
+	gap: 14px;
+	padding: 10px 12px;
+	background: #fff;
+	border: 1px solid var(--ecomai-gray-200, #e5e7eb);
+	border-radius: 6px;
+}
+.ecomai-kb-test-advanced-field { display: flex; flex-direction: column; gap: 4px; }
+.ecomai-kb-test-advanced-field .ecomai-help { margin: 4px 0 0; font-size: 11px; }
+.ecomai-kb-test-actions {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	margin-top: 4px;
+}
+.ecomai-kb-test-actions .ecomai-btn { display: inline-flex; align-items: center; gap: 6px; }
+.ecomai-kb-test-status {
+	font-size: 13px;
+	color: var(--ecomai-gray-600, #4b5563);
+	min-height: 18px;
+}
+.ecomai-kb-test-status--running { color: #7c3aed; }
+.ecomai-kb-test-status--success { color: #059669; }
+.ecomai-kb-test-status--error { color: #dc2626; }
+
+/* Result panel — hidden until first run, then shown until the card is closed.
+   Mirrors the chat widget bubble styling so admin sees what a customer
+   would see, but with a slightly different background so it reads as
+   "test output" not "live conversation". */
+.ecomai-kb-test-result {
+	margin-top: 16px;
+	padding: 14px 16px;
+	background: rgba( 168, 85, 247, 0.04 );
+	border: 1px solid rgba( 168, 85, 247, 0.2 );
+	border-left: 3px solid #a855f7;
+	border-radius: 8px;
+}
+.ecomai-kb-test-result-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	flex-wrap: wrap;
+	margin-bottom: 10px;
+}
+.ecomai-kb-test-result-title {
+	font-weight: 600;
+	font-size: 13px;
+	color: #6d28d9;
+}
+.ecomai-kb-test-result-meta {
+	font-size: 11px;
+	color: var(--ecomai-gray-500, #6b7280);
+	font-family: ui-monospace, "SF Mono", Menlo, monospace;
+}
+.ecomai-kb-test-result-bubble {
+	padding: 12px 14px;
+	background: #fff;
+	border: 1px solid var(--ecomai-gray-200, #e5e7eb);
+	border-radius: 6px;
+	font-size: 14px;
+	line-height: 1.55;
+	white-space: pre-wrap;
+	word-break: break-word;
+	max-height: 320px;
+	overflow-y: auto;
+}
+.ecomai-kb-test-result-bubble code {
+	background: var(--ecomai-gray-100, #f3f4f6);
+	padding: 1px 5px;
+	border-radius: 3px;
+	font-size: 0.9em;
+}
+.ecomai-kb-test-result-bubble strong { font-weight: 600; }
+.ecomai-kb-test-result-bubble em { font-style: italic; }
+.ecomai-kb-test-result-bubble a { color: #6366f1; text-decoration: underline; }
+
+
+.ecomai-kb-test-result-stats {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 14px;
+	margin-top: 12px;
+	padding: 10px 12px;
+	background: var(--ecomai-gray-50, #f9fafb);
+	border-radius: 6px;
+	font-size: 11px;
+	color: var(--ecomai-gray-600, #4b5563);
+	font-family: ui-monospace, "SF Mono", Menlo, monospace;
+}
+.ecomai-kb-test-result-stats span strong {
+	color: var(--ecomai-gray-900, #111827);
+	font-weight: 600;
+}
+.ecomai-kb-test-result-disclaimer {
+	margin-top: 10px;
+	font-size: 11px;
+	color: var(--ecomai-gray-500, #6b7280);
+	font-style: italic;
+}
+
+/* Empty state — first-time / between-runs. */
+.ecomai-kb-test-empty {
+	margin-top: 16px;
+	padding: 32px 16px;
+	text-align: center;
+	background: var(--ecomai-gray-50, #f9fafb);
+	border: 1px dashed var(--ecomai-gray-200, #e5e7eb);
+	border-radius: 8px;
+	color: var(--ecomai-gray-500, #6b7280);
+}
+.ecomai-kb-test-empty svg { display: block; margin: 0 auto 8px; }
+.ecomai-kb-test-empty p { margin: 0; font-size: 13px; }
+
+/* Dark-mode parity. */
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-kb-test-options { background: rgba( 255, 255, 255, 0.03 ); border-color: rgba( 255, 255, 255, 0.08 ); }
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-kb-test-advanced summary { color: #a1a1aa; }
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-kb-test-advanced summary:hover { color: #d8b4fe; }
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-kb-test-advanced-grid { background: rgba( 0, 0, 0, 0.25 ); border-color: rgba( 255, 255, 255, 0.08 ); }
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-kb-test-status { color: #a1a1aa; }
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-kb-test-status--running { color: #d8b4fe; }
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-kb-test-status--success { color: #6ee7b7; }
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-kb-test-status--error { color: #fca5a5; }
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-kb-test-result { background: rgba( 168, 85, 247, 0.08 ); border-color: rgba( 168, 85, 247, 0.3 ); }
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-kb-test-result-title { color: #d8b4fe; }
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-kb-test-result-meta { color: #71717a; }
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-kb-test-result-bubble { background: rgba( 0, 0, 0, 0.4 ); border-color: rgba( 255, 255, 255, 0.08 ); color: #e4e4e7; }
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-kb-test-result-bubble code { background: rgba( 255, 255, 255, 0.08 ); }
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-kb-test-result-bubble a { color: #818cf8; }
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-kb-test-result-stats { background: rgba( 0, 0, 0, 0.25 ); color: #a1a1aa; }
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-kb-test-result-stats span strong { color: #fafafa; }
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-kb-test-result-disclaimer { color: #71717a; }
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-kb-test-empty { background: rgba( 0, 0, 0, 0.2 ); border-color: rgba( 255, 255, 255, 0.08 ); color: #71717a; }
+
+/* v2.8.19 (Fix 4) — Structured "Sources in this prompt" list.
+   Replaces the misleading "… [truncated]" footer that admins reported
+   was confusing because they couldn't tell whether the AI actually had
+   access to entries that fell past the 3000-char `<pre>` cap. The list
+   enumerates EVERY source the AI has access to, grouped by category.
+   Empty categories show a muted "—" rather than collapsing.
+
+   Visual hierarchy: header (bold, slightly larger) → category rows
+   (icon + label + count) → indented title list per non-empty category.
+   Soft gray surface so it reads as "supplementary info" alongside the
+   primary `<pre>` block, not as a competing primary panel. */
+.ecomai-kb-sources-block {
+	margin-top: 16px;
+	padding: 14px 16px;
+	background: var(--ecomai-gray-50, #f9fafb);
+	border: 1px solid var(--ecomai-gray-200, #e5e7eb);
+	border-radius: 8px;
+}
+.ecomai-kb-sources-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	margin-bottom: 10px;
+	padding-bottom: 8px;
+	border-bottom: 1px solid var(--ecomai-gray-200, #e5e7eb);
+	font-size: 13px;
+	color: var(--ecomai-text, #1f2937);
+}
+.ecomai-kb-sources-total {
+	font-size: 11px;
+	color: var(--ecomai-text-muted, #6b7280);
+	font-weight: 500;
+}
+.ecomai-kb-sources-categories {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+.ecomai-kb-sources-category {
+	margin: 0 0 6px 0;
+	padding: 0;
+}
+.ecomai-kb-sources-category:last-child { margin-bottom: 0; }
+.ecomai-kb-sources-cat-row {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 4px 0;
+	font-size: 12px;
+}
+.ecomai-kb-sources-cat-icon {
+	flex-shrink: 0;
+	font-size: 14px;
+	width: 18px;
+	text-align: center;
+}
+.ecomai-kb-sources-cat-label {
+	flex: 1;
+	font-weight: 500;
+	color: var(--ecomai-text, #1f2937);
+}
+.ecomai-kb-sources-cat-count {
+	flex-shrink: 0;
+	font-size: 11px;
+	font-weight: 600;
+	padding: 2px 8px;
+	border-radius: 999px;
+	background: rgba( 99, 102, 241, 0.10 );
+	color: #4338ca;
+	min-width: 28px;
+	text-align: center;
+}
+.ecomai-kb-sources-cat-count.ecomai-kb-sources-empty {
+	background: transparent;
+	color: var(--ecomai-text-muted, #9ca3af);
+	font-weight: 400;
+}
+.ecomai-kb-sources-titles {
+	list-style: none;
+	margin: 4px 0 8px 26px;
+	padding: 6px 12px;
+	background: var(--ecomai-bg, #ffffff);
+	border-left: 2px solid var(--ecomai-gray-200, #e5e7eb);
+	border-radius: 0 4px 4px 0;
+}
+.ecomai-kb-sources-titles li {
+	font-size: 11.5px;
+	color: var(--ecomai-text-muted, #6b7280);
+	padding: 2px 0;
+	line-height: 1.4;
+}
+.ecomai-kb-sources-titles li::before {
+	content: "• ";
+	color: var(--ecomai-text-muted, #9ca3af);
+	margin-right: 2px;
+}
+/* v2.8.21 (Issue 1) — per-item metadata suffix.
+   Right-aligned small muted pill that surfaces character count for
+   content-bearing items (snippets and the like) and file
+   size for stored documents. Lets admins gauge "how heavy is each
+   entry in the AI's prompt budget?" at a glance. */
+.ecomai-kb-sources-titles li {
+	display: flex;
+	align-items: baseline;
+	gap: 8px;
+}
+.ecomai-kb-sources-item-title {
+	flex: 1;
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+.ecomai-kb-sources-item-meta {
+	flex-shrink: 0;
+	font-size: 10.5px;
+	font-weight: 500;
+	padding: 1px 6px;
+	border-radius: 999px;
+	background: rgba( 99, 102, 241, 0.08 );
+	color: var(--ecomai-text-muted, #6b7280);
+	font-variant-numeric: tabular-nums;
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-kb-sources-item-meta {
+	background: rgba( 129, 140, 248, 0.14 );
+	color: #a1a1aa;
+}
+
+/* Dark-mode parity. */
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-kb-sources-block {
+	background: rgba( 255, 255, 255, 0.03 );
+	border-color: #3f3f46;
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-kb-sources-header {
+	color: #e4e4e7;
+	border-bottom-color: #3f3f46;
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-kb-sources-total { color: #a1a1aa; }
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-kb-sources-cat-label { color: #e4e4e7; }
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-kb-sources-cat-count {
+	background: rgba( 129, 140, 248, 0.18 );
+	color: #c7d2fe;
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-kb-sources-cat-count.ecomai-kb-sources-empty {
+	background: transparent;
+	color: #71717a;
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-kb-sources-titles {
+	background: rgba( 0, 0, 0, 0.18 );
+	border-left-color: #3f3f46;
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-kb-sources-titles li { color: #a1a1aa; }
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-kb-sources-titles li::before { color: #71717a; }
+
+/* v2.8.22 (H1) — KB docs launcher + modal.
+   Indigo-tinted card with 4px primary-color left stripe + 📚 icon
+   + body copy + a "View Guide" button. The companion modal is a
+   scroll-through page with a sticky TOC at the top so the admin
+   can jump between sections without losing their place. */
+.ecomai-kb-docs-launcher {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 14px 16px;
+	margin: 0 0 18px 0;
+	background: rgba( 99, 102, 241, 0.06 );
+	border: 1px solid rgba( 99, 102, 241, 0.18 );
+	border-left: 4px solid var(--ecomai-primary, #6366f1);
+	border-radius: 8px;
+	font-size: 13px;
+	line-height: 1.5;
+	flex-wrap: wrap;
+}
+.ecomai-kb-docs-launcher__icon { font-size: 24px; flex-shrink: 0; }
+.ecomai-kb-docs-launcher__body { flex: 1; min-width: 240px; }
+.ecomai-kb-docs-launcher__sub  { color: var(--ecomai-text-muted, #6b7280); margin-top: 2px; }
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-kb-docs-launcher {
+	background: rgba( 129, 140, 248, 0.10 );
+	border-color: rgba( 129, 140, 248, 0.30 );
+	border-left-color: #818cf8;
+	color: #d1d5db;
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-kb-docs-launcher__sub { color: #9ca3af; }
+
+/* Modal — wider than the existing settings modals (820px vs 760px) so
+   the docs prose doesn't squeeze too tight on a 7-section guide. */
+.ecomai-kb-docs-modal .ecomai-modal { max-width: 820px; width: 95%; }
+.ecomai-kb-docs-modal .ecomai-modal-body {
+	max-height: 78vh;
+	overflow-y: auto;
+	padding: 0;
+	position: relative;
+}
+/* Footer — `.ecomai-modal-footer` has no global CSS rule (admin.css only
+   defines header / body), so each modal that uses it inlines or
+   scopes its own. Scoped here so dark mode + spacing stay consistent. */
+.ecomai-kb-docs-modal .ecomai-modal-footer {
+	display: flex;
+	justify-content: flex-end;
+	gap: 8px;
+	padding: 16px 24px;
+	border-top: 1px solid var(--ecomai-gray-200, #e5e7eb);
+	background: var(--ecomai-bg, #ffffff);
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-kb-docs-modal .ecomai-modal-footer {
+	background: #18181b;
+	border-top-color: #3f3f46;
+}
+
+/* Sticky TOC — pinned to the top of the scrolling body so admins can
+   jump to sections without scrolling back to the top. Layered above
+   section content via z-index. Light divider underneath visually
+   anchors it to the rest of the doc. */
+.ecomai-kb-docs-toc {
+	position: sticky;
+	top: 0;
+	z-index: 2;
+	margin: 0;
+	padding: 14px 24px;
+	background: var(--ecomai-bg, #ffffff);
+	border-bottom: 1px solid var(--ecomai-gray-200, #e5e7eb);
+}
+.ecomai-kb-docs-toc__title {
+	font-size: 11px;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.6px;
+	color: var(--ecomai-text-muted, #6b7280);
+	margin: 0 0 8px;
+}
+.ecomai-kb-docs-toc__list {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px 8px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+.ecomai-kb-docs-toc__list a {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	padding: 4px 10px;
+	border-radius: 999px;
+	background: var(--ecomai-gray-50, #f9fafb);
+	border: 1px solid var(--ecomai-gray-200, #e5e7eb);
+	color: var(--ecomai-text, #1f2937);
+	font-size: 11.5px;
+	font-weight: 500;
+	text-decoration: none;
+	transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+.ecomai-kb-docs-toc__list a:hover {
+	background: rgba( 99, 102, 241, 0.10 );
+	border-color: rgba( 99, 102, 241, 0.35 );
+	color: var(--ecomai-primary, #4338ca);
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-kb-docs-toc {
+	background: #18181b;
+	border-bottom-color: #3f3f46;
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-kb-docs-toc__title { color: #a1a1aa; }
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-kb-docs-toc__list a {
+	background: rgba( 255, 255, 255, 0.04 );
+	border-color: #3f3f46;
+	color: #e4e4e7;
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-kb-docs-toc__list a:hover {
+	background: rgba( 129, 140, 248, 0.18 );
+	border-color: rgba( 129, 140, 248, 0.40 );
+	color: #c7d2fe;
+}
+
+/* Sections. Each section gets a generous padding
+   block so anchored scroll-to lands cleanly without the section
+   header glued to the sticky TOC's bottom edge. */
+.ecomai-kb-docs-modal-body-inner { padding: 24px; }
+.ecomai-kb-docs-modal-section {
+	margin-bottom: 28px;
+	padding-bottom: 22px;
+	border-bottom: 1px solid var(--ecomai-gray-200, #e5e7eb);
+	scroll-margin-top: 80px; /* anchor offset for the sticky TOC */
+}
+.ecomai-kb-docs-modal-section:last-child {
+	margin-bottom: 0;
+	padding-bottom: 0;
+	border-bottom: none;
+}
+.ecomai-kb-docs-modal-section h3 {
+	margin: 0 0 8px;
+	font-size: 16px;
+	font-weight: 700;
+	color: var(--ecomai-gray-900, #0f172a);
+}
+.ecomai-kb-docs-modal-section h4 {
+	margin: 14px 0 6px;
+	font-size: 13px;
+	font-weight: 600;
+	color: var(--ecomai-gray-900, #0f172a);
+}
+.ecomai-kb-docs-modal-section p {
+	margin: 0 0 10px;
+	font-size: 13px;
+	line-height: 1.6;
+	color: var(--ecomai-gray-700, #374151);
+}
+.ecomai-kb-docs-modal-section ul {
+	margin: 0 0 12px 0;
+	padding-left: 20px;
+	font-size: 12.5px;
+	line-height: 1.7;
+	color: var(--ecomai-gray-700, #374151);
+}
+.ecomai-kb-docs-modal-section ul li code {
+	background: var(--ecomai-gray-100, #f3f4f6);
+	padding: 1px 6px;
+	border-radius: 3px;
+	font-size: 11px;
+}
+.ecomai-kb-docs-modal-callout {
+	background: var(--ecomai-gray-50, #f9fafb);
+	border-left: 3px solid var(--ecomai-primary, #6366f1);
+	border-radius: 6px;
+	padding: 10px 14px;
+	margin: 10px 0;
+	font-size: 12px;
+	line-height: 1.55;
+}
+.ecomai-kb-docs-modal-callout strong { color: var(--ecomai-gray-900, #0f172a); }
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-kb-docs-modal-section { border-bottom-color: #374151; }
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-kb-docs-modal-section h3,
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-kb-docs-modal-section h4 { color: #f3f4f6; }
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-kb-docs-modal-section p,
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-kb-docs-modal-section ul { color: #d1d5db; }
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-kb-docs-modal-section ul li code {
+	background: #27272a;
+	color: #e4e4e7;
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-kb-docs-modal-callout {
+	background: rgba( 255, 255, 255, 0.04 );
+	border-left-color: #818cf8;
+	color: #d1d5db;
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-kb-docs-modal-callout strong { color: #f3f4f6; }
+
+/* v2.8.23 (H2) — Quick-Start banner for empty installs.
+   Gradient indigo background + 2px dashed primary-color border + 12px radius
+   + generous padding. Layout adapted for 3 action buttons (the v2.7.99
+   version had one) — flex-column with text block on top, 3-button
+   row below. Mobile responsive: at <800px the buttons stack
+   vertically + go full-width. */
+.ecomai-kb-quickstart-banner {
+	background: linear-gradient( 135deg, #eef2ff 0%, #e0e7ff 100% );
+	border: 2px dashed var(--ecomai-primary, #6366f1);
+	border-radius: 12px;
+	padding: 22px 26px;
+	margin: 0 0 20px 0;
+}
+.ecomai-kb-quickstart-content {
+	display: flex;
+	align-items: center;
+	gap: 18px;
+	margin-bottom: 18px;
+}
+.ecomai-kb-quickstart-icon {
+	font-size: 38px;
+	line-height: 1;
+	flex-shrink: 0;
+}
+.ecomai-kb-quickstart-text { flex: 1; min-width: 0; }
+.ecomai-kb-quickstart-text h3 {
+	margin: 0 0 4px;
+	font-size: 17px;
+	font-weight: 700;
+	color: var(--ecomai-gray-900, #0f172a);
+}
+.ecomai-kb-quickstart-text p {
+	margin: 0;
+	font-size: 13px;
+	color: var(--ecomai-gray-700, #374151);
+	line-height: 1.5;
+}
+.ecomai-kb-quickstart-learn-more {
+	display: inline-block;
+	margin-left: 8px;
+	color: var(--ecomai-primary, #4338ca);
+	text-decoration: none;
+	font-weight: 500;
+}
+.ecomai-kb-quickstart-learn-more:hover {
+	text-decoration: underline;
+	color: var(--ecomai-primary-dark, #312e81);
+}
+
+/* 3-button action row. Each button is bigger than a standard button
+   (48px tall) with an icon on the left + a 2-line label on the right
+   (bold action + small descriptive subtitle). Equal-width via
+   `flex: 1 1 200px` with a min-width so 3 buttons share the row
+   space evenly down to ~720px viewport, then wrap to 2-then-1
+   column at narrower widths. */
+.ecomai-kb-quickstart-actions {
+	display: flex;
+	gap: 10px;
+	flex-wrap: wrap;
+}
+.ecomai-kb-quickstart-btn {
+	flex: 1 1 200px;
+	min-width: 200px;
+	display: flex !important;
+	align-items: center;
+	gap: 10px;
+	padding: 12px 16px !important;
+	text-align: left;
+	white-space: normal !important;
+	line-height: 1.3 !important;
+	height: auto !important;
+}
+.ecomai-kb-quickstart-btn-icon {
+	font-size: 22px;
+	line-height: 1;
+	flex-shrink: 0;
+}
+.ecomai-kb-quickstart-btn-label {
+	display: flex;
+	flex-direction: column;
+	gap: 1px;
+	flex: 1;
+	min-width: 0;
+}
+.ecomai-kb-quickstart-btn-label strong {
+	font-size: 13px;
+	font-weight: 600;
+	display: block;
+}
+.ecomai-kb-quickstart-btn-label small {
+	font-size: 11px;
+	font-weight: 400;
+	opacity: 0.85;
+	display: block;
+}
+/* Secondary buttons inside the banner — soft white surface with
+   primary-tinted border so they read as "alternatives to the
+   primary action". */
+.ecomai-kb-quickstart-btn.ecomai-btn-secondary {
+	background: rgba( 255, 255, 255, 0.7 );
+	border: 1px solid rgba( 99, 102, 241, 0.40 );
+	color: var(--ecomai-gray-900, #0f172a);
+}
+.ecomai-kb-quickstart-btn.ecomai-btn-secondary:hover {
+	background: rgba( 255, 255, 255, 1.0 );
+	border-color: var(--ecomai-primary, #6366f1);
+}
+.ecomai-kb-quickstart-btn.ecomai-btn-secondary .ecomai-kb-quickstart-btn-label small {
+	color: var(--ecomai-gray-600, #4b5563);
+}
+
+@media ( max-width: 800px ) {
+	.ecomai-kb-quickstart-content { flex-direction: column; align-items: flex-start; gap: 12px; }
+	.ecomai-kb-quickstart-icon { font-size: 32px; }
+	.ecomai-kb-quickstart-actions { flex-direction: column; }
+	.ecomai-kb-quickstart-btn { width: 100%; flex: 0 0 auto; }
+}
+
+/* Dark mode parity. */
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-kb-quickstart-banner {
+	background: linear-gradient( 135deg, rgba( 99, 102, 241, 0.16 ) 0%, rgba( 139, 92, 246, 0.12 ) 100% );
+	border-color: rgba( 129, 140, 248, 0.55 );
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-kb-quickstart-text h3 { color: #f3f4f6; }
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-kb-quickstart-text p  { color: #d1d5db; }
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-kb-quickstart-learn-more { color: #a5b4fc; }
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-kb-quickstart-learn-more:hover { color: #c7d2fe; }
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-kb-quickstart-btn.ecomai-btn-secondary {
+	background: rgba( 255, 255, 255, 0.06 );
+	border-color: rgba( 129, 140, 248, 0.40 );
+	color: #e4e4e7;
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-kb-quickstart-btn.ecomai-btn-secondary:hover {
+	background: rgba( 255, 255, 255, 0.10 );
+	border-color: #818cf8;
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-kb-quickstart-btn.ecomai-btn-secondary .ecomai-kb-quickstart-btn-label small {
+	color: #a1a1aa;
+}
+
+/* v2.8.25 (M3) — Color-code section count badges based on fill ratio.
+   Default badge style is neutral gray. At ≥80% capacity (e.g. 8/10
+   snippets) flip to amber as a "running out of room" warning. At
+   100% (limit reached, only when a site sets a limit) flip to red. Both states use the existing `.ecomai-badge` base
+   styling and only override background + color. Applied via class
+   modifier on the same `[data-kb-section-count]` badges that already
+   show "N/MAX" — server-side at PHP render + JS-side in applyCount()
+   so live updates after add/edit/delete recolor without page reload. */
+.ecomai-badge[data-kb-section-count].ecomai-badge--warn {
+	background: #fef3c7;
+	color: #92400e;
+}
+.ecomai-badge[data-kb-section-count].ecomai-badge--danger {
+	background: #fee2e2;
+	color: #991b1b;
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-badge[data-kb-section-count].ecomai-badge--warn {
+	background: rgba( 245, 158, 11, 0.20 );
+	color: #fcd34d;
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-badge[data-kb-section-count].ecomai-badge--danger {
+	background: rgba( 239, 68, 68, 0.22 );
+	color: #fca5a5;
+}
+
+/* Site Pages "Included" switch: green when the page is used (base CSS), gray when it is
+   left out. The label below the switch says "Active" or "Inactive". */
+.ecomai-page-toggle--inactive .ecomai-toggle-slider{
+	background-color: #d1d5db;
+}
+/* Active toggles use the standard green-checked look from base CSS —
+   no additional override needed. The label below adds "Active" green. */
+.ecomai-page-toggle-cell {
+	display: inline-flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 0;
+}

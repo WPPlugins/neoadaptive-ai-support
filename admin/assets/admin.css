@@ -1,0 +1,5009 @@
+/* ==========================================================================
+   NeoAdaptive AI Support — Admin Panel Styles
+   ========================================================================== */
+
+/* --- CSS Custom Properties ------------------------------------------------ */
+:root {
+  --ecomai-primary:       #6366f1;
+  --ecomai-primary-dark:  #4f46e5;
+  --ecomai-primary-light: #e0e7ff;
+  --ecomai-secondary:     #8b5cf6;
+  --ecomai-accent:        #06b6d4;
+  --ecomai-success:       #10b981;
+  --ecomai-warning:       #f59e0b;
+  --ecomai-danger:        #ef4444;
+  --ecomai-danger-light:  #fee2e2;
+  /* Semantic status tokens — auto-swap in dark mode (see .ecomai-dark block).
+     Use these instead of hardcoded #065f46 / #991b1b / rgba(16,185,129,.12) etc. */
+  --ecomai-success-text:   #065f46;
+  --ecomai-success-bg:     rgba(16, 185, 129, 0.12);
+  --ecomai-success-border: rgba(16, 185, 129, 0.35);
+  --ecomai-success-accent: #10b981;
+  --ecomai-danger-text:    #991b1b;
+  --ecomai-danger-bg:      rgba(239, 68, 68, 0.12);
+  --ecomai-danger-border:  rgba(239, 68, 68, 0.35);
+  --ecomai-danger-accent:  #ef4444;
+  --ecomai-warning-text:   #92400e;
+  --ecomai-warning-bg:     rgba(245, 158, 11, 0.12);
+  --ecomai-warning-border: rgba(245, 158, 11, 0.35);
+  --ecomai-warning-accent: #f59e0b;
+  --ecomai-info-text:      #3730a3;
+  --ecomai-info-bg:        rgba(99, 102, 241, 0.12);
+  --ecomai-info-border:    rgba(99, 102, 241, 0.35);
+  --ecomai-info-accent:    #6366f1;
+  --ecomai-gray-50:       #f9fafb;
+  --ecomai-gray-100:      #f3f4f6;
+  --ecomai-gray-200:      #e5e7eb;
+  --ecomai-gray-300:      #d1d5db;
+  --ecomai-gray-400:      #9ca3af;
+  --ecomai-gray-500:      #6b7280;
+  --ecomai-gray-600:      #4b5563;
+  --ecomai-gray-700:      #374151;
+  --ecomai-gray-800:      #1f2937;
+  --ecomai-gray-900:      #111827;
+  --ecomai-white:         #ffffff;
+  /* Semantic surface + text + border tokens (v2.8.94 — proper layered fix).
+     These are the recommended tokens for any new component CSS. They are
+     redefined under both dark-mode signals (.ecomai-dark, body.ecomai-admin-dark)
+     so component CSS using `var(--ecomai-surface-elevated)` etc. automatically
+     adapts without per-rule dark-mode overrides.
+     PREFER these over raw --ecomai-gray-N or hardcoded hex for new code:
+       --ecomai-surface-page       page background (the "void" behind everything)
+       --ecomai-surface-elevated   cards, modals, panels, dropdowns
+       --ecomai-surface-secondary  subdued background, e.g. table headers, hover surfaces
+       --ecomai-text-primary       main heading + body text (high contrast)
+       --ecomai-text-secondary     subtitle, muted body, descriptions
+       --ecomai-text-tertiary      very muted, e.g. timestamps, status text
+       --ecomai-border-default     visible separators (panel borders, table cells)
+       --ecomai-border-subtle      barely-visible separators (inside cards)
+       --ecomai-hover-overlay      hover background tint (rgba so it composes with whatever's underneath) */
+  --ecomai-surface-page:      #f9fafb;
+  --ecomai-surface-elevated:  #ffffff;
+  --ecomai-surface-secondary: #f3f4f6;
+  --ecomai-text-primary:      #111827;
+  --ecomai-text-secondary:    #6b7280;
+  --ecomai-text-tertiary:     #9ca3af;
+  --ecomai-border-default:    #e5e7eb;
+  --ecomai-border-subtle:     #f3f4f6;
+  --ecomai-hover-overlay:     rgba(0, 0, 0, 0.04);
+  --ecomai-sidebar-w:     220px;
+  --ecomai-radius-sm:     6px;
+  --ecomai-radius:        10px;
+  --ecomai-radius-lg:     16px;
+  --ecomai-shadow-sm:     0 1px 3px rgba(0,0,0,.08);
+  --ecomai-shadow:        0 4px 16px rgba(0,0,0,.08);
+  --ecomai-shadow-lg:     0 12px 40px rgba(0,0,0,.12);
+  --ecomai-transition:    0.2s ease;
+  --ecomai-font:          'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  /* Chart colours.
+     These are defaults; the actual values are injected at runtime by
+     admin.js → injectChartColors() from ecomaiChartColors (wp_localize_script
+     in admin/class-ecomai-admin.php). The hex literals here are the fallback
+     used during the first paint before the script runs, and as the var()
+     fallback if the JS object is missing. */
+  --ecomai-chart-trend-positive:    #6366f1;
+  --ecomai-chart-trend-escalation:  #f43f5e;
+  --ecomai-chart-heatmap-1:         #c7d2fe;
+  --ecomai-chart-heatmap-2:         #a5b4fc;
+  --ecomai-chart-heatmap-3:         #818cf8;
+  --ecomai-chart-heatmap-4:         #6366f1;
+  --ecomai-chart-heatmap-5:         #4f46e5;
+}
+
+/* --- Layout --------------------------------------------------------------- */
+.ecomai-admin-wrapper {
+  display: flex;
+  min-height: 100vh;
+  background: var(--ecomai-gray-50);
+  margin-left: -20px;
+  font-family: var(--ecomai-font);
+}
+
+.ecomai-admin-sidebar {
+  width: var(--ecomai-sidebar-w);
+  min-width: var(--ecomai-sidebar-w);
+  background: var(--ecomai-white);
+  border-right: 1px solid var(--ecomai-gray-200);
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  position: sticky;
+  top: 32px;
+  height: calc(100vh - 32px);
+  overflow-y: auto;
+}
+
+.ecomai-admin-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 20px 18px 16px;
+  border-bottom: 1px solid var(--ecomai-gray-100);
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--ecomai-primary);
+}
+
+.ecomai-admin-logo svg { flex-shrink: 0; }
+/* v2.8.88 — Dark-mode toggle relocated to its own row beneath the
+   AI Assistant header (.ecomai-admin-dm-row). The legacy 32×32 button
+   that lived inside .ecomai-admin-logo with `margin-left: auto` is gone;
+   the pill toggle has its own row + centering rules below. */
+
+.ecomai-admin-nav {
+  flex: 1;
+  padding: 12px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.ecomai-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: var(--ecomai-radius-sm);
+  color: var(--ecomai-gray-600);
+  text-decoration: none;
+  font-size: 13.5px;
+  font-weight: 500;
+  transition: background var(--ecomai-transition), color var(--ecomai-transition);
+  margin-bottom: 2px;
+}
+
+.ecomai-nav-item:hover {
+  background: var(--ecomai-gray-50);
+  color: var(--ecomai-primary);
+}
+
+.ecomai-nav-item.active {
+  background: var(--ecomai-primary-light);
+  color: var(--ecomai-primary-dark);
+}
+
+.ecomai-nav-item svg { flex-shrink: 0; }
+
+.ecomai-admin-sidebar-footer {
+  padding: 12px 18px;
+  font-size: 12px;
+  color: var(--ecomai-gray-400);
+  border-top: 1px solid var(--ecomai-gray-100);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ecomai-admin-content {
+  flex: 1;
+  min-width: 0;
+  padding: 28px 32px;
+  overflow-x: hidden;
+}
+
+/* --- View Header ---------------------------------------------------------- */
+.ecomai-view-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.ecomai-view-header h1 {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--ecomai-gray-900);
+  margin: 0 0 4px;
+  line-height: 1.2;
+}
+
+.ecomai-subtitle {
+  color: var(--ecomai-gray-500);
+  font-size: 14px;
+  margin: 0;
+}
+
+.ecomai-header-actions {
+  display: flex;
+  gap: 10px;
+  flex-shrink: 0;
+  align-items: center;
+}
+
+/* Shared bell mute button used on the admin pages (Conversations toolbar). The dashboard-
+   widget bell uses .ecomai-agent-chime-mute with the same look — kept as a
+   separate selector because the dashboard widget lives outside the plugin
+   admin shell and shouldn't depend on this stylesheet. */
+.ecomai-admin-chime-mute {
+  background: transparent;
+  border: 1px solid #e5e7eb;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  font-size: 16px;
+  line-height: 1;
+  padding: 0;
+  cursor: pointer;
+  color: #4b5563;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.ecomai-admin-chime-mute:hover {
+  background: #f3f4f6;
+  border-color: #d1d5db;
+  color: #111827;
+}
+.ecomai-admin-chime-mute[aria-pressed="true"] {
+  background: rgba(239, 68, 68, 0.08);
+  border-color: rgba(239, 68, 68, 0.3);
+  color: #b91c1c;
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-admin-chime-mute {
+  border-color: #3f4a5c;
+  color: #d1d5db;
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-admin-chime-mute:hover {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: #4b5563;
+  color: #f3f4f6;
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-admin-chime-mute[aria-pressed="true"] {
+  background: rgba(248, 113, 113, 0.15);
+  border-color: rgba(248, 113, 113, 0.45);
+  color: #fecaca;
+}
+
+/* --- Cards ---------------------------------------------------------------- */
+.ecomai-card {
+  background: var(--ecomai-white);
+  border: 1px solid var(--ecomai-gray-200);
+  border-radius: var(--ecomai-radius);
+  overflow: hidden;
+}
+
+.ecomai-card-inset {
+  background: var(--ecomai-gray-50);
+  border-color: var(--ecomai-gray-200);
+}
+
+.ecomai-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--ecomai-gray-100);
+}
+
+.ecomai-card-header h2 {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ecomai-gray-800);
+  margin: 0;
+}
+
+.ecomai-card-body {
+  padding: 20px;
+  overflow-x: auto;
+}
+
+.ecomai-p-0 { padding: 0 !important; }
+.ecomai-mb-24 { margin-bottom: 24px; }
+.ecomai-mb-16 { margin-bottom: 16px; }
+.ecomai-mt-8  { margin-top: 8px; }
+.ecomai-mt-12 { margin-top: 12px; }
+.ecomai-mt-16 { margin-top: 16px; }
+
+.ecomai-mt-24 { margin-top: 24px; }
+
+/* --- Stats Grid ----------------------------------------------------------- */
+.ecomai-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.ecomai-stat-card {
+  background: var(--ecomai-white);
+  border: 1px solid var(--ecomai-gray-200);
+  border-radius: var(--ecomai-radius);
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.ecomai-stat-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.ecomai-icon-indigo { background: #e0e7ff; color: var(--ecomai-primary); }
+.ecomai-icon-blue   { background: #dbeafe; color: #2563eb; }
+.ecomai-icon-green  { background: #d1fae5; color: #059669; }
+.ecomai-icon-orange { background: #fed7aa; color: #d97706; }
+
+.ecomai-stat-value {
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--ecomai-gray-900);
+  line-height: 1;
+}
+
+.ecomai-stat-label {
+  font-size: 12px;
+  color: var(--ecomai-gray-500);
+  margin-top: 4px;
+  font-weight: 500;
+}
+
+/* --- Quick Actions -------------------------------------------------------- */
+.ecomai-quick-actions-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.ecomai-quick-card {
+  background: var(--ecomai-white);
+  border: 1px solid var(--ecomai-gray-200);
+  border-radius: var(--ecomai-radius);
+  padding: 24px;
+  text-align: center;
+}
+
+.ecomai-quick-card-icon {
+  width: 56px;
+  height: 56px;
+  background: var(--ecomai-primary-light);
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 12px;
+  color: var(--ecomai-primary);
+}
+
+.ecomai-quick-card h3 {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ecomai-gray-800);
+  margin: 0 0 6px;
+}
+
+.ecomai-quick-card p {
+  font-size: 13px;
+  color: var(--ecomai-gray-500);
+  margin: 0 0 16px;
+}
+
+/* --- Buttons -------------------------------------------------------------- */
+.ecomai-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: var(--ecomai-radius-sm);
+  font-size: 13.5px;
+  font-weight: 500;
+  font-family: var(--ecomai-font);
+  cursor: pointer;
+  border: 1px solid transparent;
+  text-decoration: none;
+  transition: all var(--ecomai-transition);
+  white-space: nowrap;
+}
+
+.ecomai-btn:focus { outline: 2px solid var(--ecomai-primary); outline-offset: 2px; }
+.ecomai-btn:disabled { opacity: .5; cursor: not-allowed; }
+
+.ecomai-btn-primary {
+  background: var(--ecomai-primary);
+  color: var(--ecomai-white);
+  border-color: var(--ecomai-primary);
+}
+.ecomai-btn-primary:hover { background: var(--ecomai-primary-dark); border-color: var(--ecomai-primary-dark); color: var(--ecomai-white); }
+
+.ecomai-btn-secondary {
+  background: var(--ecomai-white);
+  color: var(--ecomai-primary);
+  border-color: var(--ecomai-primary);
+}
+.ecomai-btn-secondary:hover { background: var(--ecomai-primary-light); color: var(--ecomai-primary-dark); }
+
+.ecomai-btn-ghost {
+  background: transparent;
+  color: var(--ecomai-gray-600);
+  border-color: var(--ecomai-gray-300);
+}
+.ecomai-btn-ghost:hover { background: var(--ecomai-gray-100); color: var(--ecomai-gray-800); }
+
+.ecomai-btn-danger {
+  background: transparent;
+  color: var(--ecomai-danger);
+  border-color: var(--ecomai-danger);
+}
+.ecomai-btn-danger:hover { background: var(--ecomai-danger-light); }
+
+.ecomai-btn-xs { padding: 4px 10px; font-size: 12px; }
+.ecomai-btn-sm { padding: 6px 12px; font-size: 13px; }
+.ecomai-btn-icon { padding: 6px; width: 32px; height: 32px; }
+
+/* --- Form Elements -------------------------------------------------------- */
+.ecomai-form-row { margin-bottom: 18px; }
+.ecomai-form-row:last-child { margin-bottom: 0; }
+
+.ecomai-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 24px;
+}
+
+.ecomai-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ecomai-gray-700);
+  margin-bottom: 6px;
+}
+
+.ecomai-input, .ecomai-select, .ecomai-textarea {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px solid var(--ecomai-gray-300);
+  border-radius: var(--ecomai-radius-sm);
+  font-size: 13.5px;
+  font-family: var(--ecomai-font);
+  color: var(--ecomai-gray-800);
+  background: var(--ecomai-white);
+  transition: border-color var(--ecomai-transition), box-shadow var(--ecomai-transition);
+  box-sizing: border-box;
+}
+
+.ecomai-input:focus, .ecomai-select:focus, .ecomai-textarea:focus {
+  outline: none;
+  border-color: var(--ecomai-primary);
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, .15);
+}
+
+.ecomai-input-sm  { max-width: 160px; }
+.ecomai-input-xs  { max-width: 80px; }
+.ecomai-input-lg  { max-width: 100%; }
+.ecomai-input-mono { font-family: 'Monaco', 'Consolas', monospace; }
+
+.ecomai-textarea { resize: vertical; min-height: 100px; }
+.ecomai-textarea-lg { min-height: 180px; }
+
+.ecomai-help {
+  margin: 5px 0 0;
+  font-size: 12px;
+  color: var(--ecomai-gray-500);
+  line-height: 1.5;
+}
+
+.ecomai-form-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+/* Input group with addon */
+.ecomai-input-group {
+  display: flex;
+  align-items: stretch;
+}
+
+.ecomai-input-group .ecomai-input {
+  border-radius: var(--ecomai-radius-sm) 0 0 var(--ecomai-radius-sm);
+}
+
+.ecomai-input-addon {
+  background: var(--ecomai-gray-100);
+  border: 1px solid var(--ecomai-gray-300);
+  border-left: none;
+  border-radius: 0 var(--ecomai-radius-sm) var(--ecomai-radius-sm) 0;
+  padding: 0 12px;
+  cursor: pointer;
+  color: var(--ecomai-gray-500);
+  display: flex;
+  align-items: center;
+}
+
+.ecomai-input-addon:hover { background: var(--ecomai-gray-200); color: var(--ecomai-gray-700); }
+
+.ecomai-select-with-refresh {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+/* --- Toggle Switches ------------------------------------------------------
+   One look for every switch: 44px × 24px, hover feedback, a soft shadow on the
+   white circle and a green glow when on.
+
+   Markup: `<label class="ecomai-toggle"><input>
+   <span class="ecomai-toggle-slider"></span></label>`
+   The circle is a `::before` pseudo-element. */
+.ecomai-toggle {
+  position: relative;
+  display: inline-block;
+  width: 44px;
+  height: 24px;
+  flex-shrink: 0;
+  overflow: visible;
+}
+
+.ecomai-toggle input { opacity: 0; width: 0; height: 0; }
+
+.ecomai-toggle .ecomai-toggle-slider {
+  position: absolute;
+  inset: 0;
+  background: #d1d5db;
+  border-radius: 24px;
+  cursor: pointer;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.ecomai-toggle .ecomai-toggle-slider:hover { opacity: 0.85; }
+
+.ecomai-toggle .ecomai-toggle-slider::before {
+  content: '';
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  left: 3px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: #ffffff;
+  border-radius: 50%;
+  transition: left 0.3s ease;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2), 0 1px 2px rgba(0, 0, 0, 0.06);
+}
+
+.ecomai-toggle input:checked + .ecomai-toggle-slider {
+  background: #10b981;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18);
+}
+.ecomai-toggle input:checked + .ecomai-toggle-slider::before { left: calc(100% - 21px); }
+.ecomai-toggle input:focus + .ecomai-toggle-slider { box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25); }
+
+/* Shared rule for the standard toggle pattern. Any input with class `ecomai-auto-toggle`
+   inside the standard 44×24 markup gets the green checked state +
+   circle slide automatically — no per-ID CSS needed. Used together
+   with window.ecomaiToggleAutoSave() in admin.js to wire change-event
+   auto-save + green Saved! toast on every toggle. !important needed
+   to win against the inline `background-color: #ccc;` base on the
+   slider span. */
+.ecomai-auto-toggle:checked + .ecomai-toggle-slider { background-color: #10b981 !important; }
+.ecomai-auto-toggle:checked + .ecomai-toggle-slider + .ecomai-toggle-circle { left: calc(100% - 21px) !important; }
+.ecomai-auto-toggle + .ecomai-toggle-slider:hover { opacity: 0.8; cursor: pointer; }
+.ecomai-auto-toggle:focus + .ecomai-toggle-slider { box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15); }
+
+.ecomai-toggle-list .ecomai-toggle-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 272px;
+  align-items: center;
+  column-gap: 24px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--ecomai-gray-100);
+}
+
+.ecomai-toggle-list .ecomai-toggle-item:last-child { border-bottom: none; }
+
+.ecomai-toggle-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.ecomai-toggle-info strong { font-size: 13.5px; color: var(--ecomai-gray-800); }
+.ecomai-toggle-info span   { font-size: 12px; color: var(--ecomai-gray-500); line-height: 1.45; }
+
+.ecomai-toggle-list .ecomai-toggle-item > :not(.ecomai-toggle-info) {
+  justify-self: end;
+}
+
+.ecomai-toggle-list .ecomai-toggle-item > input[type="hidden"] {
+  display: none;
+}
+
+.ecomai-toggle-control {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  align-items: center;
+  justify-self: end;
+  width: 272px;
+}
+
+.ecomai-toggle-control .ecomai-toggle {
+  justify-self: start;
+}
+
+.ecomai-toggle-status-text{
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  font-size: 12px;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.ecomai-toggle-status-text {
+  font-weight: 500;
+}
+
+/* v2.7.7 — Active / Inactive status indicator next to toggle pills.
+   Same pattern as Canned Responses: green dot + green
+   "Active" text when the toggle is on, red dot + red "Inactive" text when off.
+   Wraps the toggle pill in a small flex group via JS (see
+   settings-behavior.php auto-init) so the status indicator sits to the right
+   of the toggle. min-width prevents layout shift between the longer "Inactive"
+   word and the shorter "Active" word. */
+.ecomai-toggle-status-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+.ecomai-toggle-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 500;
+  min-width: 78px;
+}
+
+/* --- Range Sliders -------------------------------------------------------- */
+.ecomai-range {
+  -webkit-appearance: none;
+  width: 100%;
+  height: 5px;
+  border-radius: 5px;
+  background: var(--ecomai-gray-200);
+  outline: none;
+  margin: 8px 0;
+}
+
+.ecomai-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--ecomai-primary);
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(99,102,241,.4);
+  transition: transform var(--ecomai-transition);
+}
+
+.ecomai-range::-webkit-slider-thumb:hover { transform: scale(1.1); }
+
+.ecomai-range::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--ecomai-primary);
+  cursor: pointer;
+  border: none;
+}
+
+.ecomai-range-value {
+  display: inline-block;
+  background: var(--ecomai-primary-light);
+  color: var(--ecomai-primary-dark);
+  padding: 1px 8px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  margin-left: 8px;
+}
+
+/* --- Radio Provider Cards ------------------------------------------------- */
+.ecomai-provider-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+@media (max-width: 1200px) {
+  .ecomai-provider-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 640px) {
+  .ecomai-provider-grid { grid-template-columns: 1fr; }
+}
+
+.ecomai-provider-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 2px solid var(--ecomai-gray-200);
+  border-radius: var(--ecomai-radius);
+  cursor: pointer;
+  transition: all var(--ecomai-transition);
+  position: relative;
+}
+
+.ecomai-provider-card input { position: absolute; opacity: 0; }
+
+.ecomai-provider-card:hover { border-color: var(--ecomai-primary); }
+
+.ecomai-provider-card.selected {
+  border-color: var(--ecomai-primary);
+  background: var(--ecomai-primary-light);
+}
+
+.ecomai-provider-icon { font-size: 20px; flex-shrink: 0; }
+
+.ecomai-provider-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+}
+
+.ecomai-provider-info strong { font-size: 13.5px; color: var(--ecomai-gray-800); }
+.ecomai-provider-info span   { font-size: 12px; color: var(--ecomai-gray-500); }
+
+.ecomai-provider-check {
+  color: var(--ecomai-primary);
+  opacity: 0;
+  transition: opacity var(--ecomai-transition);
+}
+
+.ecomai-provider-card.selected .ecomai-provider-check { opacity: 1; }
+
+/* --- "Get API key →" link inside each provider card --- */
+/* Inline flex child (sits before the check) so it never overlaps with the
+ * title or description. Tinted with the provider's brand color, always
+ * visible so it's discoverable. Clicking it opens the provider's API-key
+ * console page in a new tab without selecting the radio
+ * (event.stopPropagation in the anchor's onclick). */
+.ecomai-provider-card-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--ecomai-provider-color, var(--ecomai-primary));
+  background: color-mix(in srgb, var(--ecomai-provider-color, var(--ecomai-primary)) 10%, transparent);
+  border: 1px solid color-mix(in srgb, var(--ecomai-provider-color, var(--ecomai-primary)) 25%, transparent);
+  border-radius: 999px;
+  text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+  margin-left: auto;
+  opacity: 0.85;
+  transition: opacity 0.15s ease, background 0.15s ease, transform 0.15s ease;
+  z-index: 2;
+}
+
+.ecomai-provider-card-link:hover,
+.ecomai-provider-card-link:focus-visible {
+  opacity: 1;
+  background: color-mix(in srgb, var(--ecomai-provider-color, var(--ecomai-primary)) 20%, transparent);
+  text-decoration: none;
+  transform: translateY(-1px);
+  outline: none;
+}
+
+.ecomai-provider-card-link svg {
+  opacity: 0.9;
+  flex-shrink: 0;
+}
+
+/* When the "Get API key" link is present, the check is no longer the item
+ * pushed by margin-left:auto (the link takes that role), so the check sits
+ * naturally to its right. */
+.ecomai-provider-card .ecomai-provider-check {
+  margin-left: 0;
+}
+
+.ecomai-provider-card .ecomai-provider-card-link + .ecomai-provider-check {
+  margin-left: 6px;
+}
+
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-provider-card-link {
+  background: color-mix(in srgb, var(--ecomai-provider-color, var(--ecomai-primary)) 18%, #1f2937);
+  border-color: color-mix(in srgb, var(--ecomai-provider-color, var(--ecomai-primary)) 35%, #1f2937);
+  color: var(--ecomai-provider-color, var(--ecomai-primary));
+}
+
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-provider-card-link:hover,
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-provider-card-link:focus-visible {
+  background: color-mix(in srgb, var(--ecomai-provider-color, var(--ecomai-primary)) 28%, #1f2937);
+}
+
+/* On very narrow primary cards (single-column mobile), hide the label text
+ * but keep the arrow icon so the link remains discoverable without hogging
+ * horizontal space. */
+@media (max-width: 640px) {
+  .ecomai-provider-card-link-label { display: none; }
+  .ecomai-provider-card-link { padding: 4px; }
+}
+
+/* --- Accordion ------------------------------------------------------------ */
+.ecomai-accordion-header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  background: none;
+  border: none;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ecomai-gray-800);
+  cursor: pointer;
+  font-family: var(--ecomai-font);
+  text-align: left;
+  transition: background var(--ecomai-transition);
+}
+
+.ecomai-accordion-header:hover { background: var(--ecomai-gray-50); }
+
+.ecomai-accordion-chevron {
+  flex-shrink: 0;
+  transition: transform var(--ecomai-transition);
+}
+
+.ecomai-accordion-header.open .ecomai-accordion-chevron { transform: rotate(180deg); }
+
+.ecomai-accordion-body {
+  display: none;
+  border-top: 1px solid var(--ecomai-gray-100);
+}
+
+.ecomai-accordion-body.open { display: block; }
+
+/* --- Collapsible Cards ---------------------------------------------------- */
+.ecomai-card--collapsible > .ecomai-card-header {
+  cursor: pointer;
+  user-select: none;
+  transition: background var(--ecomai-transition);
+}
+.ecomai-card--collapsible > .ecomai-card-header:hover {
+  background: var(--ecomai-gray-50);
+}
+.ecomai-card--collapsible > .ecomai-card-header .ecomai-collapse-chevron {
+  flex-shrink: 0;
+  margin-left: 12px;
+  transition: transform 0.2s ease;
+  color: var(--ecomai-gray-400);
+}
+.ecomai-card--collapsible.ecomai-collapsed > .ecomai-card-header {
+  border-bottom: none;
+}
+.ecomai-card--collapsible.ecomai-collapsed > .ecomai-card-header .ecomai-collapse-chevron {
+  transform: rotate(-90deg);
+}
+.ecomai-card--collapsible > .ecomai-card-body,
+.ecomai-card--collapsible > .ecomai-card-body.ecomai-p-0,
+.ecomai-card--collapsible > .ecomai-card-body.ecomai-pt-0,
+.ecomai-card--collapsible > table,
+.ecomai-card--collapsible > .ecomai-table {
+  transition: none;
+}
+.ecomai-card--collapsible.ecomai-collapsed > .ecomai-card-body,
+.ecomai-card--collapsible.ecomai-collapsed > table,
+.ecomai-card--collapsible.ecomai-collapsed > .ecomai-table {
+  display: none;
+}
+
+/* --- Badges --------------------------------------------------------------- */
+.ecomai-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 10px;
+  border-radius: 3px !important;
+  font-size: 11.5px;
+  font-weight: 600;
+  text-align: center;
+  background: var(--ecomai-gray-100);
+  color: var(--ecomai-gray-600);
+}
+
+.ecomai-badge-active     { background: #d1fae5; color: #065f46; }
+.ecomai-badge-idle       { background: #fef3c7; color: #92400e; }
+.ecomai-badge-success    { background: #d1fae5; color: #065f46; }
+.ecomai-badge-escalated  { background: #fee2e2; color: #991b1b; }
+.ecomai-badge-with_agent { background: #dbeafe; color: #1e40af; }
+.ecomai-badge-warning    { background: #fef3c7; color: #92400e; }
+.ecomai-badge-gray       { background: var(--ecomai-gray-100); color: var(--ecomai-gray-600); }
+.ecomai-badge-closed     { background: var(--ecomai-gray-100); color: var(--ecomai-gray-600); }
+.ecomai-badge-blocked    { background: #fee2e2; color: #7f1d1d; }
+.ecomai-badge-archived   { background: #f3e8ff; color: #6b21a8; }
+
+/* Response time badges */
+.ecomai-response-time { font-size: 10px; padding: 2px 6px; margin-left: 4px; vertical-align: middle; }
+.ecomai-table td .ecomai-badge + .ecomai-response-time { display: inline-block; white-space: nowrap; }
+.ecomai-rt-fast   { background: #d1fae5; color: #065f46; }
+.ecomai-rt-medium { background: #fef3c7; color: #92400e; }
+.ecomai-rt-slow   { background: #fee2e2; color: #991b1b; }
+/* Amber across all buckets — cancellation is informational ("how long
+   did the customer wait before giving up"), not a performance grade. */
+
+/* API status badges */
+#ecomai-api-live-status.connected { background: #d1fae5; color: #065f46; }
+#ecomai-api-live-status.failed    { background: #fee2e2; color: #991b1b; }
+
+/* --- Tables --------------------------------------------------------------- */
+.ecomai-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+
+.ecomai-table th {
+  background: var(--ecomai-gray-50);
+  padding: 11px 16px;
+  text-align: left;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ecomai-gray-500);
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  border-bottom: 1px solid var(--ecomai-gray-200);
+  white-space: nowrap;
+}
+
+.ecomai-table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--ecomai-gray-100);
+  color: var(--ecomai-gray-700);
+  vertical-align: middle;
+}
+
+.ecomai-table tr:last-child td { border-bottom: none; }
+.ecomai-table tbody tr:hover td { background: var(--ecomai-gray-50); }
+
+.ecomai-empty-row { text-align: center; color: var(--ecomai-gray-400); padding: 40px !important; }
+
+.ecomai-session-id {
+  background: var(--ecomai-gray-100);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-family: 'Monaco', monospace;
+}
+
+/* Normalize user info text sizes in conversations table (scoped — do not broaden:
+   this rule used to hit every .ecomai-table and broke inline-flex chips like .ecomai-perf-chip). */
+.ecomai-table-conversations td > div strong,
+.ecomai-table-conversations td > div span {
+  font-size: 11.5px !important;
+  display: block;
+  margin: 0;
+  font-weight: normal !important;
+}
+
+.ecomai-table-conversations td > div small {
+  font-size: 11.5px !important;
+  display: block;
+  margin: 0;
+}
+
+.ecomai-text-muted { color: var(--ecomai-gray-400); }
+.ecomai-text-sm    { font-size: 12px; }
+.ecomai-text-success { color: var(--ecomai-success); }
+
+
+/* --- Notices -------------------------------------------------------------- */
+.ecomai-status-ok   { background: #d1fae5; color: #065f46; }
+.ecomai-status-warn { background: #fef3c7; color: #92400e; }
+
+.ecomai-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.ecomai-status-ok .ecomai-status-dot   { background: #059669; }
+.ecomai-status-warn .ecomai-status-dot { background: #d97706; }
+
+.ecomai-notice {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: var(--ecomai-radius-sm);
+  margin-bottom: 16px;
+  font-size: 13px;
+}
+
+.ecomai-notice-info { background: #dbeafe; color: #1e40af; }
+
+/* --- Modal ---------------------------------------------------------------- */
+.ecomai-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 99999;
+  backdrop-filter: blur(2px);
+}
+
+.ecomai-modal {
+  background: var(--ecomai-white);
+  border-radius: var(--ecomai-radius-lg);
+  box-shadow: var(--ecomai-shadow-lg);
+  max-width: 560px;
+  width: 100%;
+  margin: 20px;
+  position: relative;
+  animation: ecomai-modal-in .25s ease;
+}
+
+.ecomai-modal-preview { max-width: 900px; }
+
+@keyframes ecomai-modal-in {
+  from { opacity: 0; transform: translateY(-20px) scale(.97); }
+  to   { opacity: 1; transform: none; }
+}
+
+.ecomai-modal-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  background: var(--ecomai-gray-100);
+  border: none;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--ecomai-gray-600);
+  transition: background var(--ecomai-transition);
+}
+
+.ecomai-modal-close:hover { background: var(--ecomai-gray-200); }
+
+.ecomai-modal-header {
+  padding: 20px 20px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.ecomai-modal-header h3 {
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.ecomai-modal-body { padding: 16px 20px 20px; }
+
+
+/* --- Drag Handles --------------------------------------------------------- */
+.ecomai-sortable-list { display: flex; flex-direction: column; gap: 8px; }
+
+.ecomai-sortable-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--ecomai-gray-50);
+  border: 1px solid var(--ecomai-gray-200);
+  border-radius: var(--ecomai-radius-sm);
+  padding: 8px 10px;
+}
+
+.ecomai-sortable-item.dragging {
+  opacity: .5;
+  outline: 2px dashed var(--ecomai-primary);
+}
+
+.ecomai-drag-handle {
+  cursor: grab;
+  color: var(--ecomai-gray-400);
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.ecomai-drag-handle:active { cursor: grabbing; }
+.ecomai-drag-handle:hover  { color: var(--ecomai-gray-600); }
+
+.ecomai-input-starter { flex: 1; }
+
+.ecomai-sortable-item .ecomai-remove-starter { flex-shrink: 0; }
+
+/* --- Position Cards ------------------------------------------------------- */
+.ecomai-position-cards {
+  display: flex;
+  gap: 12px;
+}
+
+.ecomai-position-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 14px;
+  border: 2px solid var(--ecomai-gray-200);
+  border-radius: var(--ecomai-radius);
+  cursor: pointer;
+  flex: 1;
+  transition: all var(--ecomai-transition);
+}
+
+.ecomai-position-card input { display: none; }
+.ecomai-position-card:hover { border-color: var(--ecomai-primary); }
+.ecomai-position-card.selected { border-color: var(--ecomai-primary); background: var(--ecomai-primary-light); }
+.ecomai-position-card span { font-size: 12px; font-weight: 500; color: var(--ecomai-gray-700); }
+
+.ecomai-position-preview {
+  width: 80px;
+  height: 56px;
+  background: var(--ecomai-gray-100);
+  border-radius: 6px;
+  position: relative;
+}
+
+.ecomai-pos-dot {
+  width: 12px;
+  height: 12px;
+  background: var(--ecomai-primary);
+  border-radius: 50%;
+  position: absolute;
+}
+
+.ecomai-pos-br  { bottom: 6px; right: 6px; }
+.ecomai-pos-bl  { bottom: 6px; left: 6px; }
+
+/* --- Theme Tabs ----------------------------------------------------------- */
+.ecomai-theme-tabs {
+  display: flex;
+  border: 1px solid var(--ecomai-gray-200);
+  border-radius: var(--ecomai-radius-sm);
+  overflow: hidden;
+  width: fit-content;
+}
+
+.ecomai-theme-tab {
+  background: var(--ecomai-white);
+  border: none;
+  padding: 8px 18px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ecomai-gray-600);
+  cursor: pointer;
+  font-family: var(--ecomai-font);
+  transition: all var(--ecomai-transition);
+  border-right: 1px solid var(--ecomai-gray-200);
+}
+
+.ecomai-theme-tab:last-child { border-right: none; }
+.ecomai-theme-tab:hover { background: var(--ecomai-gray-50); }
+.ecomai-theme-tab.active { background: var(--ecomai-primary); color: var(--ecomai-white); }
+
+/* --- Radio Pills ---------------------------------------------------------- */
+.ecomai-radio-pills {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ecomai-radio-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 16px;
+  border: 2px solid var(--ecomai-gray-200);
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ecomai-gray-600);
+  transition: all var(--ecomai-transition);
+}
+
+.ecomai-radio-pill input { display: none; }
+.ecomai-radio-pill:hover { border-color: var(--ecomai-primary); color: var(--ecomai-primary); }
+.ecomai-radio-pill.selected { border-color: var(--ecomai-primary); background: var(--ecomai-primary); color: var(--ecomai-white); }
+
+/* --- Color Picker --------------------------------------------------------- */
+.ecomai-color-picker-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ecomai-color-picker {
+  width: 40px;
+  height: 36px;
+  border: 1px solid var(--ecomai-gray-300);
+  border-radius: var(--ecomai-radius-sm);
+  padding: 2px;
+  cursor: pointer;
+  background: none;
+}
+
+.ecomai-color-text {
+  flex: 1;
+  padding: 8px 12px;
+  border: 1px solid var(--ecomai-gray-300);
+  border-radius: var(--ecomai-radius-sm);
+  font-size: 13px;
+  font-family: monospace;
+}
+
+/* --- Design Layout -------------------------------------------------------- */
+.ecomai-design-layout {
+  display: grid;
+  grid-template-columns: 1fr 400px;
+  gap: 24px;
+  align-items: start;
+}
+
+.ecomai-preview-sticky { position: sticky; top: 52px; }
+
+.ecomai-preview-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ecomai-gray-700);
+}
+
+.ecomai-preview-frame-wrap {
+  border: 1px solid var(--ecomai-gray-200);
+  border-radius: var(--ecomai-radius);
+  overflow: hidden;
+  background: var(--ecomai-gray-50);
+  position: relative;
+  height: 560px;
+  transition: width .3s ease, max-width .3s ease, margin .3s ease;
+}
+
+.ecomai-preview-frame-wrap[data-device="mobile"] {
+  max-width: 300px;
+  margin-left: auto;
+  margin-right: auto;
+  height: 560px;
+  border-radius: 24px;
+  border-width: 8px;
+  border-color: #1f2937;
+  background: #111827;
+}
+
+.ecomai-preview-note {
+  font-size: 11px;
+  color: var(--ecomai-gray-500);
+  margin-top: 8px;
+  text-align: center;
+}
+
+/* --- Card header hint (small muted note next to card title) --------------- */
+.ecomai-card-hint {
+  font-size: 12px;
+  color: var(--ecomai-gray-500);
+  font-weight: 400;
+  margin-left: 12px;
+}
+
+.ecomai-help-inline {
+  font-weight: 400;
+  color: var(--ecomai-gray-500);
+  font-size: 11px;
+}
+
+/* --- Preview Device Toggle ------------------------------------------------ */
+.ecomai-preview-device-toggle {
+  display: inline-flex;
+  background: var(--ecomai-gray-100);
+  border-radius: 6px;
+  padding: 2px;
+}
+
+.ecomai-device-btn {
+  background: none;
+  border: none;
+  padding: 4px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+  color: var(--ecomai-gray-500);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all .2s;
+}
+
+.ecomai-device-btn:hover { color: var(--ecomai-gray-700); }
+.ecomai-device-btn.active {
+  background: var(--ecomai-white);
+  color: var(--ecomai-primary);
+  box-shadow: 0 1px 2px rgba(0,0,0,.08);
+}
+
+/* --- Preview State Tabs --------------------------------------------------- */
+.ecomai-preview-state-tabs {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 10px;
+  background: var(--ecomai-gray-100);
+  padding: 3px;
+  border-radius: 6px;
+}
+
+.ecomai-state-tab {
+  flex: 1;
+  background: none;
+  border: none;
+  padding: 6px 10px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--ecomai-gray-500);
+  cursor: pointer;
+  border-radius: 4px;
+  transition: all .15s;
+}
+
+.ecomai-state-tab:hover { color: var(--ecomai-gray-700); }
+.ecomai-state-tab.active {
+  background: var(--ecomai-white);
+  color: var(--ecomai-primary);
+  box-shadow: 0 1px 2px rgba(0,0,0,.08);
+}
+
+/* --- Preset Gallery ------------------------------------------------------- */
+.ecomai-preset-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 12px;
+}
+
+.ecomai-preset-card {
+  background: var(--ecomai-white);
+  border: 2px solid var(--ecomai-gray-200);
+  border-radius: var(--ecomai-radius);
+  padding: 0;
+  cursor: pointer;
+  text-align: left;
+  overflow: hidden;
+  transition: all .2s;
+  font-family: var(--ecomai-font);
+}
+
+.ecomai-preset-card:hover {
+  border-color: var(--ecomai-primary);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(99, 102, 241, .15);
+}
+
+.ecomai-preset-card.active {
+  border-color: var(--ecomai-primary);
+  background: var(--ecomai-primary-light);
+}
+
+.ecomai-preset-swatch {
+  height: 80px;
+  position: relative;
+  border-bottom: 1px solid var(--ecomai-gray-200);
+}
+
+.ecomai-preset-dot {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid rgba(255,255,255,.6);
+}
+
+.ecomai-preset-dot-1 { top: 12px; left: 12px; }
+.ecomai-preset-dot-2 { top: 12px; left: 34px; }
+
+.ecomai-preset-bubble {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  box-shadow: 0 4px 10px rgba(0,0,0,.15);
+}
+
+.ecomai-preset-label {
+  padding: 10px 12px;
+}
+
+.ecomai-preset-label strong {
+  display: block;
+  font-size: 13px;
+  color: var(--ecomai-gray-800);
+  margin-bottom: 2px;
+}
+
+.ecomai-preset-label span {
+  display: block;
+  font-size: 11px;
+  color: var(--ecomai-gray-500);
+  line-height: 1.3;
+}
+
+/* --- Contrast Badge (WCAG) ------------------------------------------------ */
+.ecomai-contrast-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 600;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  white-space: nowrap;
+  background: var(--ecomai-gray-100);
+  color: var(--ecomai-gray-500);
+}
+
+.ecomai-contrast-badge.pass-aaa {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.ecomai-contrast-badge.pass-aa {
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+.ecomai-contrast-badge.fail {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+/* --- Fake Widget Preview -------------------------------------------------- */
+.ecomai-preview-site-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(135deg, rgba(99,102,241,.04) 0%, rgba(139,92,246,.04) 100%),
+    repeating-linear-gradient(45deg, transparent 0 6px, rgba(0,0,0,.015) 6px 7px),
+    #f8fafc;
+  overflow: hidden;
+}
+
+.ecomai-preview-fake-header {
+  height: 28px;
+  background: rgba(0,0,0,.08);
+  margin: 12px;
+  border-radius: 4px;
+}
+
+.ecomai-preview-fake-content {
+  padding: 0 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ecomai-preview-fake-line {
+  height: 8px;
+  background: rgba(0,0,0,.06);
+  border-radius: 4px;
+}
+
+.ecomai-preview-fake-card {
+  background: rgba(255,255,255,.6);
+  border: 1px solid rgba(0,0,0,.05);
+  border-radius: 6px;
+  padding: 10px;
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: 160px;
+}
+
+.ecomai-preview-fake-img {
+  height: 50px;
+  background: rgba(0,0,0,.08);
+  border-radius: 4px;
+}
+
+/* The fake widget itself — uses CSS vars fed by JS */
+.ecomai-fake-widget {
+  --fw-primary: #6366f1;
+  --fw-secondary: #8b5cf6;
+  --fw-bg: #ffffff;
+  --fw-text: #1f2937;
+  --fw-radius: 16px;
+  --fw-font: 'Inter', system-ui, sans-serif;
+  --fw-width: 300px;
+  --fw-height: 420px;
+  --fw-bubble-size: 48px;
+
+  position: absolute;
+  bottom: 16px;
+  font-family: var(--fw-font);
+  z-index: 10;
+}
+
+.ecomai-fake-widget[data-position="bottom-right"] { right: 16px; }
+.ecomai-fake-widget[data-position="bottom-left"]  { left: 16px; }
+
+.ecomai-fw-panel {
+  width: var(--fw-width);
+  max-width: calc(100% - 32px);
+  height: var(--fw-height);
+  background: var(--fw-bg);
+  color: var(--fw-text);
+  border-radius: var(--fw-radius);
+  box-shadow: 0 10px 30px rgba(0,0,0,.18);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transform-origin: bottom right;
+}
+
+.ecomai-fake-widget[data-state="closed"] .ecomai-fw-panel { display: none; }
+.ecomai-fake-widget[data-state="open"] .ecomai-fw-fab,
+.ecomai-fake-widget[data-state="typing"] .ecomai-fw-fab { display: none; }
+
+.ecomai-fw-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  background: linear-gradient(135deg, var(--fw-primary), var(--fw-secondary));
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.ecomai-fw-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+  flex-shrink: 0;
+  background-size: cover;
+  background-position: center;
+}
+
+.ecomai-fw-header-info { flex: 1; min-width: 0; }
+
+.ecomai-fw-bot-name {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.ecomai-fw-status {
+  font-size: 11px;
+  opacity: .85;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 2px;
+}
+
+.ecomai-fw-status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #10b981;
+  display: inline-block;
+}
+
+.ecomai-fw-close {
+  background: rgba(255,255,255,.2);
+  border: none;
+  color: #fff;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 16px;
+  line-height: 1;
+  padding: 0;
+}
+
+.ecomai-fw-body {
+  flex: 1;
+  padding: 12px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: var(--fw-bg);
+}
+
+.ecomai-fw-msg {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-width: 85%;
+}
+
+.ecomai-fw-msg-bot { align-self: flex-start; }
+.ecomai-fw-msg-user { align-self: flex-end; }
+
+.ecomai-fw-bubble {
+  padding: 8px 12px;
+  font-size: 13px;
+  line-height: 1.4;
+  border-radius: 14px;
+  word-wrap: break-word;
+}
+
+.ecomai-fw-msg-bot .ecomai-fw-bubble {
+  background: rgba(99,102,241,.08);
+  color: var(--fw-text);
+  border-bottom-left-radius: 4px;
+}
+
+.ecomai-fw-msg-user .ecomai-fw-bubble {
+  background: var(--fw-primary);
+  color: #fff;
+  border-bottom-right-radius: 4px;
+}
+
+/* Border radius variants */
+.ecomai-fake-widget[data-radius="square"] .ecomai-fw-panel { border-radius: 4px; }
+.ecomai-fake-widget[data-radius="square"] .ecomai-fw-bubble { border-radius: 4px; }
+.ecomai-fake-widget[data-radius="square"] .ecomai-fw-input-row input { border-radius: 4px; }
+
+.ecomai-fake-widget[data-radius="pill"] .ecomai-fw-bubble { border-radius: 18px; }
+.ecomai-fake-widget[data-radius="pill"] .ecomai-fw-input { border-radius: 20px; }
+
+.ecomai-fw-product-card {
+  margin-top: 4px;
+  background: var(--fw-bg);
+  border: 1px solid rgba(0,0,0,.08);
+  border-radius: 8px;
+  padding: 8px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  max-width: 200px;
+}
+
+.ecomai-fw-product-img {
+  width: 40px;
+  height: 40px;
+  border-radius: 6px;
+  background: linear-gradient(135deg, var(--fw-primary), var(--fw-secondary));
+  flex-shrink: 0;
+  opacity: .3;
+}
+
+.ecomai-fw-product-info { min-width: 0; flex: 1; }
+
+.ecomai-fw-product-name {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--fw-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ecomai-fw-product-price {
+  font-size: 11px;
+  color: var(--fw-primary);
+  font-weight: 600;
+}
+
+.ecomai-fw-typing {
+  display: inline-flex;
+  gap: 3px;
+  align-items: center;
+  padding: 10px 14px;
+}
+
+.ecomai-fw-typing span {
+  width: 6px;
+  height: 6px;
+  background: currentColor;
+  border-radius: 50%;
+  opacity: .4;
+  animation: ecomai-fw-bounce 1.2s infinite;
+}
+
+.ecomai-fw-typing span:nth-child(2) { animation-delay: .15s; }
+.ecomai-fw-typing span:nth-child(3) { animation-delay: .3s; }
+
+@keyframes ecomai-fw-bounce {
+  0%, 60%, 100% { transform: translateY(0); opacity: .4; }
+  30% { transform: translateY(-4px); opacity: 1; }
+}
+
+.ecomai-fw-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.ecomai-fw-chip {
+  font-size: 11px;
+  padding: 4px 10px;
+  border: 1px solid var(--fw-primary);
+  color: var(--fw-primary);
+  background: var(--fw-bg);
+  border-radius: 12px;
+  cursor: default;
+}
+
+.ecomai-fw-input-row {
+  display: flex;
+  gap: 6px;
+  padding: 8px;
+  border-top: 1px solid rgba(0,0,0,.08);
+  flex-shrink: 0;
+}
+
+.ecomai-fw-input {
+  flex: 1;
+  padding: 8px 12px;
+  border: 1px solid rgba(0,0,0,.1);
+  border-radius: 18px;
+  font-size: 12px;
+  background: var(--fw-bg);
+  color: var(--fw-text);
+  font-family: inherit;
+}
+
+.ecomai-fw-send {
+  width: 32px;
+  height: 32px;
+  background: var(--fw-primary);
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ecomai-fw-ai-notice {
+  text-align: center;
+  font-size: 10px;
+  line-height: 1.35;
+  color: rgba(0,0,0,.5);
+  padding: 6px 8px 0;
+  border-top: 1px solid rgba(0,0,0,.05);
+  flex-shrink: 0;
+}
+.ecomai-fw-ai-notice + .ecomai-fw-powered-by {
+  border-top: 0;
+  padding-top: 2px;
+}
+
+.ecomai-fw-powered-by {
+  text-align: center;
+  font-size: 10px;
+  color: rgba(0,0,0,.4);
+  padding: 6px;
+  border-top: 1px solid rgba(0,0,0,.05);
+  flex-shrink: 0;
+}
+
+.ecomai-fw-fab {
+  width: var(--fw-bubble-size);
+  height: var(--fw-bubble-size);
+  background: linear-gradient(135deg, var(--fw-primary), var(--fw-secondary));
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 20px rgba(99,102,241,.35);
+}
+
+.ecomai-fake-widget[data-state="closed"] { bottom: 16px; }
+
+/* Mobile-view preview shrinks the widget to fit */
+.ecomai-preview-frame-wrap[data-device="mobile"] .ecomai-fake-widget {
+  --fw-width: 260px;
+  --fw-height: 380px;
+  --fw-bubble-size: 44px;
+  bottom: 12px;
+}
+
+.ecomai-preview-frame-wrap[data-device="mobile"] .ecomai-preview-fake-card {
+  max-width: 120px;
+}
+
+/* --- Upload Zone ---------------------------------------------------------- */
+.ecomai-upload-zone {
+  border: 2px dashed var(--ecomai-gray-300);
+  border-radius: var(--ecomai-radius);
+  padding: 40px 20px;
+  text-align: center;
+  cursor: pointer;
+  transition: all var(--ecomai-transition);
+  color: var(--ecomai-gray-500);
+}
+
+.ecomai-upload-zone:hover, .ecomai-upload-zone.drag-over {
+  border-color: var(--ecomai-primary);
+  background: var(--ecomai-primary-light);
+  color: var(--ecomai-primary);
+}
+
+.ecomai-upload-zone svg { margin-bottom: 12px; opacity: .5; }
+.ecomai-upload-zone p { margin: 0 0 4px; font-size: 14px; }
+.ecomai-upload-zone small { font-size: 12px; }
+
+/* --- Progress Bar --------------------------------------------------------- */
+.ecomai-progress-bar {
+  height: 6px;
+  background: var(--ecomai-gray-200);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.ecomai-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--ecomai-primary), var(--ecomai-secondary));
+  border-radius: 6px;
+  transition: width .3s ease;
+}
+
+/* --- Code Preview --------------------------------------------------------- */
+.ecomai-code-preview {
+  background: var(--ecomai-gray-50);
+  border: 1px solid var(--ecomai-gray-200);
+  border-radius: var(--ecomai-radius-sm);
+  padding: 14px;
+  font-size: 12px;
+  font-family: 'Monaco', 'Consolas', monospace;
+  overflow: auto;
+  max-height: 320px;
+  white-space: pre-wrap;
+  word-break: break-word;
+  color: var(--ecomai-gray-700);
+}
+
+
+.ecomai-select-sm { max-width: 200px; padding: 6px 10px; font-size: 13px; }
+.ecomai-input-sm  { height: 34px; font-size: 13px; }
+
+/* --- Table Toolbar -------------------------------------------------------- */
+.ecomai-table-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.ecomai-bulk-actions { display: flex; gap: 8px; align-items: center; }
+
+/* --- Conversation Thread -------------------------------------------------- */
+.ecomai-conv-thread {
+  padding: 20px;
+  background: var(--ecomai-gray-50);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.ecomai-thread-msg {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin-bottom: 8px;
+}
+
+/* v2.6.35 — Per-handover rating badge inline in the history thread.
+   Synthesized at fetch time by ajax_get_conversation() from
+   ecomai_agent_sessions.rating; rendered by admin.js's role==='rating'
+   branch. Sits between the agent's last message and the AI's
+   "handed back" system message, so the order of the ratings
+   (one agent, then the next) reads naturally in the conversation history. */
+.ecomai-thread-rating {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  margin: 4px 0 8px;
+  border-radius: 8px;
+  font-size: 12.5px;
+  border-left: 3px solid #d1d5db;
+  background: #f9fafb;
+  color: #374151;
+}
+.ecomai-thread-rating-icon { font-size: 14px; line-height: 1; flex-shrink: 0; }
+.ecomai-thread-rating-text { flex: 1; min-width: 0; }
+.ecomai-thread-rating-text strong { font-weight: 600; }
+.ecomai-thread-rating-stars {
+  font-size: 13.5px;
+  color: #f59e0b;
+  letter-spacing: 1px;
+  flex-shrink: 0;
+}
+.ecomai-thread-rating-ts {
+  font-size: 11px;
+  color: #6b7280;
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+.ecomai-thread-rating--good    { border-left-color: #10b981; background: rgba(16,185,129,0.06); }
+.ecomai-thread-rating--neutral { border-left-color: #f59e0b; background: rgba(245,158,11,0.06); }
+.ecomai-thread-rating--bad     { border-left-color: #ef4444; background: rgba(239,68,68,0.06); }
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-thread-rating          { background: rgba(255,255,255,0.03); color: #d1d5db; border-left-color: #4b5563; }
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-thread-rating--good    { background: rgba(16,185,129,0.15); border-left-color: #10b981; }
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-thread-rating--neutral { background: rgba(251,191,36,0.15); border-left-color: #fbbf24; }
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-thread-rating--bad     { background: rgba(248,113,113,0.18); border-left-color: #f87171; }
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-thread-rating-ts       { color: #9ca3af; }
+
+.ecomai-thread-msg.user { flex-direction: row-reverse; }
+
+.ecomai-thread-content {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: flex-start;
+}
+
+.ecomai-thread-msg.user .ecomai-thread-content { align-items: flex-end; }
+.ecomai-thread-msg.agent .ecomai-thread-content { align-items: flex-end; }
+.ecomai-thread-msg.assistant .ecomai-thread-content { align-items: flex-start; }
+
+.ecomai-thread-bubble {
+  padding: 10px 14px;
+  border-radius: 14px;
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+.ecomai-thread-msg.assistant .ecomai-thread-bubble {
+  background: var(--ecomai-white);
+  border: 1px solid var(--ecomai-gray-200);
+  color: var(--ecomai-gray-800);
+}
+
+.ecomai-thread-msg.user .ecomai-thread-bubble {
+  background: var(--ecomai-primary);
+  color: var(--ecomai-white);
+}
+
+.ecomai-thread-msg.agent { flex-direction: row-reverse; }
+
+.ecomai-thread-msg.agent .ecomai-thread-bubble {
+  background: #d1fae5;
+  color: #000000;
+}
+
+.ecomai-thread-timestamp {
+  font-size: 12px;
+  color: var(--ecomai-gray-500);
+  text-align: left;
+}
+
+.ecomai-thread-msg.user .ecomai-thread-timestamp {
+  text-align: right;
+}
+
+.ecomai-conv-detail-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.ecomai-conv-actions {
+  padding: 16px;
+  background: var(--ecomai-white);
+  border-top: 1px solid var(--ecomai-gray-200);
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.ecomai-takeover-conv {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* --- Takeover Modal -------------------------------------------------------- */
+.ecomai-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+.ecomai-modal {
+  background: var(--ecomai-white);
+  border-radius: var(--ecomai-radius-lg);
+  width: 90%;
+  max-width: clamp(600px, 90vw, 1200px);
+  height: 80vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--ecomai-shadow-lg);
+}
+
+.ecomai-modal-header {
+  padding: 20px;
+  border-bottom: 1px solid var(--ecomai-gray-200);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-shrink: 0;
+}
+
+.ecomai-modal-header h2 {
+  margin: 0;
+  font-size: 16px;
+  color: var(--ecomai-gray-900);
+}
+
+.ecomai-modal-header p {
+  margin: 4px 0 0 0;
+  font-size: 12px;
+  color: var(--ecomai-gray-500);
+}
+
+.ecomai-modal-header-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+/* v2.6.44 — right-side cluster in the takeover modal header: bell mute
+   toggle + close button. Bell uses the shared .ecomai-admin-chime-mute
+   styling (32px circular pill, same as the Conversations
+   page-header bell) so admins see one consistent control across the
+   plugin. */
+.ecomai-modal-header-right {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-shrink: 0;
+}
+
+/* v2.6.47 — when the close button lives INSIDE the takeover modal's
+   header-right cluster, override the global `.ecomai-modal-close`
+   absolute positioning so the close stays in the flex flow next to
+   the bell. Without this, the global rule pins the close to the
+   modal's top-right corner via position:absolute and the bell ends
+   up underneath it regardless of the flex gap. The static position
+   here lets the 24 px gap actually apply visually. */
+.ecomai-modal-header-right .ecomai-modal-close {
+  position: static;
+  margin: 0;
+  /* v2.6.48 — red palette for the takeover modal close button so it's
+     immediately readable as a destructive action against the white
+     header background. The global gray treatment elsewhere stays
+     untouched (other modals weren't reported as low-contrast). */
+  background: rgba(239, 68, 68, 0.08);
+  color: #dc2626;
+  border: 1px solid rgba(239, 68, 68, 0.25);
+}
+.ecomai-modal-header-right .ecomai-modal-close:hover {
+  background: rgba(239, 68, 68, 0.18);
+  color: #b91c1c;
+  border-color: rgba(239, 68, 68, 0.45);
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-modal-header-right .ecomai-modal-close {
+  background: rgba(248, 113, 113, 0.15);
+  color: #fecaca;
+  border-color: rgba(248, 113, 113, 0.35);
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-modal-header-right .ecomai-modal-close:hover {
+  background: rgba(248, 113, 113, 0.28);
+  color: #fee2e2;
+  border-color: rgba(248, 113, 113, 0.55);
+}
+
+.ecomai-modal-close {
+  margin: -8px -8px 0 0;
+}
+
+.ecomai-modal-content {
+  flex: 1;
+  overflow: hidden;
+  padding: 20px;
+  background: var(--ecomai-gray-50);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 0;
+}
+
+.ecomai-modal-content--flex {
+  flex-direction: row;
+  gap: 16px;
+  overflow: visible;
+  min-height: 0;
+}
+
+.ecomai-messages-area {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-right: 8px;
+}
+
+.ecomai-messages-area::-webkit-scrollbar {
+  width: 6px;
+}
+
+.ecomai-messages-area::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.ecomai-messages-area::-webkit-scrollbar-thumb {
+  background: #ccc;
+  border-radius: 3px;
+}
+
+.ecomai-messages-area::-webkit-scrollbar-thumb:hover {
+  background: #999;
+}
+
+.ecomai-modal--with-canned .ecomai-messages-area {
+  min-width: 250px;
+}
+
+/* Responsive: Stack vertically on very small screens */
+@media (max-width: 768px) {
+  .ecomai-modal-content--flex {
+    flex-direction: column;
+  }
+
+  .ecomai-canned-panel {
+    width: 100%;
+    padding-left: 0;
+    border-left: none;
+    border-top: 1px solid var(--ecomai-gray-200);
+    padding-top: 12px;
+    max-height: 200px;
+  }
+
+  .ecomai-modal--with-canned .ecomai-messages-area {
+    min-width: 0;
+  }
+}
+
+.ecomai-canned-panel {
+  width: 280px;
+  flex-shrink: 0;
+  min-height: 0;
+  border-left: 1px solid var(--ecomai-gray-200);
+  padding-left: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow: hidden;
+}
+
+.ecomai-canned-header {
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--ecomai-gray-200);
+}
+
+.ecomai-canned-header h3 {
+  margin: 0 0 8px 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ecomai-gray-900);
+}
+
+.ecomai-canned-search {
+  width: 100%;
+  padding: 6px 10px;
+  font-size: 12px;
+  border: 1px solid var(--ecomai-gray-300);
+  border-radius: 4px;
+  font-family: inherit;
+}
+
+.ecomai-canned-search:focus {
+  outline: none;
+  border-color: var(--ecomai-primary);
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+}
+
+.ecomai-canned-list {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ecomai-canned-item {
+  padding: 10px;
+  background: white;
+  border: 1px solid var(--ecomai-gray-200);
+  border-radius: 6px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.ecomai-canned-item:hover {
+  border-color: var(--ecomai-primary);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.ecomai-canned-title {
+  font-weight: 500;
+  color: var(--ecomai-gray-900);
+  margin-bottom: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ecomai-canned-preview {
+  font-size: 11px;
+  color: var(--ecomai-gray-600);
+  margin-bottom: 8px;
+  line-height: 1.4;
+  white-space: normal;
+  word-wrap: break-word;
+  word-break: break-word;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.ecomai-canned-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.ecomai-canned-actions .ecomai-btn {
+  flex: 1;
+  font-size: 11px;
+  padding: 4px 8px;
+}
+
+.ecomai-loading-modal {
+  text-align: center;
+  color: var(--ecomai-gray-500);
+  font-size: 13px;
+  padding: 20px;
+}
+
+.ecomai-takeover-message {
+  display: flex;
+  margin-bottom: 8px;
+}
+
+.ecomai-takeover-message--user {
+  justify-content: flex-end;
+}
+
+.ecomai-takeover-message--agent {
+  justify-content: flex-start;
+}
+
+.ecomai-takeover-bubble {
+  max-width: 70%;
+  padding: 12px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.ecomai-takeover-message--user .ecomai-takeover-bubble {
+  background: var(--ecomai-primary);
+  color: var(--ecomai-white);
+}
+
+.ecomai-takeover-message--agent .ecomai-takeover-bubble {
+  background: var(--ecomai-white);
+  border: 1px solid var(--ecomai-gray-200);
+  color: var(--ecomai-gray-800);
+}
+
+.ecomai-takeover-content {
+  word-wrap: break-word;
+  white-space: pre-wrap;
+}
+
+.ecomai-takeover-time {
+  font-size: 11px;
+  color: rgba(0, 0, 0, 0.5);
+  margin-top: 4px;
+}
+
+.ecomai-takeover-message--user .ecomai-takeover-time {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.ecomai-takeover-typing {
+  display: flex;
+  margin-bottom: 8px;
+  justify-content: flex-start;
+}
+
+.ecomai-takeover-bubble--typing {
+  background: var(--ecomai-white);
+  border: 1px solid var(--ecomai-gray-200);
+  color: var(--ecomai-gray-800);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 16px;
+  min-width: 60px;
+}
+
+.ecomai-typing-dots {
+  display: flex;
+  gap: 5px;
+  padding: 10px 14px;
+  background: #f5f5f5;
+  border: 1px solid #ddd;
+  border-radius: 16px;
+}
+
+.ecomai-typing-dots span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #999;
+  animation: ecomai-bounce 0.9s ease-in-out infinite;
+}
+
+.ecomai-typing-dots span:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.ecomai-typing-dots span:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes ecomai-bounce {
+  0%, 80%, 100% { transform: translateY(0); opacity: 0.5; }
+  40% { transform: translateY(-6px); opacity: 1; }
+}
+
+/* --- User Presence Indicator ------------------------------------------------ */
+
+.ecomai-presence-badge {
+  font-size: 10px;
+  vertical-align: middle;
+  margin-left: 6px;
+  transition: color .3s;
+}
+
+.ecomai-presence-badge[data-presence="online"]  { color: #10b981; }
+.ecomai-presence-badge[data-presence="idle"]    { color: #f59e0b; }
+.ecomai-presence-badge[data-presence="away"]    { color: #f97316; }
+.ecomai-presence-badge[data-presence="offline"] { color: #9ca3af; }
+
+.ecomai-presence-label {
+  font-size: 11px;
+  font-weight: 500;
+  margin-left: 8px;
+  padding: 2px 8px;
+  border-radius: 10px;
+  transition: background .3s, color .3s;
+}
+
+.ecomai-presence-label[data-presence="online"] {
+  background: #d1fae5; color: #065f46;
+}
+.ecomai-presence-label[data-presence="idle"] {
+  background: #fef3c7; color: #92400e;
+}
+.ecomai-presence-label[data-presence="away"] {
+  background: #ffedd5; color: #9a3412;
+}
+.ecomai-presence-label[data-presence="offline"] {
+  background: #f3f4f6; color: #6b7280;
+}
+
+/* Dark mode overrides for presence */
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-presence-label[data-presence="online"]  { background: #064e3b; color: #6ee7b7; }
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-presence-label[data-presence="idle"]     { background: #78350f; color: #fcd34d; }
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-presence-label[data-presence="away"]     { background: #7c2d12; color: #fdba74; }
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-presence-label[data-presence="offline"]  { background: #374151; color: #9ca3af; }
+
+@keyframes ecomai-presence-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .5; }
+}
+
+.ecomai-presence-badge[data-presence="online"] {
+  animation: ecomai-presence-pulse 2s ease-in-out infinite;
+}
+
+.ecomai-modal-input-area {
+  padding: 16px;
+  border-top: 1px solid var(--ecomai-gray-200);
+  background: var(--ecomai-white);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.ecomai-input-textarea {
+  min-height: 60px;
+  max-height: 120px;
+  resize: none;
+  padding: 10px 12px;
+  border: 1px solid var(--ecomai-gray-200);
+  border-radius: var(--ecomai-radius-sm);
+  font-family: inherit;
+  font-size: 13px;
+}
+
+.ecomai-input-textarea:focus {
+  outline: none;
+  border-color: var(--ecomai-primary);
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+}
+
+.ecomai-modal-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+/* --- Confirm Modal -------------------------------------------------------- */
+.ecomai-modal-confirm {
+  width: 90%;
+  max-width: 400px;
+  height: auto;
+  padding: 24px 20px;
+}
+
+.ecomai-confirm-modal .ecomai-modal-confirm {
+  flex-direction: column;
+}
+
+.ecomai-modal-confirm p {
+  margin: 0 0 20px 0;
+  font-size: 14px;
+  color: var(--ecomai-gray-800);
+  line-height: 1.5;
+}
+
+.ecomai-confirm-cancel {
+  order: 1;
+}
+
+.ecomai-confirm-ok {
+  order: 2;
+}
+
+/* --- Pagination ----------------------------------------------------------- */
+.ecomai-pagination {
+  display: flex;
+  gap: 4px;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.ecomai-page-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--ecomai-gray-200);
+  border-radius: var(--ecomai-radius-sm);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ecomai-gray-700);
+  text-decoration: none;
+  transition: all var(--ecomai-transition);
+  padding: 0 6px;
+  white-space: nowrap;
+}
+
+.ecomai-page-btn:hover { background: var(--ecomai-gray-50); border-color: var(--ecomai-primary); color: var(--ecomai-primary); }
+.ecomai-page-active    { background: var(--ecomai-primary) !important; color: var(--ecomai-white) !important; border-color: var(--ecomai-primary) !important; }
+
+/* v2.8.64 — First / Prev / Next / Last buttons are wider (label + arrow). */
+.ecomai-page-btn.ecomai-page-nav {
+  width: auto;
+  min-width: 64px;
+  padding: 0 12px;
+  font-weight: 600;
+}
+
+/* Ellipsis "…" between non-adjacent page-number windows. Visually inert. */
+.ecomai-page-btn.ecomai-page-ellipsis {
+  border: none;
+  background: transparent;
+  cursor: default;
+  color: var(--ecomai-gray-500);
+}
+.ecomai-page-btn.ecomai-page-ellipsis:hover {
+  background: transparent;
+  border-color: transparent;
+  color: var(--ecomai-gray-500);
+}
+
+/* Disabled state for First/Prev when on page 1 + Next/Last when on last page.
+   Same visual footprint as the active button so the pagination row width
+   stays stable as the admin pages through. */
+.ecomai-page-btn.ecomai-page-disabled {
+  background: var(--ecomai-gray-50);
+  color: var(--ecomai-gray-400);
+  border-color: var(--ecomai-gray-200);
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* "Page X of Y" label after the navigation cluster — visible on every paged
+   view so the admin always sees their absolute position even when the
+   sliding window doesn't include page 1 or the last page. */
+.ecomai-page-count {
+  margin-left: 12px;
+  font-size: 12px;
+  color: var(--ecomai-gray-600);
+  font-weight: 500;
+  align-self: center;
+  white-space: nowrap;
+}
+
+/* Mobile: stack the Page X of Y label below the buttons + tighten button
+   size so the row doesn't overflow on phones. */
+@media (max-width: 600px) {
+  .ecomai-pagination { gap: 3px; }
+  .ecomai-page-btn { width: 30px; height: 30px; font-size: 12px; }
+  .ecomai-page-btn.ecomai-page-nav { min-width: auto; padding: 0 8px; font-size: 11px; }
+  .ecomai-page-count { width: 100%; text-align: center; margin-left: 0; margin-top: 6px; }
+}
+
+
+/* --- Toast Notifications -------------------------------------------------- */
+.ecomai-toast {
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  z-index: 999999;
+  padding: 12px 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+  font-size: 13.5px;
+  font-weight: 600;
+  font-family: var(--ecomai-font);
+  max-width: 360px;
+  opacity: 0;
+  transform: translateY(-10px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  pointer-events: none;
+}
+
+.ecomai-toast--visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Color variants — support both single-dash and BEM double-dash */
+.ecomai-toast-success, .ecomai-toast--success { background: #10b981; color: #fff; }
+.ecomai-toast-error, .ecomai-toast--error     { background: #ef4444; color: #fff; }
+.ecomai-toast-info, .ecomai-toast--info       { background: #6366f1; color: #fff; }
+
+/* --- Link ----------------------------------------------------------------- */
+.ecomai-link {
+  color: var(--ecomai-primary);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.ecomai-link:hover { text-decoration: underline; }
+
+/* --- Helpers -------------------------------------------------------------- */
+.ecomai-hidden  { display: none !important; }
+
+/* Override WordPress admin styles */
+
+.ecomai-admin-wrapper .wp-heading-inline { display: none; }
+
+/* --- Satisfaction Rating Stars ------------------------------------------------ */
+.ecomai-rating-stars {
+  font-size: 16px;
+  letter-spacing: 2px;
+  color: #fbbf24;
+  font-weight: bold;
+  display: inline-block;
+}
+
+.ecomai-text-center {
+  text-align: center;
+}
+
+/* --- Conversations Table Column Widths -------------------------------------- */
+/* Fixed layout prevents column shifting during AJAX auto-refresh */
+.ecomai-table-conversations {
+  table-layout: fixed;
+}
+/* Class-based widths so columns stay correct even if header order
+   changes (e.g. after adding the "Handled by" column in v2.5).
+   Tightened in v2.5.x to leave more room for the right-edge Actions
+   column on mid-size viewports (1300–1500px). */
+.ecomai-table-conversations th.ecomai-col-check     { width: 36px; }
+.ecomai-table-conversations th.ecomai-col-id        { width: 50px; }
+.ecomai-table-conversations th.ecomai-col-session   { width: 92px; }
+.ecomai-table-conversations th.ecomai-col-user      { width: auto; }
+.ecomai-table-conversations th.ecomai-col-messages  { width: 60px; }
+.ecomai-table-conversations th.ecomai-col-status    { width: 95px; }
+.ecomai-table-conversations th.ecomai-col-handler   { width: 95px; }
+.ecomai-table-conversations th.ecomai-col-tags      { width: 90px; }
+.ecomai-table-conversations th.ecomai-col-sentiment { width: 80px; }
+.ecomai-table-conversations th.ecomai-col-escalated { width: 72px; }
+.ecomai-table-conversations th.ecomai-col-rating    { width: 82px; }
+.ecomai-table-conversations th.ecomai-col-started   { width: 92px; }
+.ecomai-table-conversations th.ecomai-col-actions   { width: 78px; }
+.ecomai-table-conversations td { overflow: hidden; text-overflow: ellipsis; }
+.ecomai-table-conversations .ecomai-conv-row {
+  cursor: pointer;
+}
+.ecomai-table-conversations .ecomai-conv-row.ecomai-conv-row--open td {
+  background: rgba(99, 102, 241, 0.07);
+}
+.ecomai-table-conversations .ecomai-conv-row:focus {
+  outline: none;
+}
+.ecomai-table-conversations .ecomai-conv-row:focus-visible td {
+  background: var(--ecomai-surface-secondary);
+}
+.ecomai-table-conversations .ecomai-conv-row:focus-visible td:first-child {
+  box-shadow: inset 3px 0 0 var(--ecomai-primary);
+}
+.ecomai-table-conversations .ecomai-conv-row .ecomai-col-check,
+.ecomai-table-conversations .ecomai-conv-row .ecomai-col-handler,
+.ecomai-table-conversations .ecomai-conv-row .ecomai-col-actions {
+  cursor: default;
+}
+
+/* Sentiment badge */
+/* --- Order Banner (deterministic, SQL-based) ------------------------------ */
+.ecomai-order-banner {
+  background: linear-gradient(135deg, rgba(16,185,129,0.08), rgba(16,185,129,0.03));
+  border: 1px solid rgba(16,185,129,0.35);
+  border-left: 4px solid #10b981;
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin-bottom: 12px;
+  color: #065f46;
+}
+.ecomai-order-banner-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #047857;
+  margin-bottom: 6px;
+}
+.ecomai-order-banner-title svg { stroke: #10b981; }
+.ecomai-order-banner-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.ecomai-order-banner-item {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 13px;
+  color: #111827;
+}
+.ecomai-order-banner-icon { font-size: 14px; line-height: 1; }
+.ecomai-order-banner-link {
+  color: #065f46;
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1px dashed rgba(16,185,129,0.4);
+}
+.ecomai-order-banner-link:hover { color: #047857; border-bottom-style: solid; }
+
+/* Status-specific accents */
+.ecomai-order-status--cancelled .ecomai-order-banner-link,
+.ecomai-order-status--failed .ecomai-order-banner-link { color: #991b1b; border-bottom-color: rgba(239,68,68,0.4); }
+.ecomai-order-status--refunded .ecomai-order-banner-link,
+.ecomai-order-status--pending .ecomai-order-banner-link,
+.ecomai-order-status--on-hold .ecomai-order-banner-link { color: #92400e; border-bottom-color: rgba(245,158,11,0.4); }
+
+/* Dark mode — palette flip for the order attribution banner.
+   Uses !important to match the convention used by the other dark-mode
+   blocks in this file (see .ecomai-dark .ecomai-api-health-card ... above) —
+   needed because the light-mode rules above set explicit colors that
+   would otherwise compete on equal specificity. */
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-order-banner {
+  background: linear-gradient(135deg, rgba(16,185,129,0.14), rgba(16,185,129,0.05)) !important;
+  border-color: rgba(16,185,129,0.45) !important;
+  color: #f3f4f6 !important;
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-order-banner-title { color: #6ee7b7 !important; }
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-order-banner-title svg { stroke: #34d399 !important; }
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-order-banner-item { color: #f3f4f6 !important; }
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-order-banner-link {
+  color: #86efac !important;
+  border-bottom-color: rgba(134,239,172,0.4) !important;
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-order-banner-link:hover { color: #bbf7d0 !important; }
+
+/* Status-specific accents in dark mode */
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-order-status--cancelled .ecomai-order-banner-link,
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-order-status--failed .ecomai-order-banner-link {
+  color: #fca5a5 !important;
+  border-bottom-color: rgba(252,165,165,0.4) !important;
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-order-status--refunded .ecomai-order-banner-link,
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-order-status--pending .ecomai-order-banner-link,
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-order-status--on-hold .ecomai-order-banner-link {
+  color: #fcd34d !important;
+  border-bottom-color: rgba(252,211,77,0.4) !important;
+}
+
+@keyframes ecomai-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Blocked-user banner in the conversation detail row.
+   Uses the semantic danger-* tokens so it auto-swaps in dark mode. */
+.ecomai-blocked-banner {
+  background: var(--ecomai-danger-bg);
+  border: 1px solid var(--ecomai-danger-border);
+  border-left: 3px solid var(--ecomai-danger-accent);
+  border-radius: 10px;
+  padding: 12px 16px;
+  margin-bottom: 12px;
+}
+.ecomai-blocked-banner-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.ecomai-blocked-banner-icon {
+  font-size: 16px;
+  line-height: 1;
+}
+.ecomai-blocked-banner-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ecomai-danger-text);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.ecomai-blocked-banner-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ecomai-gray-700);
+}
+.ecomai-blocked-banner-row {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.ecomai-blocked-banner-label {
+  font-weight: 600;
+  color: var(--ecomai-gray-600);
+  min-width: 80px;
+}
+.ecomai-blocked-banner-value {
+  color: var(--ecomai-gray-800);
+  flex: 1;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+/* Multi-line reason — stack label above value so long explanations can
+   span the full width of the banner without colliding with the label. */
+.ecomai-blocked-banner-row--reason {
+  flex-direction: column;
+  gap: 4px;
+}
+.ecomai-blocked-banner-row--reason .ecomai-blocked-banner-label {
+  min-width: 0;
+}
+.ecomai-blocked-banner-value--multiline {
+  white-space: pre-wrap;
+  line-height: 1.55;
+  max-height: 260px;
+  overflow-y: auto;
+  padding: 8px 10px;
+  background: var(--ecomai-danger-bg);
+  border: 1px solid var(--ecomai-danger-border);
+  border-radius: 6px;
+}
+
+/* Takeover modal order banner (deterministic, SQL-based) */
+.ecomai-takeover-order-banner {
+  padding: 10px 16px 0 16px;
+  background: transparent;
+}
+.ecomai-takeover-order-banner .ecomai-order-banner {
+  margin-bottom: 0;
+}
+
+/* --- Conversation Insights ------------------------------------------------ */
+.ecomai-insights-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.ecomai-insight-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  line-height: 1.5;
+  border-left: 3px solid transparent;
+  position: relative;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+/* v2.6.58: clickable variant (insight has a filter_url). The cursor +
+ * subtle hover lift makes it discoverable without screaming "click
+ * me" — the bubble's primary identity is still informational. */
+.ecomai-insight-item--linked {
+  cursor: pointer;
+}
+.ecomai-insight-item--linked:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+.ecomai-insight-item--linked:focus {
+  outline: 2px solid var(--ecomai-primary, #6366f1);
+  outline-offset: 2px;
+}
+.ecomai-insight-icon {
+  flex-shrink: 0;
+  font-size: 16px;
+  line-height: 1.3;
+}
+.ecomai-insight-text {
+  flex: 1;
+  color: var(--ecomai-gray-700);
+  /* Reserve right-edge space so the × close button doesn't overlap text. */
+  padding-right: 18px;
+}
+.ecomai-insight-close {
+  position: absolute;
+  top: 4px;
+  right: 6px;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  color: var(--ecomai-gray-400);
+  font-size: 18px;
+  line-height: 1;
+  padding: 4px 8px;
+  border-radius: 4px;
+  transition: color 0.12s ease, background 0.12s ease;
+}
+.ecomai-insight-close:hover {
+  color: var(--ecomai-danger, #ef4444);
+  background: rgba(0, 0, 0, 0.04);
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-insight-close:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+.ecomai-insight-danger {
+  background: var(--ecomai-danger-bg, rgba(239,68,68,0.06));
+  border-left-color: var(--ecomai-danger-accent, #ef4444);
+}
+.ecomai-insight-warning {
+  background: var(--ecomai-warning-bg, rgba(245,158,11,0.06));
+  border-left-color: var(--ecomai-warning-accent, #f59e0b);
+}
+.ecomai-insight-info {
+  background: var(--ecomai-info-bg, rgba(99,102,241,0.06));
+  border-left-color: var(--ecomai-info-accent, #6366f1);
+}
+.ecomai-insight-success {
+  background: var(--ecomai-success-bg, rgba(16,185,129,0.06));
+  border-left-color: var(--ecomai-success-accent, #10b981);
+}
+.ecomai-insights-empty {
+  text-align: center;
+  padding: 24px 0;
+  color: var(--ecomai-gray-400);
+}
+.ecomai-insights-empty p {
+  margin: 0;
+  font-size: 13px;
+}
+
+/* Matrix table */
+.ecomai-matrix-wrap {
+  overflow-x: auto;
+}
+.ecomai-matrix-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.ecomai-matrix-table th,
+.ecomai-matrix-table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--ecomai-gray-100);
+}
+.ecomai-matrix-table th {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ecomai-gray-500);
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+}
+.ecomai-matrix-table tbody tr:hover {
+  background: var(--ecomai-gray-50);
+}
+.ecomai-matrix-cell {
+  display: inline-block;
+  min-width: 28px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 12px;
+  text-align: center;
+}
+
+@media (max-width: 768px) {
+  .ecomai-matrix-table th:nth-child(n+3):nth-child(-n+5),
+  .ecomai-matrix-table td:nth-child(n+3):nth-child(-n+5) {
+    display: none;
+  }
+}
+
+.ecomai-sentiment-badge {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* --- Responsive Table Layout ------------------------------------------------ */
+/* NOTE: Column-hiding rules for .ecomai-table-conversations now live inline in
+   admin/views/conversations.php using class selectors (.ecomai-col-session etc.)
+   instead of nth-child() — that way they stay correct even if column order
+   changes. This block keeps only the filter-bar + detail-row overrides that
+   apply regardless of the conversations-table layout. */
+
+@media (max-width: 1024px) {
+  /* Ensure actions column stays visible */
+  .ecomai-table-conversations th:last-child,
+  .ecomai-table-conversations td:last-child {
+    min-width: 80px;
+  }
+
+  .ecomai-table td {
+    padding: 10px 8px;
+    font-size: 13px;
+  }
+
+  .ecomai-table th {
+    padding: 10px 8px;
+    font-size: 13px;
+  }
+
+  /* Expanded detail row: keep Take Over (and other action) buttons visible on mobile.
+     The TD has overflow:hidden from the table base rule, which clips the action bar
+     inside the wrapper. Unset that for the detail row and wrap action buttons. */
+  .ecomai-conv-detail-row td {
+    overflow: visible !important;
+    white-space: normal;
+  }
+  .ecomai-conv-detail-wrapper {
+    overflow: visible;
+  }
+  .ecomai-conv-actions {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    padding: 12px;
+  }
+  .ecomai-conv-actions .ecomai-btn,
+  .ecomai-conv-actions .ecomai-takeover-conv {
+    min-height: 44px;
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 768px) {
+
+
+  .ecomai-table td {
+    padding: 10px 12px;
+    font-size: 12px;
+  }
+
+  .ecomai-table th {
+    padding: 10px 12px;
+    font-size: 12px;
+  }
+
+  .ecomai-table td > div small {
+    font-size: 10px !important;
+  }
+
+  /* Ensure action buttons are visible and accessible */
+  .ecomai-btn-xs {
+    padding: 4px 8px;
+    font-size: 12px;
+  }
+
+  /* Actions column should be flexible */
+  .ecomai-table-conversations th.ecomai-col-actions {
+    width: auto !important;
+  }
+}
+
+@media (max-width: 600px) {
+  .ecomai-table {
+    font-size: 11px;
+  }
+
+  .ecomai-table th {
+    padding: 8px 10px;
+    font-size: 11px;
+  }
+
+  .ecomai-table td {
+    padding: 8px 10px;
+    font-size: 11px;
+  }
+
+  /* Hide ID column on mobile (also hidden by class rule in conversations.php
+     at 1300px, kept here as a safety net for older caches). */
+  .ecomai-table-conversations .ecomai-col-id {
+    display: none;
+  }
+
+  /* Constrain User column so long emails don't blow out the row. */
+  .ecomai-table-conversations .ecomai-col-user {
+    max-width: 200px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* Stack user info on mobile */
+  .ecomai-table td > div strong,
+  .ecomai-table td > div span {
+    font-size: 10px !important;
+  }
+
+  /* Compress action buttons */
+  .ecomai-btn-xs {
+    padding: 3px 6px;
+    font-size: 10px;
+    min-width: 28px;
+    height: 28px;
+  }
+
+  .ecomai-btn-xs svg {
+    width: 12px;
+    height: 12px;
+  }
+
+  /* Ensure actions are never hidden */
+  .ecomai-table-conversations td:last-child {
+    min-width: 60px;
+  }
+
+  /* Responsive filter section */
+  .ecomai-bulk-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .ecomai-bulk-actions select,
+  .ecomai-bulk-actions button {
+    width: 100%;
+  }
+
+  .ecomai-table-toolbar {
+    flex-direction: column;
+    gap: 10px;
+  }
+}
+
+/* --- Mobile Sidebar Responsive ------------------------------------------------ */
+@media (max-width: 768px) {
+  .ecomai-admin-wrapper {
+    flex-direction: column;
+  }
+
+  .ecomai-admin-sidebar {
+    width: 100%;
+    min-width: 100%;
+    height: auto !important;
+    /* v2.6.62: !important to win the cascade against the ≤600px drawer
+     * rule which sets `height: calc(100vh - 32px)` later in the file. At
+     * 601-768px we want sidebar to be a content-height strip across
+     * the top; without this !important the later rule's height value
+     * was bleeding through and pushing the sidebar to fill the whole
+     * viewport, with the icons floated to the middle by the nav's
+     * flex:1 + align-items:center combination. */
+    border-right: none;
+    border-bottom: 1px solid var(--ecomai-gray-200);
+    position: static;
+    top: auto;
+    overflow: visible;
+  }
+
+  .ecomai-admin-nav {
+    /* v2.6.62: explicitly cap the nav at content height — the base
+     * rule `.ecomai-admin-nav { flex: 1 }` was making the nav grow to
+     * fill whatever sidebar height it had, and combined with the
+     * v2.6.60 `align-items: center` it centered icons vertically in
+     * a tall nav. flex:0 keeps the nav at content height, sidebar
+     * collapses to a tight strip. */
+    flex: 0 0 auto !important;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 4px;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 12px;
+  }
+
+  /* v2.6.60 / v2.6.61: section headers and section-items column wrappers
+   * collapsed state — see the standalone block AFTER the base rules at
+   * line ~5942 for the actual rules. (CSS cascade: same-specificity rule
+   * later in the file wins, and the base `.ecomai-nav-section-header` rule
+   * lives further down.) Empty placeholder kept so the visual flow of
+   * this @media block reads naturally. */
+
+  .ecomai-nav-item {
+    flex: 0 1 auto;
+    padding: 8px 10px;
+    font-size: 12px;
+    margin-bottom: 0;
+    gap: 0;
+  }
+
+  .ecomai-nav-item span {
+    display: none;
+  }
+
+  .ecomai-nav-item svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .ecomai-admin-content {
+    padding: 20px 16px;
+    max-width: 100%;
+  }
+
+  /* Dashboard responsive */
+  .ecomai-view-header {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .ecomai-view-header h1 {
+    font-size: 20px;
+  }
+
+  .ecomai-header-actions {
+    width: 100%;
+  }
+
+  .ecomai-header-actions .ecomai-btn {
+    width: 100%;
+  }
+
+  /* Stats grid on mobile */
+  .ecomai-stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .ecomai-stat-card {
+    padding: 16px;
+    flex-direction: column;
+    text-align: center;
+    gap: 8px;
+  }
+
+  .ecomai-stat-icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .ecomai-stat-value {
+    font-size: 20px;
+  }
+
+  .ecomai-stat-label {
+    font-size: 11px;
+  }
+
+  /* Quick actions on mobile */
+  .ecomai-quick-actions-row {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .ecomai-quick-card {
+    padding: 16px;
+  }
+
+  .ecomai-quick-card-icon {
+    width: 48px;
+    height: 48px;
+  }
+
+  .ecomai-quick-card h3 {
+    font-size: 13px;
+  }
+
+  .ecomai-quick-card p {
+    font-size: 12px;
+  }
+
+
+  /* Recent conversations table responsive (dashboard only) */
+  .ecomai-card.ecomai-mt-24 {
+    margin-top: 20px;
+  }
+
+  .ecomai-card.ecomai-mt-24 .ecomai-card-header {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .ecomai-card.ecomai-mt-24 .ecomai-card-header h2 {
+    font-size: 14px;
+  }
+
+  .ecomai-card.ecomai-mt-24 .ecomai-link {
+    align-self: flex-start;
+  }
+
+  .ecomai-card.ecomai-mt-24 .ecomai-table {
+    font-size: 12px;
+    overflow-x: auto;
+  }
+
+  .ecomai-card.ecomai-mt-24 .ecomai-table th {
+    padding: 10px 8px;
+    font-size: 11px;
+  }
+
+  .ecomai-card.ecomai-mt-24 .ecomai-table td {
+    padding: 10px 8px;
+    font-size: 11px;
+  }
+
+  .ecomai-card.ecomai-mt-24 .ecomai-session-id {
+    font-size: 9px;
+    word-break: break-all;
+  }
+
+  /* Hide less critical columns on mobile in dashboard */
+  .ecomai-card.ecomai-mt-24 .ecomai-table th:nth-child(4),
+  .ecomai-card.ecomai-mt-24 .ecomai-table td:nth-child(4) {
+    display: none; /* Hide Status column */
+  }
+
+  .ecomai-card.ecomai-mt-24 .ecomai-table th:nth-child(5),
+  .ecomai-card.ecomai-mt-24 .ecomai-table td:nth-child(5) {
+    display: none; /* Hide Escalated column */
+  }
+
+  .ecomai-card.ecomai-mt-24 .ecomai-table th:nth-child(6),
+  .ecomai-card.ecomai-mt-24 .ecomai-table td:nth-child(6) {
+    display: none; /* Hide Last Active column */
+  }
+}
+
+/* --- Mobile hamburger menu -------------------------------------------------- */
+.ecomai-mobile-menu-toggle {
+  position: fixed;
+  top: 40px;
+  left: 16px;
+  z-index: 10000;
+  background: var(--ecomai-white);
+  border: 1px solid var(--ecomai-gray-200);
+  border-radius: var(--ecomai-radius-sm);
+  cursor: pointer;
+  padding: 8px;
+  color: var(--ecomai-gray-600);
+  font-size: 24px;
+  transition: all var(--ecomai-transition);
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--ecomai-shadow-sm);
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.ecomai-mobile-menu-toggle.visible {
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.ecomai-mobile-menu-toggle:hover {
+  color: var(--ecomai-primary);
+  border-color: var(--ecomai-primary);
+  background: var(--ecomai-primary-light);
+}
+
+.ecomai-mobile-menu-toggle:active {
+  transform: scale(0.95);
+}
+
+/* --- Small screens (600px and below) ---------------------------------------- */
+@media (max-width: 600px) {
+  /* Show hamburger menu on mobile */
+  .ecomai-mobile-menu-toggle {
+    visibility: visible !important;
+    pointer-events: auto !important;
+  }
+
+  /* Hide sidebar by default on mobile */
+  .ecomai-admin-wrapper {
+    position: relative;
+  }
+
+  .ecomai-admin-sidebar {
+    position: fixed;
+    left: 0;
+    top: 32px;
+    width: 100%;
+    max-width: 280px;
+    height: calc(100vh - 32px);
+    z-index: 999;
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+    border-right: 1px solid var(--ecomai-gray-200);
+    overflow-y: auto;
+  }
+
+  /* Show sidebar when active */
+  .ecomai-admin-sidebar.active {
+    transform: translateX(0);
+  }
+
+  /* Show nav text on mobile sidebar */
+  .ecomai-admin-sidebar.active .ecomai-nav-item span {
+    display: inline !important;
+  }
+
+  /* v2.6.60 / v2.6.61: drawer-mode section header + items restoration
+   * lives in the standalone block after the base section rules, see
+   * line ~5942. */
+
+  /* Nav items should be vertical on mobile sidebar */
+  .ecomai-admin-nav {
+    flex-direction: column !important;
+    flex-wrap: nowrap !important;
+    gap: 0 !important;
+  }
+
+  .ecomai-nav-item {
+    flex: 1 !important;
+    width: 100%;
+    padding: 12px 16px !important;
+    font-size: 14px !important;
+    margin-bottom: 0 !important;
+  }
+
+  .ecomai-nav-item svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  /* Add overlay when sidebar is open */
+  .ecomai-admin-wrapper::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: none;
+    z-index: 998;
+  }
+
+  .ecomai-admin-wrapper.sidebar-open::before {
+    display: block;
+  }
+  .ecomai-stats-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .ecomai-stat-card {
+    flex-direction: row;
+    gap: 12px;
+    text-align: left;
+  }
+
+  .ecomai-stat-icon {
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+  }
+
+  .ecomai-stat-value {
+    font-size: 18px;
+  }
+
+  .ecomai-quick-card {
+    padding: 12px;
+  }
+
+  .ecomai-quick-card-icon {
+    width: 40px;
+    height: 40px;
+    margin: 0 auto 8px;
+  }
+
+  .ecomai-quick-card h3 {
+    font-size: 12px;
+  }
+
+  .ecomai-quick-card p {
+    font-size: 11px;
+  }
+
+  .ecomai-btn {
+    font-size: 12px;
+    padding: 6px 12px;
+  }
+
+
+  /* Dashboard Recent Conversations table on very small screens */
+  .ecomai-card.ecomai-mt-24 .ecomai-table th:nth-child(1),
+  .ecomai-card.ecomai-mt-24 .ecomai-table td:nth-child(1) {
+    display: none; /* Hide Session column on very small screens */
+  }
+
+  .ecomai-card.ecomai-mt-24 .ecomai-table th:nth-child(2),
+  .ecomai-card.ecomai-mt-24 .ecomai-table td:nth-child(2) {
+    display: none; /* Hide User column on very small screens */
+  }
+
+  .ecomai-card.ecomai-mt-24 .ecomai-table th:nth-child(3),
+  .ecomai-card.ecomai-mt-24 .ecomai-table td:nth-child(3) {
+    display: none; /* Hide Messages column on very small screens */
+  }
+
+  .ecomai-card.ecomai-mt-24 .ecomai-table {
+    font-size: 10px;
+  }
+
+  .ecomai-card.ecomai-mt-24 .ecomai-table th {
+    padding: 8px 6px;
+    font-size: 10px;
+  }
+
+  .ecomai-card.ecomai-mt-24 .ecomai-table td {
+    padding: 8px 6px;
+    font-size: 10px;
+  }
+
+  /* Larger touch targets on mobile */
+  .ecomai-btn {
+    min-height: 44px;
+    padding: 10px 16px;
+  }
+
+  .ecomai-btn-xs {
+    min-height: 36px;
+    padding: 8px 12px;
+  }
+
+  /* Larger form input targets */
+  .ecomai-admin-wrapper input[type="text"],
+  .ecomai-admin-wrapper input[type="date"],
+  .ecomai-admin-wrapper select,
+  .ecomai-admin-wrapper textarea {
+    min-height: 44px;
+    padding: 12px 12px;
+  }
+
+  /* Responsive modal on mobile */
+  .ecomai-modal {
+    max-height: 85vh;
+    overflow-y: auto;
+  }
+
+  .ecomai-modal-preview {
+    max-height: 80vh;
+  }
+
+  #ecomai-preview-iframe {
+    height: 400px !important;
+    max-height: 60vh !important;
+  }
+
+  /* Better spacing for small screens */
+  .ecomai-admin-content {
+    padding: 16px 12px;
+  }
+}
+
+/* ==========================================================================
+   Dark Mode
+   ========================================================================== */
+
+/* --- Theme switch (light / dark) ------------------------------------------
+   A real <button role="switch"> in its own row under the sidebar logo:
+   "Dark mode" label + a small track with a sun and a moon; the thumb sits
+   on the active one. State comes from the .ecomai-dark class on
+   #ecomai-admin-wrapper (toggled by initDarkMode() in admin.js; stored in
+   localStorage `ecomai_dark_mode`). */
+.ecomai-admin-dm-row {
+  padding: 2px 12px 8px;
+  border-bottom: 1px solid var(--ecomai-gray-100);
+}
+.ecomai-theme-switch {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  max-width: 240px;
+  min-height: 36px;
+  margin: 0;
+  padding: 4px 6px 4px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ecomai-gray-600);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color .15s ease, color .15s ease;
+}
+.ecomai-theme-switch:hover { background: var(--ecomai-gray-100); color: var(--ecomai-gray-800); }
+.ecomai-theme-switch:focus { outline: none; }
+.ecomai-theme-switch:focus-visible {
+  outline: 2px solid var(--ecomai-primary);
+  outline-offset: 2px;
+}
+.ecomai-theme-switch__track {
+  position: relative;
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 52px;
+  height: 26px;
+  padding: 0 6px;
+  box-sizing: border-box;
+  border-radius: 999px;
+  background: var(--ecomai-gray-200);
+  box-shadow: inset 0 0 0 1px rgba(15, 23, 42, .06);
+  transition: background-color .2s ease;
+}
+.ecomai-theme-switch__icon {
+  position: relative;
+  z-index: 1;
+  width: 14px;
+  height: 14px;
+  color: var(--ecomai-gray-500);
+  transition: color .2s ease;
+}
+.ecomai-theme-switch__thumb {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, .25);
+  transition: transform .2s cubic-bezier(.4, 0, .2, 1), background-color .2s ease;
+}
+/* Light: thumb on the sun. Dark: thumb on the moon. Keyed on the wrapper
+   class (set by an inline script before the first paint) so the switch
+   never shows the wrong side while admin.js loads. */
+.ecomai-admin-wrapper:not(.ecomai-dark) .ecomai-theme-switch__icon--sun { color: #d97706; }
+.ecomai-admin-wrapper.ecomai-dark .ecomai-theme-switch__track { background: var(--ecomai-primary); }
+.ecomai-admin-wrapper.ecomai-dark .ecomai-theme-switch__thumb { transform: translateX(26px); background: #1f2937; }
+.ecomai-admin-wrapper.ecomai-dark .ecomai-theme-switch__icon--moon { color: #e0e7ff; }
+.ecomai-admin-wrapper.ecomai-dark .ecomai-theme-switch__icon--sun { color: rgba(255, 255, 255, .7); }
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-theme-switch { color: #d4d4d8; }
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-theme-switch:hover { background: #27272a; color: #fafafa; }
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-admin-dm-row { border-bottom-color: #27272a; }
+@media (max-width: 600px) {
+  /* Comfortable touch target in the mobile drawer. */
+  .ecomai-theme-switch { min-height: 44px; }
+}
+/* The page-wide colour fade (.ecomai-dark-mode-transitioning) replaces
+   every transition list; keep the thumb's slide during it. */
+@media (prefers-reduced-motion: no-preference) {
+  .ecomai-dark-mode-transitioning .ecomai-theme-switch__thumb {
+    transition: transform .2s cubic-bezier(.4, 0, .2, 1), background-color .2s ease !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ecomai-theme-switch,
+  .ecomai-theme-switch__track,
+  .ecomai-theme-switch__thumb,
+  .ecomai-theme-switch__icon { transition: none; }
+}
+
+/* --- Dark theme overrides -------------------------------------------------
+ * v2.8.94 (proper layered fix) — the plugin has TWO independent dark-mode
+ * signals that BOTH must trigger the same overrides:
+ *
+ *   (1) `#ecomai-admin-wrapper.ecomai-dark` — set by the plugin's own dark-mode
+ *       toggle in the sidebar (localStorage `ecomai_dark_mode='1'`, applied
+ *       via inline script in every plugin admin page).
+ *
+ *   (2) `body.ecomai-admin-dark` — set by the WP admin color scheme detection
+ *       (Midnight / Coffee / Ectoplasm / Ocean) via the `tag_admin_body_class`
+ *       filter.
+ *
+ * Every dark-mode rule in this file lists BOTH selectors on the same rule
+ * so it fires regardless of which signal is active. The token-redefinition
+ * block below is the single source of truth — component CSS using
+ * `var(--ecomai-gray-N)`, `var(--ecomai-success-text)`, etc. automatically
+ * flips under either signal because the variables themselves get
+ * redefined here.
+ *
+ * Mint / coral / amber / lavender status variants stay legible on dark
+ * surfaces. ANY new rule that needs theme-aware colors MUST use these
+ * tokens (not hardcoded hex values) so dark mode stays consistent
+ * automatically.
+ * ------------------------------------------------------------------------- */
+
+/* v2.8.107 — Smooth dark/light mode transition.
+ *
+ * Pre-v2.8.107 the toggle was instant — every surface, text, border, and
+ * SVG color flipped in one paint frame. Admin reported "this switch is so
+ * fast that it blinds the eye" especially when going from dark → light
+ * (the perceptual brightness jump benefits from being given time to
+ * register).
+ *
+ * The toggle handler in admin.js adds .ecomai-dark-mode-transitioning to
+ * <body> + #ecomai-admin-wrapper + every body-mounted overlay just before
+ * flipping the .ecomai-dark class, then removes it 950ms later. While the
+ * class is present, every element inside the wrapper (and the wrapper
+ * itself) gets a 0.9s ease transition on the color-related properties.
+ * After 950ms the class is gone and subsequent state changes (button
+ * hover, dropdown opens, etc.) keep their normal fast feel.
+ *
+ * 0.9s matches the v2.8.88 sun/moon pill toggle's internal animation
+ * duration so the visual change happens in lockstep with the toggle's
+ * slide animation.
+ *
+ * The transition is intentionally limited to color properties —
+ * NOT layout-affecting properties (width / height / margin / padding /
+ * transform). Animating layout would cause reflow jank during what
+ * should be a subtle color-only effect.
+ *
+ * SVG fill / stroke are included so any inline SVG icons (sidebar nav,
+ * action icons) ease in alongside the rest of the surface.
+ */
+.ecomai-dark-mode-transitioning,
+.ecomai-dark-mode-transitioning *,
+.ecomai-dark-mode-transitioning *::before,
+.ecomai-dark-mode-transitioning *::after {
+	transition:
+		background-color 0.9s cubic-bezier(0.4, 0, 0.2, 1),
+		color 0.9s cubic-bezier(0.4, 0, 0.2, 1),
+		border-color 0.9s cubic-bezier(0.4, 0, 0.2, 1),
+		box-shadow 0.9s cubic-bezier(0.4, 0, 0.2, 1),
+		fill 0.9s cubic-bezier(0.4, 0, 0.2, 1),
+		stroke 0.9s cubic-bezier(0.4, 0, 0.2, 1),
+		outline-color 0.9s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+/* Respect prefers-reduced-motion — admins on accessibility settings
+   that disable animations should still get the instant flip. */
+@media (prefers-reduced-motion: reduce) {
+	.ecomai-dark-mode-transitioning,
+	.ecomai-dark-mode-transitioning *,
+	.ecomai-dark-mode-transitioning *::before,
+	.ecomai-dark-mode-transitioning *::after {
+		transition: none !important;
+	}
+}
+
+.ecomai-dark,
+body.ecomai-admin-dark {
+  --ecomai-primary-light: #312e81;
+  --ecomai-danger-light:  #451a1a;
+  --ecomai-success-text:   #6ee7b7;
+  --ecomai-success-bg:     rgba(16, 185, 129, 0.18);
+  --ecomai-success-border: rgba(16, 185, 129, 0.45);
+  --ecomai-success-accent: #34d399;
+  --ecomai-danger-text:    #fca5a5;
+  --ecomai-danger-bg:      rgba(239, 68, 68, 0.18);
+  --ecomai-danger-border:  rgba(239, 68, 68, 0.45);
+  --ecomai-danger-accent:  #f87171;
+  --ecomai-warning-text:   #fcd34d;
+  --ecomai-warning-bg:     rgba(245, 158, 11, 0.18);
+  --ecomai-warning-border: rgba(245, 158, 11, 0.45);
+  --ecomai-warning-accent: #fbbf24;
+  --ecomai-info-text:      #c7d2fe;
+  --ecomai-info-bg:        rgba(99, 102, 241, 0.22);
+  --ecomai-info-border:    rgba(99, 102, 241, 0.45);
+  --ecomai-info-accent:    #a5b4fc;
+  --ecomai-gray-50:       #18181b;
+  --ecomai-gray-100:      #1f1f23;
+  --ecomai-gray-200:      #27272a;
+  --ecomai-gray-300:      #3f3f46;
+  --ecomai-gray-400:      #71717a;
+  --ecomai-gray-500:      #a1a1aa;
+  --ecomai-gray-600:      #d4d4d8;
+  --ecomai-gray-700:      #e4e4e7;
+  --ecomai-gray-800:      #f4f4f5;
+  --ecomai-gray-900:      #fafafa;
+  --ecomai-white:         #0f0f11;
+  /* Semantic tokens — dark-mode values. Component CSS using these tokens
+     auto-adapts via var() without needing per-rule dark-mode overrides. */
+  --ecomai-surface-page:      #18181b;
+  --ecomai-surface-elevated:  #1f1f23;
+  --ecomai-surface-secondary: #27272a;
+  --ecomai-text-primary:      #fafafa;
+  --ecomai-text-secondary:    #a1a1aa;
+  --ecomai-text-tertiary:     #71717a;
+  --ecomai-border-default:    #3f3f46;
+  --ecomai-border-subtle:     #27272a;
+  --ecomai-hover-overlay:     rgba(255, 255, 255, 0.05);
+  --ecomai-shadow-sm:     0 1px 3px rgba(0,0,0,.3);
+  --ecomai-shadow:        0 4px 16px rgba(0,0,0,.3);
+  --ecomai-shadow-lg:     0 12px 40px rgba(0,0,0,.4);
+  color: #e4e4e7;
+}
+
+/* Sidebar */
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-admin-sidebar {
+  background: #111113;
+  border-right-color: #27272a;
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-admin-sidebar-footer {
+  border-top-color: #27272a;
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-admin-logo span {
+  color: #f4f4f5;
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-admin-nav a {
+  color: #a1a1aa;
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-admin-nav a:hover,
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-admin-nav a.active {
+  color: #f4f4f5;
+  background: #1f1f23;
+}
+
+/* Main content */
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-admin-content {
+  background: #0f0f11;
+}
+
+/* Cards */
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-card {
+  background: #18181b;
+  border-color: #27272a;
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-card-header {
+  border-bottom-color: #27272a;
+}
+
+/* Tables */
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-table th {
+  background: #1f1f23;
+  color: #a1a1aa;
+  border-bottom-color: #27272a;
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-table td {
+  border-bottom-color: #27272a;
+  color: #d4d4d8;
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-table tr:hover td {
+  background: #1f1f23;
+}
+
+/* Inputs & selects */
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-input,
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-select,
+:is(.ecomai-dark, body.ecomai-admin-dark) input[type="text"],
+:is(.ecomai-dark, body.ecomai-admin-dark) input[type="number"],
+:is(.ecomai-dark, body.ecomai-admin-dark) input[type="date"],
+:is(.ecomai-dark, body.ecomai-admin-dark) input[type="url"],
+:is(.ecomai-dark, body.ecomai-admin-dark) input[type="email"],
+:is(.ecomai-dark, body.ecomai-admin-dark) textarea,
+:is(.ecomai-dark, body.ecomai-admin-dark) select {
+  background: #1f1f23;
+  border-color: #3f3f46;
+  color: #e4e4e7;
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-input:focus,
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-select:focus,
+:is(.ecomai-dark, body.ecomai-admin-dark) input:focus,
+:is(.ecomai-dark, body.ecomai-admin-dark) textarea:focus,
+:is(.ecomai-dark, body.ecomai-admin-dark) select:focus {
+  border-color: var(--ecomai-primary);
+}
+
+/* Buttons */
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-btn-secondary,
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-btn-ghost {
+  background: #1f1f23;
+  border-color: #3f3f46;
+  color: #d4d4d8;
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-btn-secondary:hover,
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-btn-ghost:hover {
+  background: #27272a;
+  border-color: #3f3f46;
+}
+
+/* Headings */
+:is(.ecomai-dark, body.ecomai-admin-dark) h1,
+:is(.ecomai-dark, body.ecomai-admin-dark) h2,
+:is(.ecomai-dark, body.ecomai-admin-dark) h3,
+:is(.ecomai-dark, body.ecomai-admin-dark) h4 {
+  color: #f4f4f5;
+}
+
+/* Session IDs */
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-session-id,
+:is(.ecomai-dark, body.ecomai-admin-dark) code {
+  background: #27272a;
+  color: #a78bfa;
+}
+
+/* Badges — slightly adjust for dark backgrounds */
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-badge-active     { background: #064e3b; color: #6ee7b7; }
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-badge-idle       { background: #451a03; color: #fcd34d; }
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-badge-escalated  { background: #450a0a; color: #fca5a5; }
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-badge-with_agent { background: #1e3a5f; color: #93c5fd; }
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-badge-closed     { background: #27272a; color: #a1a1aa; }
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-badge-blocked    { background: #450a0a; color: #fca5a5; }
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-badge-archived   { background: #2e1065; color: #c4b5fd; }
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-rt-fast   { background: #064e3b; color: #6ee7b7; }
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-rt-medium { background: #451a03; color: #fcd34d; }
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-rt-slow   { background: #450a0a; color: #fca5a5; }
+
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-badge-success    { background: #064e3b; color: #6ee7b7; }
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-badge-warning    { background: #451a03; color: #fcd34d; }
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-badge-gray       { background: #27272a; color: #a1a1aa; }
+
+/* Stat cards */
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-stat-value {
+  color: #f4f4f5;
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-stat-label {
+  color: #71717a;
+}
+
+/* View header */
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-view-header {
+  border-bottom-color: #27272a;
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-subtitle {
+  color: #71717a;
+}
+
+/* Links */
+:is(.ecomai-dark, body.ecomai-admin-dark) a.ecomai-link {
+  color: var(--ecomai-primary);
+}
+
+/* Text muted */
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-text-muted {
+  color: #71717a;
+}
+
+
+/* Modals */
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-modal {
+  background: #18181b;
+  border-color: #27272a;
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-modal-header {
+  border-bottom-color: #27272a;
+  color: #f4f4f5;
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-modal-header h3 {
+  color: #f4f4f5;
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-modal-overlay {
+  background: rgba(0, 0, 0, 0.7);
+}
+
+/* Toasts */
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-toast {
+  background: #27272a;
+  color: #e4e4e7;
+  border-color: #3f3f46;
+}
+
+/* Provider cards */
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-provider-card {
+  background: #1f1f23;
+  border-color: #3f3f46;
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-provider-card:hover {
+  border-color: var(--ecomai-primary);
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-provider-card.selected {
+  border-color: var(--ecomai-primary);
+  background: rgba(99, 102, 241, 0.12);
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-provider-info strong { color: #f4f4f5; }
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-provider-info span  { color: #a1a1aa; }
+/* Accordion headers */
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-accordion-header {
+  color: #f4f4f5;
+  background: transparent;
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-accordion-header:hover {
+  background: #27272a;
+}
+
+/* Help text + labels */
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-help  { color: #a1a1aa; }
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-label { color: #e4e4e7; }
+
+/* Input addon / input group buttons */
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-input-addon {
+  background: #27272a;
+  border-color: #3f3f46;
+  color: #a1a1aa;
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-input-addon:hover {
+  background: #3f3f46;
+  color: #e4e4e7;
+}
+
+/* Temperature presets */
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-temp-preset {
+  background: #1f1f23;
+  border-color: #3f3f46;
+  color: #d4d4d8;
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-temp-preset:hover {
+  border-color: var(--ecomai-primary);
+  color: var(--ecomai-primary-light, #a5b4fc);
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-temp-preset--active {
+  background: var(--ecomai-primary);
+  border-color: var(--ecomai-primary);
+  color: #fff !important;
+}
+
+/* Range sliders */
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-range {
+  background: #27272a;
+}
+/* v2.8.20 — Dark-mode value badge had `background: var(--ecomai-primary-light)`
+   (#e0e7ff, light indigo) inherited from the base `.ecomai-range-value` rule
+   AND the dark override set `color: var(--ecomai-primary-light)` (#a5b4fc).
+   Light indigo text on light indigo background was invisible — admins
+   sliding the weight thumb saw no number update during drag (the inline
+   oninput WAS firing; the textContent change was just unreadable).
+   Fix: override BOTH background and color in dark mode to high-contrast
+   tokens — soft primary-tinted background + light indigo text. */
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-range-value {
+  background: rgba(99, 102, 241, 0.22);
+  color: #c7d2fe;
+}
+
+/* Save bar / form actions inside cards */
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-form-actions {
+  border-color: #27272a;
+}
+
+/* "Key saved" success indicator */
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-text-success { color: #6ee7b7; }
+
+/* Code samples inline */
+:is(.ecomai-dark, body.ecomai-admin-dark) code { background: #27272a; color: #a5b4fc; border-color: #3f3f46; }
+
+/* Trend chart bars */
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-bar-conv {
+  opacity: 0.85;
+}
+
+/* Scrollbar */
+:is(.ecomai-dark, body.ecomai-admin-dark) ::-webkit-scrollbar {
+  width: 8px;
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) ::-webkit-scrollbar-track {
+  background: #18181b;
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) ::-webkit-scrollbar-thumb {
+  background: #3f3f46;
+  border-radius: 4px;
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) ::-webkit-scrollbar-thumb:hover {
+  background: #52525b;
+}
+
+/* Mobile menu toggle */
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-mobile-menu-toggle {
+  background: #18181b;
+  border-color: #3f3f46;
+  color: #d4d4d8;
+}
+
+/* Heatmap */
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-heatmap-bar-track {
+  background: #27272a;
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-heatmap-icon.product  { background: #2e1065; }
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-heatmap-icon.page     { background: #1e3a5f; }
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-heatmap-icon.category { background: #451a03; }
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-heatmap-icon.cart     { background: #4a1d3a; }
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-heatmap-icon.account  { background: #064e3b; }
+
+/* Satisfaction stars */
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-star.empty {
+  color: #3f3f46 !important;
+}
+
+/* Rating bars */
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-rating-bar-track {
+  background: #27272a;
+}
+
+/* Checkboxes */
+:is(.ecomai-dark, body.ecomai-admin-dark) input[type="checkbox"] {
+  accent-color: var(--ecomai-primary);
+}
+
+/* Pagination */
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-pagination a,
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-pagination span {
+  background: #1f1f23;
+  border-color: #3f3f46;
+  color: #d4d4d8;
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-pagination .current {
+  background: var(--ecomai-primary);
+  border-color: var(--ecomai-primary);
+  color: #fff;
+}
+
+/* Empty rows */
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-empty-row {
+  color: #71717a;
+}
+
+/* Accordion / knowledge base */
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-accordion-header {
+  background: #1f1f23;
+  border-color: #27272a;
+  color: #d4d4d8;
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-accordion-body {
+  background: #18181b;
+  border-color: #27272a;
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-card--collapsible > .ecomai-card-header:hover {
+  background: #27272a;
+}
+
+/* Toolbar */
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-table-toolbar {
+  border-bottom-color: #27272a;
+}
+
+/* Revenue Impact — dark mode */
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-rev-card {
+  background: #18181b;
+  border-color: #27272a;
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-rev-card-label {
+  color: #a1a1aa;
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-rev-card-value {
+  color: #fafafa;
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-rev-card-value.revenue {
+  color: #34d399;
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-rev-card-sub {
+  color: #71717a;
+}
+
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-rev-split-item {
+  background: #1f1f23;
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-rev-split-label {
+  color: #a1a1aa;
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-rev-split-sub {
+  color: #71717a;
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-rev-top-products li {
+  border-bottom-color: #27272a;
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-rev-prod-name {
+  color: #d4d4d8;
+}
+
+/* Canned Responses — dark mode for WordPress-native classes */
+:is(.ecomai-dark, body.ecomai-admin-dark) .wp-list-table.widefat {
+  background: #18181b;
+  border-color: #27272a;
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .wp-list-table.widefat thead th,
+:is(.ecomai-dark, body.ecomai-admin-dark) .wp-list-table.widefat thead td {
+  background: #1f1f23;
+  color: #a1a1aa;
+  border-bottom-color: #27272a;
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .wp-list-table.widefat tbody td {
+  color: #d4d4d8;
+  border-bottom-color: #27272a;
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .wp-list-table.widefat.striped > tbody > :nth-child(odd) {
+  background: #18181b;
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .wp-list-table.widefat.striped > tbody > :nth-child(even) {
+  background: #1f1f23;
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .wp-list-table.widefat tbody tr:hover td {
+  background: #27272a;
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .wp-list-table.widefat tfoot th,
+:is(.ecomai-dark, body.ecomai-admin-dark) .wp-list-table.widefat tfoot td {
+  background: #1f1f23;
+  color: #a1a1aa;
+  border-top-color: #27272a;
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-canned-title {
+  color: #fafafa;
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-canned-content {
+  color: #a1a1aa;
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-canned-category {
+  color: #d4d4d8;
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-canned-usage {
+  color: #d4d4d8;
+}
+
+/* WordPress native buttons — dark mode within plugin */
+:is(.ecomai-dark, body.ecomai-admin-dark) .button {
+  background: #1f1f23;
+  border-color: #3f3f46;
+  color: #d4d4d8;
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .button:hover,
+:is(.ecomai-dark, body.ecomai-admin-dark) .button:focus {
+  background: #27272a;
+  border-color: #52525b;
+  color: #fafafa;
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .button.button-primary {
+  background: var(--ecomai-primary);
+  border-color: var(--ecomai-primary);
+  color: #fff;
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .button.button-primary:hover,
+:is(.ecomai-dark, body.ecomai-admin-dark) .button.button-primary:focus {
+  background: var(--ecomai-primary-dark);
+  border-color: var(--ecomai-primary-dark);
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .button-link-delete {
+  color: #f87171;
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .button-link-delete:hover {
+  color: #ef4444;
+}
+
+/* WordPress native selects (postform) — dark mode within plugin */
+:is(.ecomai-dark, body.ecomai-admin-dark) .postform,
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-admin-content select.postform {
+  background: #1f1f23;
+  border-color: #3f3f46;
+  color: #d4d4d8;
+}
+
+/* Status badges in canned responses */
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-status-badge.active {
+  background: #064e3b;
+  color: #6ee7b7;
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-status-badge.inactive {
+  background: #27272a;
+  color: #a1a1aa;
+}
+
+/* Canned responses toolbar */
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-canned-panel {
+  border-left-color: #27272a;
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-canned-header {
+  border-bottom-color: #27272a;
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-canned-item {
+  background: #1f1f23;
+  border-color: #27272a;
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-canned-item:hover {
+  border-color: var(--ecomai-primary);
+  background: #27272a;
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-canned-search {
+  background: #1f1f23;
+  border-color: #3f3f46;
+  color: #e4e4e7;
+}
+
+
+/* =========================================================
+   Global Confirmation Modal
+========================================================= */
+.ecomai-confirm-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(4px);
+  align-items: center;
+  justify-content: center;
+  animation: ecomai-fade-in 0.15s ease;
+}
+@keyframes ecomai-fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+.ecomai-confirm-box {
+  background: #fff;
+  border-radius: 16px;
+  padding: 28px 32px;
+  max-width: 420px;
+  width: 90%;
+  text-align: center;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+  animation: ecomai-slide-up 0.2s ease;
+}
+@keyframes ecomai-slide-up {
+  from { transform: translateY(20px); opacity: 0; }
+  to   { transform: translateY(0); opacity: 1; }
+}
+.ecomai-confirm-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 16px;
+}
+.ecomai-confirm-title {
+  font-size: 17px;
+  font-weight: 700;
+  color: #1f2937;
+  margin: 0 0 8px;
+}
+.ecomai-confirm-message {
+  font-size: 13px;
+  color: #6b7280;
+  line-height: 1.5;
+  margin: 0 0 24px;
+}
+.ecomai-confirm-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+.ecomai-confirm-actions .ecomai-btn {
+  min-width: 100px;
+  padding: 9px 20px;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-confirm-box {
+  background: #1f2937;
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-confirm-title {
+  color: #f3f4f6;
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-confirm-message {
+  color: #9ca3af;
+}
+
+/* ============================================================
+   Conversations Table — Responsive Fixes
+   ============================================================
+   Fix 1 (medium viewports 768–1400px): Header labels overlap
+   when table-layout:fixed compresses columns below the text
+   width. Force truncation via overflow+ellipsis and nowrap.
+
+   Fix 2 (mobile ≤600px): Actions column cut off the right edge
+   because table width exceeds viewport. Switch to horizontal
+   scroll on the card body so all columns stay accessible.
+   ============================================================ */
+
+/* Truncate overlong header text instead of letting it spill
+   into neighboring columns. Works at all viewports but is the
+   primary fix for 768–1400px overlap. */
+.ecomai-table-conversations thead th {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Same for body cells — prevents row content from bleeding
+   across column boundaries on narrow viewports. */
+.ecomai-table-conversations tbody td {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Mobile (≤600px): the conversations table no longer scrolls sideways;
+   it folds into two-line cards (see admin/assets/views/conversations.css). */
+@media (max-width: 600px) {
+  /* Fallback for other tables: still scrollable inside their card. */
+  .ecomai-card-body {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+/* ============================================================
+   DARK MODE — Section-specific overrides
+   ============================================================
+   Palette (matches existing .ecomai-dark rules above):
+     Surfaces : #18181b (card), #1f1f23 (tile), #27272a (hover)
+     Borders  : #27272a, #3f3f46
+     Text     : #fafafa / #f4f4f5 (headings), #d4d4d8 (body),
+                #a1a1aa (secondary), #71717a (muted)
+     Accents  : #34d399 green, #fbbf24 yellow, #f87171 red,
+                #a78bfa purple
+   ============================================================ */
+
+/* ---- Conversations page — Overview summary + tiles ---- */
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-conv-summary {
+  background: linear-gradient(135deg, #18181b 0%, #1f1f23 100%);
+  border-color: #27272a;
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-conv-summary-label {
+  color: #d4d4d8;
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-conv-tile {
+  background: #18181b;
+  border-color: #27272a;
+  border-left-color: #52525b;
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-conv-tile:hover {
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-conv-tile-value {
+  color: #fafafa;
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-conv-tile-label {
+  color: #a1a1aa;
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-conv-tile--alert {
+  background: rgba(239, 68, 68, 0.08);
+  border-left-color: #ef4444;
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-conv-tile--alert .ecomai-conv-tile-value {
+  color: #fca5a5;
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-conv-tile--active {
+  background: rgba(16, 185, 129, 0.08);
+  border-left-color: #10b981;
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-conv-tile--active .ecomai-conv-tile-value {
+  color: #6ee7b7;
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-conv-tile--warn {
+  background: rgba(245, 158, 11, 0.08);
+  border-left-color: #f59e0b;
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-conv-tile--warn .ecomai-conv-tile-value {
+  color: #fcd34d;
+}
+
+
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-form-row label,
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-form-group label {
+  color: #e4e4e7;
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-form-row input,
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-form-input {
+  background: #1f1f23;
+  border-color: #3f3f46;
+  color: #fafafa;
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-form-row input:focus,
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-form-input:focus {
+  border-color: var(--ecomai-primary);
+  background: #27272a;
+}
+
+/* ---- Knowledge Base page — KB Health card ---- */
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-kb-health-card {
+  background: #18181b;
+  border-color: #27272a;
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-kb-gauge-track {
+  stroke: #3f3f46;
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-kb-gauge text {
+  fill: #fafafa;
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-kb-score-label strong {
+  color: #fafafa;
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-kb-score-label span {
+  color: #a1a1aa;
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-kb-source-chip {
+  background: #1f1f23;
+  border-color: #27272a;
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-kb-source-chip:hover {
+  border-color: var(--ecomai-primary, #6366f1);
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-kb-chip-count {
+  color: #fafafa;
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-kb-chip-label {
+  color: #a1a1aa;
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-kb-health-footer {
+  border-top-color: #27272a;
+  color: #a1a1aa;
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-kb-health-footer strong {
+  color: #fafafa;
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-kb-gap-row {
+  border-bottom-color: #27272a;
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-kb-gap-row:hover {
+  background: #27272a;
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-kb-gap-question {
+  color: #e4e4e7;
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-kb-gaps-empty {
+  color: #a1a1aa;
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-kb-gap-signal--escalated {
+  background: rgba(239, 68, 68, 0.18);
+  color: #fca5a5;
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-kb-gap-signal--low {
+  background: rgba(245, 158, 11, 0.18);
+  color: #fcd34d;
+}
+
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-help {
+  color: #a1a1aa;
+}
+
+
+/* Anomaly banner (Traffic spike, etc.) — gradient + border-left severity */
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-anomaly-item {
+  background: #18181b;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-anomaly-item.ecomai-anomaly-danger {
+  background: linear-gradient(90deg, rgba(239, 68, 68, 0.18), #18181b 60%);
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-anomaly-item.ecomai-anomaly-warning {
+  background: linear-gradient(90deg, rgba(245, 158, 11, 0.18), #18181b 60%);
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-anomaly-item.ecomai-anomaly-info {
+  background: linear-gradient(90deg, rgba(99, 102, 241, 0.22), #18181b 60%);
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-anomaly-item.ecomai-anomaly-success {
+  background: linear-gradient(90deg, rgba(16, 185, 129, 0.18), #18181b 60%);
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-anomaly-title {
+  color: #fafafa;
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-anomaly-text {
+  color: #d4d4d8;
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-anomaly-dismiss {
+  color: #71717a;
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-anomaly-dismiss:hover {
+  background: #27272a;
+  color: #e4e4e7;
+}
+
+/* Actionables bar (low ratings to review, etc.) */
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-action-tile {
+  background: #18181b;
+  border-color: #27272a;
+  color: #fafafa;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-action-tile:hover {
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+  color: #fafafa;
+  border-color: #3f3f46;
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-action-tile-count {
+  color: #fafafa;
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-action-tile-label {
+  color: #a1a1aa;
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-action-tile-cta {
+  color: #a78bfa;
+}
+
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-text-muted {
+  color: #71717a !important;
+}
+
+/* ==========================================================================
+   Focus mode and side navigation
+   — Focus mode is an option each user switches on for the plugin's own
+     screens; it shows them without the WordPress menu and toolbar.
+   ========================================================================== */
+
+/* Hide the WP sidebar flyout/submenu for the AI Assistant menu entry on
+   every admin page so it stays a single menu item. $submenu is not
+   modified server-side (that breaks WP's permission resolution), so the
+   flyout is hidden here instead. Sub-pages stay reachable through the
+   plugin's own side navigation. */
+#adminmenu #toplevel_page_ecomai-dashboard .wp-submenu {
+  display: none !important;
+}
+#adminmenu #toplevel_page_ecomai-dashboard.wp-has-submenu > a::after,
+#adminmenu #toplevel_page_ecomai-dashboard .wp-menu-arrow {
+  display: none !important;
+}
+/* Keep the hover highlight consistent now that the flyout is gone. */
+#adminmenu #toplevel_page_ecomai-dashboard:hover > a,
+#adminmenu #toplevel_page_ecomai-dashboard.wp-has-current-submenu > a {
+  padding-right: 12px;
+}
+
+/* Hide WordPress admin chrome on plugin pages. The `ecomai-fullscreen` class
+   is added to <body> via the admin_body_class filter. */
+body.ecomai-fullscreen #adminmenumain,
+body.ecomai-fullscreen #adminmenuback,
+body.ecomai-fullscreen #adminmenuwrap {
+  display: none !important;
+}
+body.ecomai-fullscreen #wpcontent,
+body.ecomai-fullscreen #wpbody-content {
+  margin-left: 0 !important;
+  padding-left: 0 !important;
+}
+body.ecomai-fullscreen #wpbody-content {
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+}
+body.ecomai-fullscreen #wpbody {
+  padding-top: 0 !important;
+}
+body.ecomai-fullscreen #wpwrap {
+  min-height: 100vh;
+}
+body.ecomai-fullscreen #wpadminbar {
+  display: none !important;
+}
+body.ecomai-fullscreen #wpfooter {
+  display: none !important;
+}
+html.wp-toolbar body.ecomai-fullscreen,
+body.ecomai-fullscreen {
+  padding-top: 0 !important;
+}
+html.wp-toolbar:has(body.ecomai-fullscreen) {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+/* Fallback for browsers without :has() */
+body.ecomai-fullscreen.admin-bar {
+  margin-top: 0 !important;
+}
+body.ecomai-fullscreen .ecomai-admin-wrapper {
+  margin-left: 0;
+  min-height: 100vh;
+}
+/* The sidebar has `top: 32px` to clear the admin bar by default — but the
+   bar is hidden in fullscreen mode so reset to 0. */
+body.ecomai-fullscreen .ecomai-admin-sidebar {
+  top: 0;
+  height: 100vh;
+}
+body.ecomai-native-admin .ecomai-admin-wrapper {
+  min-height: calc(100vh - 32px);
+}
+body.ecomai-native-admin .ecomai-admin-sidebar {
+  top: 32px;
+  height: calc(100vh - 32px);
+}
+/* Kill stray h1.wp-heading-inline that some views inject. */
+body.ecomai-fullscreen .update-nag,
+body.ecomai-fullscreen .notice,
+body.ecomai-fullscreen .notice-info,
+body.ecomai-fullscreen .notice-warning,
+body.ecomai-fullscreen .notice-success,
+body.ecomai-fullscreen .notice-error,
+body.ecomai-fullscreen #screen-meta,
+body.ecomai-fullscreen #screen-meta-links {
+  display: none !important;
+}
+
+/* --- Sidebar section headers ---------------------------------------------- */
+.ecomai-nav-section-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 14px 14px 6px;
+  margin-top: 4px;
+  color: var(--ecomai-gray-500);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  user-select: none;
+}
+.ecomai-nav-section-header:first-child {
+  margin-top: 0;
+  padding-top: 10px;
+}
+.ecomai-nav-section-icon {
+  font-size: 13px;
+  line-height: 1;
+  opacity: 0.85;
+}
+.ecomai-nav-section-label {
+  flex: 1;
+  white-space: nowrap;
+}
+.ecomai-nav-section-items {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 0 4px 4px;
+}
+
+/* v2.6.61: responsive overrides for the section header + section-items
+ * wrappers MUST live AFTER the base rules above. Same-specificity rules
+ * later in the file win the cascade — the ≤768px media query block much
+ * earlier in this file (line ~3503) was being silently stomped by the
+ * base rules above. Two states to handle:
+ *   1. ≤768px (no drawer, sidebar collapses to a horizontal icon-only
+ *      strip across the top): hide section headers entirely, flatten
+ *      section-items via `display: contents` so each nav item becomes
+ *      a direct child of `.ecomai-admin-nav`'s row-wrap context.
+ *   2. ≤600px (slide-in drawer mode, sidebar.active): restore section
+ *      headers and the column-direction items wrapper because the
+ *      drawer is a full vertical sidebar where labels and grouping
+ *      make sense again.
+ * `!important` is consistent with the rest of the drawer rules in this
+ * file, which all use `!important` to win against the ≤768px collapse. */
+@media (max-width: 768px) {
+  .ecomai-nav-section-header {
+    display: none !important;
+  }
+  .ecomai-nav-section-items {
+    display: contents !important;
+  }
+}
+@media (max-width: 600px) {
+  .ecomai-admin-sidebar.active .ecomai-nav-section-header {
+    display: flex !important;
+  }
+  .ecomai-admin-sidebar.active .ecomai-nav-section-items {
+    display: flex !important;
+    flex-direction: column !important;
+  }
+}
+
+
+/* --- Dark mode overrides -------------------------------------------------- */
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-nav-section-header {
+  color: #71717a;
+}
+
+/* v2.7.0 — Auto-save status indicator. Used on the Design page
+   (#ecomai-autosave-status). Three states: saving (neutral gray),
+   saved (green confirmation), failed (red, clickable to retry). The idle
+   state hides the indicator entirely via inline `display:none`. */
+.ecomai-autosave-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 0 10px;
+  height: 32px;
+  border-radius: 6px;
+  transition: background 0.15s, color 0.15s, opacity 0.15s;
+}
+.ecomai-autosave-status--saving {
+  color: var(--ecomai-gray-500, #6b7280);
+  background: var(--ecomai-gray-100, #f3f4f6);
+}
+.ecomai-autosave-status--saved {
+  color: #047857;
+  background: #d1fae5;
+}
+.ecomai-autosave-status--failed {
+  color: #b91c1c;
+  background: #fee2e2;
+  cursor: pointer;
+}
+.ecomai-autosave-status--failed:hover {
+  background: #fecaca;
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-autosave-status--saving {
+  color: #cbd5e1;
+  background: #334155;
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-autosave-status--saved {
+  color: #6ee7b7;
+  background: #064e3b;
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-autosave-status--failed {
+  color: #fecaca;
+  background: #7f1d1d;
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-autosave-status--failed:hover {
+  background: #991b1b;
+}
+
+
+/* --- Layout links under the sidebar logo (Focus mode on/off, Back to WordPress) --- */
+.ecomai-shell-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 0 12px 8px;
+}
+.ecomai-shell-link {
+  display: block;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ecomai-gray-600);
+  text-decoration: none;
+}
+.ecomai-shell-link:hover,
+.ecomai-shell-link:focus-visible {
+  background: var(--ecomai-gray-100);
+  color: var(--ecomai-primary);
+  outline: none;
+}
+.ecomai-shell-link--back {
+  color: var(--ecomai-primary);
+}
+
+/* ==========================================================================
+   No sideways scrolling (2.9.2)
+   ==========================================================================
+   No plugin screen may scroll horizontally, at any window width, with the
+   WordPress menu expanded, folded or hidden (Focus mode). The content
+   column is a size container, so the rules below react to the room the
+   plugin really has, not to the window width.
+   - Long words, URLs and e-mails wrap.
+   - Media and form fields never get wider than their box.
+   - Tables: see initFittingTables() in admin.js (wrap, then labelled
+     cards); the conversations table has its own column hiding.
+   - Grids, tab bars and button rows wrap or stack. */
+.ecomai-admin-content {
+  container: ecomai-content / inline-size;
+  overflow-wrap: break-word;
+}
+.ecomai-admin-content :is(img, video, canvas, iframe, svg:not([width])) { max-width: 100%; }
+.ecomai-admin-content :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea) { max-width: 100%; }
+.ecomai-admin-content :is(.ecomai-card, .ecomai-card-body, .ecomai-card-header) { min-width: 0; }
+.ecomai-admin-content pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+.ecomai-nav-item { box-sizing: border-box; }
+
+/* Tables that would be wider than their box (class set by admin.js). */
+.ecomai-admin-content table.ecomai-table-fit--wrap :is(th, td) {
+  white-space: normal !important;
+  overflow-wrap: break-word;
+  min-width: 0 !important;
+}
+.ecomai-admin-content table.ecomai-table-fit--wrap td :is(div, span):not(.ecomai-badge) { flex-wrap: wrap; }
+.ecomai-admin-content table.ecomai-table-fit--stacked,
+.ecomai-admin-content table.ecomai-table-fit--stacked :is(tbody, tfoot, tr, td) {
+  display: block;
+  width: auto !important;
+  max-width: 100%;
+  min-width: 0 !important;
+  box-sizing: border-box;
+}
+.ecomai-admin-content table.ecomai-table-fit--stacked { width: 100% !important; table-layout: auto; }
+.ecomai-admin-content table.ecomai-table-fit--stacked thead {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.ecomai-admin-content table.ecomai-table-fit--stacked tr {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--ecomai-gray-200);
+}
+.ecomai-admin-content table.ecomai-table-fit--stacked tr:last-child { border-bottom: 0; }
+.ecomai-admin-content table.ecomai-table-fit--stacked tr[style*="display: none"],
+.ecomai-admin-content table.ecomai-table-fit--stacked tr[style*="display:none"],
+.ecomai-admin-content table.ecomai-table-fit--stacked tr[hidden] { display: none; }
+.ecomai-admin-content table.ecomai-table-fit--stacked td {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 4px 12px;
+  padding: 5px 0 !important;
+  border: 0 !important;
+  text-align: left !important;
+  background: transparent;
+}
+.ecomai-admin-content table.ecomai-table-fit--stacked td[style*="display: none"],
+.ecomai-admin-content table.ecomai-table-fit--stacked td[style*="display:none"] { display: none; }
+.ecomai-admin-content table.ecomai-table-fit--stacked td:empty { display: none; }
+.ecomai-admin-content table.ecomai-table-fit--stacked td[data-label]::before {
+  content: attr(data-label);
+  flex: 0 0 min(40%, 160px);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .03em;
+  text-transform: uppercase;
+  color: var(--ecomai-gray-500);
+}
+.ecomai-admin-content table.ecomai-table-fit--stacked td > * { max-width: 100%; min-width: 0; overflow-wrap: anywhere; }
+
+/* AI provider cards: as many columns as fit. */
+.ecomai-admin-content .ecomai-provider-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); }
+.ecomai-admin-content .ecomai-provider-card { min-width: 0; }
+
+/* Design screen: the live preview goes under the settings when there is
+   no room for both side by side. */
+.ecomai-admin-content .ecomai-design-layout { grid-template-columns: minmax(0, 1fr) 400px; }
+@container ecomai-content (max-width: 1020px) {
+  .ecomai-admin-content .ecomai-design-layout { grid-template-columns: minmax(0, 1fr); }
+  .ecomai-admin-content .ecomai-design-preview-panel { max-width: 420px; width: 100%; }
+}
+
+/* Dashboard knowledge tiles: as many per row as fit. */
+.ecomai-admin-content .ecomai-kb-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr)); }
+
+/* Narrow content column (phones, small windows, WordPress menu open). */
+@container ecomai-content (max-width: 600px) {
+  .ecomai-admin-content .ecomai-btn { white-space: normal; text-align: center; max-width: 100%; }
+}
+
+.ecomai-admin-content .ecomai-btn { max-width: 100%; box-sizing: border-box; }
+.ecomai-admin-content .ecomai-card-header { flex-wrap: wrap; row-gap: 8px; }
+.ecomai-admin-content .ecomai-form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.ecomai-admin-content .ecomai-position-cards { flex-wrap: wrap; }
+.ecomai-admin-content .ecomai-position-card { min-width: 0; flex: 1 1 96px; }
+@container ecomai-content (max-width: 700px) {
+  .ecomai-admin-content .ecomai-form-grid.ecomai-form-grid-3,
+  .ecomai-admin-content .ecomai-form-grid-5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@container ecomai-content (max-width: 560px) {
+  .ecomai-admin-content :is(.ecomai-form-grid, .ecomai-form-grid.ecomai-form-grid-3, .ecomai-form-grid-5) { grid-template-columns: minmax(0, 1fr); }
+}
+.ecomai-admin-content .ecomai-color-picker-wrap { flex-wrap: wrap; }
+.ecomai-admin-content .ecomai-api-health-card .ecomai-health-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
+.ecomai-admin-content .ecomai-health-balance-breakdown { grid-template-columns: repeat(auto-fit, minmax(min(100%, 110px), 1fr)); }
+
+/* --- Side menu as a rail (2.10) ---------------------------------------------
+   On screens with a pointer the plugin's menu folds to a strip of icons, so the
+   page keeps the width for its figures and tables. It opens over the page (the
+   page does not move) when the pointer rests on it or the keyboard enters it,
+   and folds again when they leave. The pin beside the title keeps it open; the
+   choice is remembered in this browser (.ecomai-rail is absent when pinned). */
+.ecomai-rail-pin {
+  margin-left: auto;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: none;
+  color: var(--ecomai-gray-400);
+  cursor: pointer;
+  transition: color .15s, border-color .15s, background .15s, transform .2s cubic-bezier(.2, .8, .2, 1);
+}
+.ecomai-rail-pin svg { transform: rotate(45deg); transition: transform .25s cubic-bezier(.2, .8, .2, 1); }
+.ecomai-rail-pin:hover, .ecomai-rail-pin:focus-visible { color: var(--ecomai-primary); border-color: var(--ecomai-gray-200); outline: none; }
+.ecomai-rail-pin[aria-pressed="true"] { color: var(--ecomai-primary); background: var(--ecomai-primary-light); }
+.ecomai-rail-pin[aria-pressed="true"] svg { transform: rotate(0deg); }
+@media (max-width: 782px), (hover: none) { .ecomai-rail-pin { display: none; } }
+
+@media (min-width: 783px) and (hover: hover) {
+  .ecomai-admin-wrapper.ecomai-rail .ecomai-admin-sidebar {
+    --ecomai-rail-w: 62px;
+    width: var(--ecomai-rail-w);
+    min-width: var(--ecomai-rail-w);
+    margin-right: 0;
+    overflow-x: hidden;
+    z-index: 90;
+    /* a short wait before opening, so crossing the strip on the way to the page does not open it */
+    transition: width .26s cubic-bezier(.2, .8, .2, 1) .12s, min-width .26s cubic-bezier(.2, .8, .2, 1) .12s, margin-right .26s cubic-bezier(.2, .8, .2, 1) .12s, box-shadow .26s ease .12s;
+  }
+  .ecomai-admin-wrapper.ecomai-rail .ecomai-admin-sidebar:is(:hover, :focus-within) {
+    width: var(--ecomai-sidebar-w);
+    min-width: var(--ecomai-sidebar-w);
+    /* the extra width lies over the page instead of pushing it */
+    margin-right: calc(var(--ecomai-rail-w) - var(--ecomai-sidebar-w));
+    box-shadow: 14px 0 36px -20px rgba(15, 16, 36, .4);
+  }
+  /* nothing wraps or moves while the width changes: text is only faded */
+  .ecomai-admin-wrapper.ecomai-rail .ecomai-admin-sidebar :is(.ecomai-nav-item, .ecomai-admin-logo, .ecomai-nav-section-header, .ecomai-shell-controls, .ecomai-admin-dm-row, .ecomai-admin-sidebar-footer) { white-space: nowrap; flex-wrap: nowrap; }
+  .ecomai-admin-wrapper.ecomai-rail .ecomai-admin-sidebar :is(.ecomai-admin-logo > span, .ecomai-rail-pin, .ecomai-nav-item > span, .ecomai-nav-section-header, .ecomai-shell-controls, .ecomai-admin-dm-row, .ecomai-admin-sidebar-footer) { transition: opacity .18s ease .14s; }
+  .ecomai-admin-wrapper.ecomai-rail .ecomai-admin-sidebar:not(:hover):not(:focus-within) :is(.ecomai-admin-logo > span, .ecomai-rail-pin, .ecomai-nav-item > span, .ecomai-nav-section-header, .ecomai-shell-controls, .ecomai-admin-dm-row, .ecomai-admin-sidebar-footer) { opacity: 0; pointer-events: none; transition-delay: 0s; }
+  .ecomai-admin-wrapper.ecomai-rail .ecomai-admin-sidebar:not(:hover):not(:focus-within) { overflow-y: hidden; }
+  .ecomai-admin-wrapper.ecomai-rail .ecomai-admin-logo { padding-left: 15px; }
+  .ecomai-admin-wrapper.ecomai-rail .ecomai-admin-nav { padding-left: 9px; padding-right: 9px; }
+  .ecomai-admin-wrapper.ecomai-rail .ecomai-nav-item { padding-left: 13px; }
+  .ecomai-admin-wrapper.ecomai-rail .ecomai-nav-item svg { width: 18px; height: 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ecomai-admin-wrapper.ecomai-rail .ecomai-admin-sidebar, .ecomai-admin-wrapper.ecomai-rail .ecomai-admin-sidebar * { transition-duration: .001s !important; transition-delay: 0s !important; }
+}

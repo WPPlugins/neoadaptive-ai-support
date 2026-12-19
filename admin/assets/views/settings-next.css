@@ -1,0 +1,107 @@
+/* Settings screens (AI Provider, Behavior, Design), 2.10 layout.
+ *
+ * One file for these settings screens, which share the same building blocks. Same language as the
+ * other redesigned screens: quiet outlined cards and tiles, plain labels, one accent, colour only for
+ * state. Every rule starts from the wrapper's id so it wins over each screen's own styles, in light
+ * and in dark mode. The widget preview on the Design screen is left exactly as it is: it shows what
+ * customers see.
+ * Motion uses transform and opacity only, and stops under prefers-reduced-motion.
+ */
+#ecomai-st {
+	--st-ease: cubic-bezier(.2, .8, .2, 1);
+	--st-radius: 16px;
+	--st-shadow: 0 1px 2px rgba(15, 16, 36, .05), 0 10px 26px -14px rgba(15, 16, 36, .16);
+	--st-ok: #17a673;
+	--st-wait: #f2a31b;
+	--st-bad: #e5484d;
+	font-variant-numeric: tabular-nums;
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) #ecomai-st {
+	--st-shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 12px 30px -14px rgba(0, 0, 0, .6);
+	--st-ok: #34d399;
+}
+
+
+/* ---------- header ---------- */
+#ecomai-st > .ecomai-view-header { margin-bottom: 12px; align-items: center; }
+#ecomai-st > .ecomai-view-header h1 { font-size: 22px; font-weight: 600; letter-spacing: -.02em; margin: 0; }
+#ecomai-st > .ecomai-view-header .ecomai-subtitle { margin: 3px 0 0; font-size: 13px; color: var(--ecomai-text-secondary); }
+#ecomai-st > .ecomai-view-header .ecomai-btn { border-radius: 10px; padding: 8px 14px; font-size: 13px; font-weight: 500; transition: transform .15s var(--st-ease); }
+#ecomai-st > .ecomai-view-header .ecomai-btn:active { transform: scale(.97); }
+
+/* ---------- cards ---------- */
+#ecomai-st .ecomai-card { border: 1px solid var(--ecomai-border-default); border-radius: var(--st-radius); background: var(--ecomai-surface-elevated); box-shadow: var(--st-shadow); min-width: 0; }
+#ecomai-st .ecomai-card.ecomai-mb-24 { margin-bottom: 14px; }
+#ecomai-st .ecomai-card.ecomai-mb-16 { margin-bottom: 12px; }
+#ecomai-st .ecomai-card > .ecomai-card-header { padding: 12px 16px; border-bottom: 1px solid var(--ecomai-border-default); background: none; min-height: 0; gap: 8px 12px; flex-wrap: wrap; align-items: center; border-radius: var(--st-radius) var(--st-radius) 0 0; }
+#ecomai-st .ecomai-card > .ecomai-card-header h2, #ecomai-st .ecomai-card > .ecomai-card-header h3 { margin: 0; font-size: 14px; font-weight: 600; letter-spacing: -.005em; line-height: 1.35; color: var(--ecomai-text-primary); }
+#ecomai-st .ecomai-card.ecomai-collapsed > .ecomai-card-header, #ecomai-st .ecomai-card--collapsible.ecomai-collapsed > .ecomai-card-header { border-bottom: 0; border-radius: var(--st-radius); }
+#ecomai-st .ecomai-card--collapsible > .ecomai-card-header { cursor: pointer; transition: background .15s; }
+#ecomai-st .ecomai-card--collapsible > .ecomai-card-header:hover { background: color-mix(in srgb, var(--ecomai-primary) 4%, transparent); }
+#ecomai-st .ecomai-collapse-chevron, #ecomai-st .ecomai-accordion-chevron { color: var(--ecomai-text-secondary); transition: transform .3s var(--st-ease); }
+#ecomai-st .ecomai-card > .ecomai-card-body { padding: 14px 16px 16px; }
+#ecomai-st .ecomai-card-hint { font-size: 12.5px; color: var(--ecomai-text-secondary); }
+#ecomai-st .ecomai-kb-icon, #ecomai-st .ecomai-card-header h2 > span[style*="border-radius"] { border-radius: 8px !important; }
+
+/* ---------- forms ---------- */
+#ecomai-st .ecomai-label { font-size: 12.5px; font-weight: 500; color: var(--ecomai-text-primary); }
+#ecomai-st .ecomai-help, #ecomai-st .ecomai-help-inline { font-size: 12.5px; line-height: 1.45; color: var(--ecomai-text-secondary); }
+#ecomai-st .ecomai-input, #ecomai-st .ecomai-select, #ecomai-st textarea.ecomai-input { border-radius: 10px; font-size: 13px; transition: border-color .15s, box-shadow .15s; }
+#ecomai-st .ecomai-input:focus, #ecomai-st .ecomai-select:focus { border-color: var(--ecomai-primary); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ecomai-primary) 18%, transparent); outline: none; }
+#ecomai-st .ecomai-btn { border-radius: 10px; }
+#ecomai-st .ecomai-btn.ecomai-btn-xs, #ecomai-st .ecomai-btn.ecomai-btn-icon { border-radius: 8px; }
+#ecomai-st .ecomai-badge { border-radius: 999px; font-weight: 500; }
+#ecomai-st .ecomai-radio-pill { border-radius: 999px; transition: border-color .2s, background .2s; }
+#ecomai-st .ecomai-temp-preset { border-radius: 10px; }
+/* switches: one line per setting, the word carries the state */
+#ecomai-st .ecomai-toggle-list > .ecomai-toggle-item { padding: 11px 0; border-radius: 0; background: none; border: 0; }
+#ecomai-st .ecomai-toggle-list > .ecomai-toggle-item + .ecomai-toggle-item { border-top: 1px solid var(--ecomai-border-default); }
+#ecomai-st .ecomai-toggle-item { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+#ecomai-st .ecomai-toggle-item > .ecomai-toggle-info { flex: 1 1 0; min-width: 0; }
+#ecomai-st .ecomai-toggle-item > :not(.ecomai-toggle-info) { flex: none; }
+#ecomai-st .ecomai-toggle-info strong { font-size: 13.5px; font-weight: 600; }
+#ecomai-st .ecomai-toggle-info small { font-size: 12.5px; color: var(--ecomai-text-secondary); }
+#ecomai-st span[style*="font-size:16px"]:first-child{ display: none; }
+#ecomai-st [class*="-status-text"] { min-width: 0 !important; font-size: 12.5px !important; }
+
+/* ---------- tables ---------- */
+#ecomai-st .ecomai-table th { background: none; text-transform: none; letter-spacing: 0; font-size: 12px; font-weight: 500; color: var(--ecomai-text-secondary); }
+#ecomai-st .ecomai-table td { font-size: 13px; vertical-align: middle; }
+#ecomai-st .ecomai-table tbody tr { transition: background .15s; }
+#ecomai-st .ecomai-table tbody tr:hover { background: color-mix(in srgb, var(--ecomai-primary) 5%, transparent); }
+
+/* ---------- AI Provider ---------- */
+/* health: three outlined panels with plain labels */
+#ecomai-st .ecomai-health-slot { border: 1px solid var(--ecomai-border-default); border-radius: 12px; background: none; box-shadow: none; }
+#ecomai-st .ecomai-health-slot-label { font-size: 12px; font-weight: 500; text-transform: none; letter-spacing: 0; color: var(--ecomai-text-secondary); }
+#ecomai-st .ecomai-health-hint { border-radius: 10px; font-size: 12px; }
+/* a provider: logo, then name and models; the "Get API key" link sits under the text, so the name is no
+   longer squeezed into a column a few letters wide */
+#ecomai-st .ecomai-provider-grid { gap: 8px; }
+#ecomai-st .ecomai-provider-card { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "icon info check" "icon link check"; align-items: center; gap: 4px 12px; padding: 12px; border: 1px solid var(--ecomai-border-default); border-radius: 12px; background: none; box-shadow: none; min-width: 0; cursor: pointer; transition: border-color .2s, transform .25s var(--st-ease), background .2s; }
+#ecomai-st .ecomai-provider-card:hover { border-color: var(--ecomai-primary); transform: translateY(-1px); }
+#ecomai-st .ecomai-provider-card.selected { border-color: var(--ecomai-primary); background: color-mix(in srgb, var(--ecomai-primary) 7%, transparent); box-shadow: inset 0 0 0 1px var(--ecomai-primary); }
+#ecomai-st .ecomai-provider-card:focus-within { outline: 2px solid var(--ecomai-primary); outline-offset: 2px; }
+#ecomai-st .ecomai-provider-icon { grid-area: icon; align-self: start; margin: 2px 0 0; }
+#ecomai-st .ecomai-provider-info { grid-area: info; min-width: 0; }
+#ecomai-st .ecomai-provider-info strong { display: block; font-size: 13.5px; font-weight: 600; color: var(--ecomai-text-primary); }
+#ecomai-st .ecomai-provider-info span { display: block; font-size: 12px; line-height: 1.4; color: var(--ecomai-text-secondary); }
+#ecomai-st .ecomai-provider-card-link { grid-area: link; justify-self: start; border-radius: 999px; font-size: 11.5px; font-weight: 500; padding: 2px 9px; white-space: nowrap; }
+#ecomai-st .ecomai-provider-check { grid-area: check; align-self: start; position: static; }
+#ecomai-st .ecomai-accordion-header { border-radius: 12px; }
+
+/* ---------- Behavior ---------- */
+#ecomai-st .ecomai-feature-group { border-radius: 12px; }
+#ecomai-st .ecomai-feature-group-title { font-size: 13px; font-weight: 600; text-transform: none; letter-spacing: 0; }
+/* ---------- Design ---------- */
+#ecomai-st .ecomai-design-section-tab, #ecomai-st .ecomai-theme-tab, #ecomai-st .ecomai-state-tab, #ecomai-st .ecomai-device-btn { border-radius: 9px; }
+#ecomai-st .ecomai-position-card, #ecomai-st .ecomai-chart-preview-card { border-radius: 12px; }
+#ecomai-st .ecomai-chart-subsection-title { font-size: 13px; font-weight: 600; text-transform: none; letter-spacing: 0; }
+
+@media (max-width: 700px) {
+	#ecomai-st .ecomai-provider-card { grid-template-columns: auto minmax(0, 1fr) auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+	#ecomai-st *, #ecomai-st *::before, #ecomai-st *::after { animation-duration: .001s !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: .001s !important; }
+}
+#ecomai-st .ecomai-provider-card-link { margin: 2px 0 0 !important; }

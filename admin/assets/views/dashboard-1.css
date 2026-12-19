@@ -1,0 +1,1337 @@
+/* Dashboard-specific styles */
+#ecomai-dash-updated {
+	transition: opacity 0.5s ease;
+}
+
+/* Responsive dashboard header.
+   The title/subtitle should never be squeezed by the report controls. The
+   toolbar now wraps as two logical groups: period filters, then utilities. */
+.ecomai-view-header.ecomai-dashboard-header {
+	align-items: flex-start;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 18px 24px;
+	justify-content: space-between;
+}
+
+.ecomai-dashboard-header-copy {
+	flex: 1 1 260px;
+	max-width: 460px;
+	min-width: min(100%, 260px);
+}
+
+.ecomai-dashboard-header-copy .ecomai-subtitle {
+	max-width: 340px;
+	line-height: 1.45;
+}
+
+.ecomai-dashboard-actions {
+	align-items: flex-start;
+	display: flex;
+	flex: 1 1 720px;
+	flex-shrink: 1;
+	flex-wrap: wrap;
+	gap: 10px 12px;
+	justify-content: flex-end;
+	min-width: min(100%, 520px);
+}
+
+.ecomai-dashboard-period-row,
+.ecomai-dashboard-tool-row {
+	align-items: center;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+	min-width: 0;
+}
+
+.ecomai-dashboard-tool-row {
+	justify-content: flex-end;
+}
+
+.ecomai-dashboard-header .ecomai-period-selector {
+	min-height: 44px;
+	padding: 4px;
+}
+
+.ecomai-dashboard-header .ecomai-period-btn {
+	align-items: center;
+	display: inline-flex;
+	justify-content: center;
+	min-height: 36px;
+	padding: 7px 16px;
+}
+
+.ecomai-dashboard-header .ecomai-btn {
+	min-height: 44px;
+}
+
+.ecomai-dashboard-updated {
+	color: var(--ecomai-gray-400);
+	font-size: 11px;
+	line-height: 44px;
+	white-space: nowrap;
+}
+
+.ecomai-dashboard-export-group {
+	align-items: flex-end;
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+
+.ecomai-dashboard-export-buttons {
+	display: flex;
+	gap: 6px;
+}
+
+@media (max-width: 1360px) {
+	.ecomai-dashboard-header-copy {
+		flex-basis: 100%;
+		max-width: 100%;
+	}
+
+	.ecomai-dashboard-header-copy .ecomai-subtitle {
+		max-width: 680px;
+	}
+
+	.ecomai-dashboard-actions {
+		flex-basis: 100%;
+		justify-content: flex-start;
+		min-width: 0;
+		width: 100%;
+	}
+
+	.ecomai-dashboard-tool-row {
+		justify-content: flex-start;
+	}
+}
+
+@media (max-width: 860px) {
+	.ecomai-dashboard-actions {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.ecomai-dashboard-period-row,
+	.ecomai-dashboard-tool-row,
+	.ecomai-dashboard-header .ecomai-period-selector,
+	.ecomai-dashboard-export-group,
+	.ecomai-dashboard-export-buttons,
+	#ecomai-clear-cache-btn {
+		width: 100%;
+	}
+
+	.ecomai-dashboard-header .ecomai-period-selector {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+
+	.ecomai-dashboard-header .ecomai-period-btn {
+		padding-left: 8px;
+		padding-right: 8px;
+		white-space: normal;
+	}
+
+	.ecomai-dashboard-tool-row {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.ecomai-dashboard-updated {
+		grid-column: 1 / -1;
+		line-height: 1.4;
+		order: 5;
+	}
+
+	.ecomai-dashboard-export-group {
+		align-items: stretch;
+	}
+
+	.ecomai-dashboard-export-buttons {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.ecomai-dashboard-header .ecomai-btn {
+		justify-content: center;
+	}
+
+}
+
+@media (max-width: 520px) {
+	.ecomai-dashboard-tool-row {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.ecomai-dashboard-header-copy {
+		min-width: 0;
+	}
+
+	.ecomai-dashboard-header .ecomai-period-btn {
+		font-size: 11px;
+		line-height: 1.15;
+	}
+}
+
+/* ============================================================
+ * v2.8.93 — Section structure
+ * ============================================================
+ * Each major card cluster lives inside `<section.ecomai-dash-section>`
+ * with a header (title + subtitle).
+ * ============================================================ */
+.ecomai-dash-section {
+	margin: 0 0 32px 0;
+}
+/* v2.8.105 — section headers centered + restyled per user feedback:
+ * "move all the headings in the middle of the page", "slightly bigger",
+ * "in a distinct color that could be indigo primary color", subheadings
+ * "stay white" (i.e. inherit the existing secondary text token). The
+ * section header is now a centered flex column so emoji + title sit
+ * in one line, perfectly centered, with the subtitle (smaller, muted)
+ * directly underneath. The bottom border + bottom margin stay so the
+ * header still visually separates from the section body. */
+.ecomai-dash-section-header {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	text-align: center;
+	gap: 4px;
+	padding: 8px 0 16px 0;
+	margin: 0 0 16px 0;
+	border-bottom: 1px solid var(--ecomai-border-default, #e5e7eb);
+}
+.ecomai-dash-section-title {
+	font-size: 24px;
+	font-weight: 700;
+	color: var(--ecomai-primary, #6366f1);
+	margin: 0;
+	line-height: 1.25;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 10px;
+	letter-spacing: -0.01em;
+}
+.ecomai-dash-section-subtitle {
+	font-size: 13px;
+	color: var(--ecomai-text-secondary, #6b7280);
+	margin: 0;
+	font-weight: 400;
+	max-width: 720px;
+}
+/* No dark-mode override block — semantic tokens auto-flip under both
+ * .ecomai-dark and body.ecomai-admin-dark via the redefinitions in admin.css
+ * line ~4345. Component CSS stays mode-agnostic. */
+
+/* No dark-mode override block — semantic tokens auto-flip via admin.css token redefinition. */
+
+/* ============================================================
+ * v2.8.93 — Active Conversations card
+ * ============================================================ */
+.ecomai-active-convs-table {
+	width: 100%;
+	border-collapse: collapse;
+}
+.ecomai-active-convs-table th,
+.ecomai-active-convs-table td {
+	padding: 10px 14px;
+	text-align: left;
+	border-bottom: 1px solid var(--ecomai-border-subtle, #f3f4f6);
+	font-size: 13px;
+	color: var(--ecomai-text-primary, #111827);
+}
+.ecomai-active-convs-table th {
+	font-size: 11px;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.5px;
+	color: var(--ecomai-text-secondary, #6b7280);
+	background: var(--ecomai-surface-secondary, #f3f4f6);
+}
+.ecomai-active-convs-table tr:last-child td { border-bottom: none; }
+.ecomai-active-convs-table tbody tr {
+	cursor: pointer;
+	transition: background 0.12s;
+}
+.ecomai-active-convs-table tbody tr:hover {
+	background: var(--ecomai-hover-overlay, rgba(0, 0, 0, 0.04));
+}
+.ecomai-active-convs-empty {
+	padding: 32px 16px;
+	text-align: center;
+	color: var(--ecomai-text-tertiary, #9ca3af);
+	font-size: 13px;
+}
+.ecomai-active-convs-empty svg {
+	display: block;
+	margin: 0 auto 8px;
+	opacity: 0.4;
+}
+.ecomai-active-convs-relative {
+	font-size: 11px;
+	color: var(--ecomai-text-tertiary, #9ca3af);
+}
+/* No dark-mode override block — semantic tokens auto-flip via admin.css token redefinition. */
+
+/* Section 7 (Team) — 2-column responsive grid for Agent Performance + Active Conversations */
+.ecomai-dash-team-grid {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 20px;
+}
+@media (max-width: 1100px) {
+	.ecomai-dash-team-grid { grid-template-columns: 1fr; }
+}
+
+/* Global period selector */
+.ecomai-period-selector {
+	display: flex;
+	gap: 4px;
+	background: var(--ecomai-gray-100, #f3f4f6);
+	padding: 3px;
+	border-radius: 8px;
+}
+.ecomai-period-btn {
+	padding: 5px 14px;
+	font-size: 12px;
+	font-weight: 500;
+	border-radius: 6px;
+	border: none;
+	background: transparent;
+	color: var(--ecomai-gray-500, #6b7280);
+	cursor: pointer;
+	transition: all 0.15s;
+	white-space: nowrap;
+}
+.ecomai-period-btn:hover {
+	color: var(--ecomai-gray-700, #374151);
+	background: var(--ecomai-gray-200, #e5e7eb);
+}
+.ecomai-period-btn.active {
+	background: var(--ecomai-primary, #6366f1);
+	color: #fff;
+	box-shadow: 0 1px 3px rgba(99, 102, 241, 0.3);
+}
+
+.ecomai-stats-grid-6 {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 16px;
+	margin-bottom: 24px;
+}
+.ecomai-stats-grid-6 .ecomai-stat-card {
+	padding: 22px 22px 20px;
+	min-height: 130px;
+}
+.ecomai-stats-grid-6 .ecomai-stat-value {
+	font-size: 30px;
+	line-height: 1.1;
+	letter-spacing: -0.01em;
+}
+.ecomai-stats-grid-6 .ecomai-stat-label {
+	font-size: 13px;
+	color: var(--ecomai-gray-600, #4b5563);
+	margin-top: 4px;
+	white-space: normal;
+	overflow: visible;
+	text-overflow: clip;
+	line-height: 1.3;
+}
+/* Give the icon more breathing room with the bigger tile */
+.ecomai-stats-grid-6 .ecomai-stat-icon {
+	width: 44px;
+	height: 44px;
+	margin-right: 14px;
+}
+/* Don't let sparklines compete with text */
+.ecomai-stats-grid-6 .ecomai-stat-sparkline {
+	width: 100px;
+	height: 36px;
+	opacity: 0.4;
+}
+/* v2.6.59: progressively tighten stat cards as the viewport narrows so
+ * the value, label, period subtitle, and delta pill ("↑ >100% vs prev")
+ * all stay inside the card. Three breakpoints below the default 3-col
+ * desktop layout. The sparkline (absolute-positioned over the right
+ * edge of each card) is the first thing to drop because it's
+ * decorative; the icon shrinks next; finally font sizes step down. */
+@media (max-width: 1500px) {
+	.ecomai-stats-grid-6 .ecomai-stat-card { padding: 18px 16px 16px; gap: 10px; }
+	.ecomai-stats-grid-6 .ecomai-stat-icon { width: 38px; height: 38px; margin-right: 0; }
+	.ecomai-stats-grid-6 .ecomai-stat-icon svg { width: 18px; height: 18px; }
+	.ecomai-stats-grid-6 .ecomai-stat-value { font-size: 26px; }
+	.ecomai-stats-grid-6 .ecomai-stat-sparkline { width: 70px; height: 28px; opacity: 0.32; }
+	.ecomai-stats-grid-6 .ecomai-stat-delta { white-space: normal; line-height: 1.2; }
+}
+@media (max-width: 1300px) {
+	.ecomai-stats-grid-6 .ecomai-stat-card { padding: 16px 14px 14px; gap: 8px; min-height: 110px; }
+	.ecomai-stats-grid-6 .ecomai-stat-icon { width: 32px; height: 32px; }
+	.ecomai-stats-grid-6 .ecomai-stat-icon svg { width: 16px; height: 16px; }
+	.ecomai-stats-grid-6 .ecomai-stat-value { font-size: 22px; }
+	.ecomai-stats-grid-6 .ecomai-stat-label { font-size: 12px; }
+	.ecomai-stats-grid-6 .ecomai-stat-period { font-size: 10px; }
+	.ecomai-stats-grid-6 .ecomai-stat-delta { font-size: 10px; padding: 1px 5px; }
+	.ecomai-stats-grid-6 .ecomai-stat-sparkline { display: none; }
+}
+@media (max-width: 1100px) {
+	.ecomai-stats-grid-6 { grid-template-columns: repeat(2, 1fr); }
+	/* Two columns leave room again — restore the icon and value */
+	.ecomai-stats-grid-6 .ecomai-stat-card { padding: 18px 16px 16px; gap: 12px; min-height: 120px; }
+	.ecomai-stats-grid-6 .ecomai-stat-icon { width: 40px; height: 40px; }
+	.ecomai-stats-grid-6 .ecomai-stat-icon svg { width: 20px; height: 20px; }
+	.ecomai-stats-grid-6 .ecomai-stat-value { font-size: 26px; }
+	.ecomai-stats-grid-6 .ecomai-stat-sparkline { display: block; width: 80px; height: 30px; opacity: 0.4; }
+}
+@media (max-width: 800px) {
+	/* Two cols at this width get cramped again */
+	.ecomai-stats-grid-6 .ecomai-stat-card { padding: 14px 12px; gap: 8px; }
+	.ecomai-stats-grid-6 .ecomai-stat-icon { width: 32px; height: 32px; }
+	.ecomai-stats-grid-6 .ecomai-stat-icon svg { width: 16px; height: 16px; }
+	.ecomai-stats-grid-6 .ecomai-stat-value { font-size: 22px; }
+	.ecomai-stats-grid-6 .ecomai-stat-sparkline { display: none; }
+}
+@media (max-width: 600px) {
+	.ecomai-stats-grid-6 { grid-template-columns: 1fr; gap: 12px; }
+	.ecomai-stats-grid-6 .ecomai-stat-card { padding: 16px; min-height: 0; }
+	.ecomai-stats-grid-6 .ecomai-stat-icon { width: 38px; height: 38px; }
+	.ecomai-stats-grid-6 .ecomai-stat-icon svg { width: 18px; height: 18px; }
+	.ecomai-stats-grid-6 .ecomai-stat-value { font-size: 26px; }
+	.ecomai-stats-grid-6 .ecomai-stat-sparkline { display: block; }
+}
+.ecomai-stat-sub {
+	font-size: 11px;
+	color: var(--ecomai-gray-400);
+	margin-top: 2px;
+}
+.ecomai-stat-sub .ecomai-up { color: var(--ecomai-success-text, var(--ecomai-success)); font-weight: 600; }
+
+
+/* Period subtitle (under title, above delta pill) */
+.ecomai-stat-period {
+	font-size: 11px;
+	font-weight: 500;
+	color: var(--ecomai-gray-500, #6b7280);
+	margin-top: 2px;
+	margin-bottom: 4px;
+	text-transform: uppercase;
+	letter-spacing: 0.02em;
+}
+
+/* --- Enhanced stat cards (with sparkline + delta) --- */
+.ecomai-stat-card--enhanced {
+	position: relative;
+	overflow: hidden;
+}
+.ecomai-stat-card--enhanced .ecomai-stat-content {
+	position: relative;
+	z-index: 2;
+}
+.ecomai-stat-delta {
+	display: inline-flex;
+	align-items: center;
+	gap: 3px;
+	font-size: 11px;
+	font-weight: 600;
+	margin-top: 3px;
+	line-height: 1;
+	padding: 2px 6px;
+	border-radius: 4px;
+	background: var(--ecomai-gray-50, #f9fafb);
+	color: var(--ecomai-gray-500, #6b7280);
+	white-space: nowrap;
+}
+.ecomai-stat-delta:empty { display: none; }
+.ecomai-stat-delta.ecomai-delta-up {
+	color: var(--ecomai-success-text, #065f46);
+	background: var(--ecomai-success-bg, rgba(16, 185, 129, 0.12));
+}
+.ecomai-stat-delta.ecomai-delta-down {
+	color: var(--ecomai-danger-text, #991b1b);
+	background: var(--ecomai-danger-bg, rgba(239, 68, 68, 0.12));
+}
+.ecomai-stat-delta.ecomai-delta-neutral {
+	color: var(--ecomai-gray-500, #6b7280);
+	background: var(--ecomai-gray-100, #f3f4f6);
+}
+/* Inverse: for metrics where "up" is bad (escalations) */
+.ecomai-stat-delta.ecomai-delta--inverse.ecomai-delta-up {
+	color: var(--ecomai-danger-text, #991b1b);
+	background: var(--ecomai-danger-bg, rgba(239, 68, 68, 0.12));
+}
+.ecomai-stat-delta.ecomai-delta--inverse.ecomai-delta-down {
+	color: var(--ecomai-success-text, #065f46);
+	background: var(--ecomai-success-bg, rgba(16, 185, 129, 0.12));
+}
+.ecomai-stat-delta-arrow {
+	display: inline-block;
+	font-size: 10px;
+	line-height: 1;
+}
+.ecomai-stat-sparkline {
+	position: absolute;
+	bottom: 0;
+	right: 0;
+	width: 80px;
+	height: 32px;
+	opacity: 0.55;
+	pointer-events: none;
+	z-index: 1;
+}
+.ecomai-stat-sparkline svg {
+	display: block;
+	width: 100%;
+	height: 100%;
+}
+
+/* --- Anomaly Banner --- */
+.ecomai-anomaly-banner {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	margin-bottom: 20px;
+}
+.ecomai-anomaly-item {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 12px 16px;
+	border-radius: 10px;
+	border-left: 4px solid;
+	background: #fff;
+	box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+	animation: ecomai-anomaly-slide-in 0.3s ease-out;
+}
+@keyframes ecomai-anomaly-slide-in {
+	from { opacity: 0; transform: translateY(-6px); }
+	to   { opacity: 1; transform: translateY(0); }
+}
+.ecomai-anomaly-item.ecomai-anomaly-danger  { border-left-color: var(--ecomai-danger-accent, #ef4444); background: linear-gradient(90deg, rgba(239,68,68,0.06), #fff 60%); }
+.ecomai-anomaly-item.ecomai-anomaly-warning { border-left-color: var(--ecomai-warning-accent, #f59e0b); background: linear-gradient(90deg, rgba(245,158,11,0.06), #fff 60%); }
+.ecomai-anomaly-item.ecomai-anomaly-info    { border-left-color: var(--ecomai-info-accent, #6366f1); background: linear-gradient(90deg, rgba(99,102,241,0.06), #fff 60%); }
+.ecomai-anomaly-item.ecomai-anomaly-success { border-left-color: var(--ecomai-success-accent, #10b981); background: linear-gradient(90deg, rgba(16,185,129,0.06), #fff 60%); }
+.ecomai-anomaly-icon {
+	font-size: 22px;
+	line-height: 1;
+	flex-shrink: 0;
+}
+.ecomai-anomaly-body { flex: 1; min-width: 0; }
+.ecomai-anomaly-title {
+	font-size: 13px;
+	font-weight: 600;
+	color: var(--ecomai-gray-900, #111827);
+	margin-bottom: 2px;
+}
+.ecomai-anomaly-text {
+	font-size: 12px;
+	color: var(--ecomai-gray-600, #4b5563);
+	line-height: 1.45;
+}
+.ecomai-anomaly-cta {
+	flex-shrink: 0;
+	font-size: 12px;
+	font-weight: 500;
+	padding: 6px 12px;
+	border-radius: 6px;
+	background: var(--ecomai-primary, #6366f1);
+	color: #fff;
+	text-decoration: none;
+	transition: background 0.15s;
+}
+.ecomai-anomaly-cta:hover {
+	background: var(--ecomai-primary-dark, #4f46e5);
+	color: #fff;
+}
+.ecomai-anomaly-dismiss {
+	background: none;
+	border: none;
+	color: var(--ecomai-gray-400, #9ca3af);
+	font-size: 18px;
+	cursor: pointer;
+	padding: 2px 6px;
+	line-height: 1;
+	border-radius: 4px;
+	transition: background 0.15s, color 0.15s;
+}
+.ecomai-anomaly-dismiss:hover {
+	background: var(--ecomai-gray-100, #f3f4f6);
+	color: var(--ecomai-gray-600, #4b5563);
+}
+
+/* --- Actionables Bar --- */
+.ecomai-actionables-bar {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+	gap: 10px;
+	margin-bottom: 20px;
+}
+.ecomai-action-tile {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 12px 14px;
+	background: #fff;
+	border: 1px solid var(--ecomai-gray-200, #e5e7eb);
+	border-radius: 10px;
+	text-decoration: none;
+	color: var(--ecomai-gray-900, #111827);
+	transition: all 0.15s ease;
+	box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+}
+.ecomai-action-tile:hover {
+	transform: translateY(-1px);
+	box-shadow: 0 4px 10px rgba(0,0,0,0.06);
+	color: var(--ecomai-gray-900, #111827);
+	text-decoration: none;
+}
+.ecomai-action-tile.sev-danger  { border-left: 3px solid #ef4444; }
+.ecomai-action-tile.sev-warning { border-left: 3px solid #f59e0b; }
+
+
+.ecomai-action-tile-body {
+	flex: 1;
+	min-width: 0;
+}
+.ecomai-action-tile-count {
+	font-size: 18px;
+	font-weight: 700;
+	line-height: 1;
+	color: var(--ecomai-gray-900, #111827);
+}
+.ecomai-action-tile-label {
+	font-size: 11px;
+	color: var(--ecomai-gray-500, #6b7280);
+	margin-top: 3px;
+	line-height: 1.3;
+}
+.ecomai-action-tile-cta {
+	font-size: 11px;
+	font-weight: 600;
+	color: var(--ecomai-primary, #6366f1);
+	white-space: nowrap;
+	flex-shrink: 0;
+}
+.ecomai-action-tile:hover .ecomai-action-tile-cta {
+	text-decoration: underline;
+}
+
+@media (max-width: 900px) {
+	.ecomai-stat-sparkline { width: 60px; height: 26px; opacity: 0.4; }
+}
+@media (max-width: 600px) {
+	.ecomai-stat-sparkline { display: none; }
+	.ecomai-anomaly-item {
+		flex-wrap: wrap;
+	}
+	.ecomai-anomaly-cta {
+		order: 4;
+		width: 100%;
+		text-align: center;
+		margin-top: 4px;
+	}
+}
+.ecomai-icon-cyan    { background: #cffafe; color: #0891b2; }
+
+.ecomai-icon-purple  { background: #ede9fe; color: #7c3aed; }
+.ecomai-icon-yellow  { background: #fef9c3; color: #a16207; }
+.ecomai-icon-teal    { background: #ccfbf1; color: #0d9488; }
+.ecomai-icon-rose    { background: #ffe4e6; color: #e11d48; }
+
+/* Two-column dashboard layout */
+.ecomai-dash-grid {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 20px;
+	margin-bottom: 24px;
+}
+.ecomai-dash-grid .ecomai-card { margin-bottom: 0; }
+
+/* v2.6.56: full-width row variant — used for the 30-Day Trend and the
+ * Chat Activity Heatmap so they each get their own dedicated row above
+ * the main 2-column grid. Mirrors the analytics-tab pattern. */
+.ecomai-dash-grid--full {
+	grid-template-columns: 1fr;
+}
+
+/* Satisfaction stars */
+.ecomai-sat-stars { display: flex; gap: 2px; }
+.ecomai-sat-stars .ecomai-star { color: #fbbf24; font-size: 18px; line-height: 1; }
+.ecomai-sat-stars .ecomai-star.empty { color: var(--ecomai-gray-300); }
+.ecomai-sat-big { font-size: 32px; font-weight: 700; color: var(--ecomai-gray-900); line-height: 1; }
+.ecomai-sat-count { font-size: 12px; color: var(--ecomai-gray-400); margin-top: 2px; }
+
+/* Rating distribution bar */
+.ecomai-rating-bars { margin-top: 12px; }
+.ecomai-rating-bar-row {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin-bottom: 5px;
+	font-size: 12px;
+	color: var(--ecomai-gray-600);
+}
+.ecomai-rating-bar-label { width: 12px; text-align: right; font-weight: 600; }
+.ecomai-rating-bar-track {
+	flex: 1;
+	height: 8px;
+	background: var(--ecomai-gray-100);
+	border-radius: 4px;
+	overflow: hidden;
+}
+.ecomai-rating-bar-fill {
+	height: 100%;
+	background: #fbbf24;
+	border-radius: 4px;
+	transition: width 0.3s ease;
+}
+.ecomai-rating-bar-count { width: 24px; font-size: 11px; color: var(--ecomai-gray-400); }
+
+/* 7-day trend chart */
+.ecomai-chart-container { padding: 8px 0; }
+.ecomai-trend-summary {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	margin-bottom: 12px;
+	padding: 10px 14px;
+	background: var(--ecomai-gray-50, #f9fafb);
+	border-radius: 8px;
+}
+.ecomai-trend-total {
+	text-align: center;
+}
+.ecomai-trend-total-value {
+	font-size: 22px;
+	font-weight: 700;
+	line-height: 1.2;
+}
+.ecomai-trend-total-value.conv { color: var(--ecomai-primary); }
+.ecomai-trend-total-value.esc  { color: var(--ecomai-danger); }
+.ecomai-trend-total-value.rate { color: var(--ecomai-warning, #f59e0b); }
+.ecomai-trend-total-label {
+	font-size: 10px;
+	color: var(--ecomai-gray-400);
+	text-transform: uppercase;
+	letter-spacing: 0.5px;
+}
+.ecomai-trend-divider {
+	width: 1px;
+	height: 36px;
+	background: var(--ecomai-gray-200, #e5e7eb);
+}
+/* v2.6.56: bar-chart structure mirrors the analytics-tab daily chart —
+ * a flex-column wrap of two siblings: bars on top, labels in their own
+ * row below. Eliminates the visual sandwich where small bars and date
+ * labels merged into one strip on full-width / many-bar views. */
+.ecomai-bar-chart-wrap {
+	display: flex;
+	flex-direction: column;
+}
+.ecomai-bar-chart {
+	display: flex;
+	align-items: flex-end;
+	gap: 6px;
+	height: 160px;
+	padding-top: 8px;
+}
+.ecomai-bar-group {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 4px;
+	height: 100%;
+	min-width: 0;
+}
+.ecomai-bar-label-row {
+	display: flex;
+	gap: 6px;
+	padding-top: 6px;
+	margin-top: 4px;
+	border-top: 1px solid var(--ecomai-gray-200, #e5e7eb);
+}
+.ecomai-bar-label-row .ecomai-bar-label {
+	flex: 1;
+	min-width: 0;
+}
+.ecomai-bar-label-month {
+	font-size: 9px;
+	margin-left: 1px;
+	color: var(--ecomai-primary, #6366f1);
+	font-weight: 600;
+	vertical-align: baseline;
+}
+.ecomai-bar-col {
+	flex: 1;
+	width: 100%;
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-end;
+	align-items: center;
+	gap: 2px;
+}
+.ecomai-bar-value {
+	font-size: 10px;
+	font-weight: 600;
+	line-height: 1;
+	min-height: 12px;
+}
+.ecomai-bar-value.conv { color: var(--ecomai-chart-trend-positive, #6366f1); }
+.ecomai-bar-value.esc  { color: var(--ecomai-chart-trend-escalation, #f43f5e); }
+.ecomai-bar {
+	width: 100%;
+	max-width: 32px;
+	border-radius: 3px 3px 0 0;
+	transition: height 0.3s ease;
+	position: relative;
+	cursor: default;
+}
+.ecomai-bar-conv { background: var(--ecomai-chart-trend-positive, #6366f1); opacity: 0.75; }
+.ecomai-bar-conv:hover { opacity: 1; }
+.ecomai-bar-esc  { background: var(--ecomai-chart-trend-escalation, #f43f5e); opacity: 0.75; }
+.ecomai-bar-esc:hover  { opacity: 1; }
+.ecomai-bar-label {
+	font-size: 10px;
+	color: var(--ecomai-gray-400);
+	text-align: center;
+	white-space: nowrap;
+	/* v2.6.56: was margin-top:auto + padding-top:4px which positioned the
+	 * label at the bottom of an enclosing column flex. Labels now live in
+	 * a sibling label-row instead. overflow:visible lets a "DD" label
+	 * extend slightly past its narrow column when adjacent columns are
+	 * thinned (empty) — same trick as the analytics-tab compact mode. */
+	overflow: visible;
+}
+.ecomai-chart-legend {
+	display: flex;
+	gap: 16px;
+	justify-content: center;
+	margin-top: 10px;
+	font-size: 11px;
+	color: var(--ecomai-gray-500);
+}
+.ecomai-chart-legend-dot {
+	display: inline-block;
+	width: 10px;
+	height: 10px;
+	border-radius: 2px;
+	margin-right: 4px;
+	vertical-align: middle;
+}
+
+/* Agent performance card */
+.ecomai-agent-perf-grid {
+	display: grid;
+	grid-template-columns: 1fr 1fr 1fr;
+	gap: 12px;
+	text-align: center;
+}
+.ecomai-agent-perf-item {
+	padding: 12px 8px;
+	background: var(--ecomai-gray-50);
+	border-radius: var(--ecomai-radius-sm);
+}
+.ecomai-agent-perf-val {
+	font-size: 22px;
+	font-weight: 700;
+	color: var(--ecomai-gray-900);
+	line-height: 1;
+}
+.ecomai-agent-perf-label {
+	font-size: 11px;
+	color: var(--ecomai-gray-500);
+	margin-top: 4px;
+}
+.ecomai-live-dot {
+	display: inline-block;
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background: var(--ecomai-success);
+	margin-right: 4px;
+	animation: ecomai-live-pulse 2s infinite;
+}
+@keyframes ecomai-live-pulse {
+	0%, 100% { opacity: 1; }
+	50% { opacity: 0.4; }
+}
+
+/* Keywords list */
+.ecomai-kw-list { list-style: none; padding: 0; margin: 0; }
+.ecomai-kw-list li {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	padding: 7px 0;
+	border-bottom: 1px solid var(--ecomai-gray-100);
+	font-size: 13px;
+}
+.ecomai-kw-list li:last-child { border-bottom: 0; }
+.ecomai-kw-text { color: var(--ecomai-gray-700); }
+.ecomai-kw-count {
+	background: var(--ecomai-gray-100);
+	color: var(--ecomai-gray-600);
+	font-size: 11px;
+	font-weight: 600;
+	padding: 2px 8px;
+	border-radius: 10px;
+}
+
+/* KB health */
+.ecomai-kb-mod-row {
+	display: grid;
+	grid-template-columns: 3fr 1fr;
+	gap: 20px;
+	margin-bottom: 24px;
+}
+.ecomai-kb-mod-row > .ecomai-card { margin-bottom: 0; }
+.ecomai-kb-grid {
+	display: grid;
+	grid-template-columns: repeat(6, 1fr);
+	gap: 10px;
+}
+.ecomai-kb-item {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 12px;
+	background: var(--ecomai-gray-50);
+	border-radius: var(--ecomai-radius-sm);
+}
+.ecomai-kb-icon {
+	width: 36px;
+	height: 36px;
+	border-radius: 8px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+}
+.ecomai-kb-val { font-size: 18px; font-weight: 700; color: var(--ecomai-gray-900); line-height: 1; }
+.ecomai-kb-label { font-size: 11px; color: var(--ecomai-gray-500); margin-top: 2px; }
+
+/* Responsive */
+@media (max-width: 1200px) {
+	.ecomai-stats-grid-6 { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 1200px) {
+	.ecomai-kb-grid { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 900px) {
+	.ecomai-dash-grid { grid-template-columns: 1fr; }
+	.ecomai-kb-mod-row { grid-template-columns: 1fr; }
+}
+@media (max-width: 768px) {
+	.ecomai-stats-grid-6 { grid-template-columns: repeat(2, 1fr); }
+	.ecomai-agent-perf-grid { grid-template-columns: 1fr; }
+	.ecomai-kb-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 480px) {
+	.ecomai-stats-grid-6 { grid-template-columns: 1fr; }
+}
+
+/* Revenue Impact */
+.ecomai-revenue-section {
+	margin-bottom: 24px;
+}
+
+.ecomai-period-suffix {
+	font-size: 13px;
+	font-weight: 500;
+	color: var(--ecomai-gray-500);
+	margin-left: 6px;
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-period-suffix {
+	color: var(--ecomai-gray-400, #9ca3af);
+}
+
+.ecomai-revenue-cards {
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	gap: 14px;
+	margin-bottom: 16px;
+}
+.ecomai-rev-card {
+	background: var(--ecomai-white, #fff);
+	border: 1px solid var(--ecomai-gray-200, #e5e7eb);
+	border-radius: var(--ecomai-radius, 12px);
+	padding: 18px 16px;
+	/* v2.6.58: center label + value + sub vertically AND horizontally so
+	 * the four KPI cards in the Revenue Impact row read uniformly. Was
+	 * left-aligned by default which looked off against the centered card
+	 * design used elsewhere on the page. */
+	text-align: center;
+}
+.ecomai-rev-card-label {
+	font-size: 11px;
+	color: var(--ecomai-gray-500);
+	text-transform: uppercase;
+	letter-spacing: 0.5px;
+	margin-bottom: 6px;
+}
+.ecomai-rev-card-value {
+	font-size: 24px;
+	font-weight: 700;
+	color: var(--ecomai-gray-900);
+	line-height: 1.1;
+}
+.ecomai-rev-card-value.revenue { color: var(--ecomai-success-text, #059669); }
+.ecomai-rev-card-sub {
+	font-size: 11px;
+	color: var(--ecomai-gray-400);
+	margin-top: 4px;
+}
+.ecomai-rev-card-sub .ecomai-rev-up { color: var(--ecomai-success-text, var(--ecomai-success)); font-weight: 600; }
+.ecomai-rev-card-sub .ecomai-rev-down { color: var(--ecomai-danger-text, var(--ecomai-danger)); font-weight: 600; }
+.ecomai-rev-breakdown {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 14px;
+}
+.ecomai-rev-breakdown .ecomai-card { margin-bottom: 0; }
+.ecomai-rev-split-grid {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 10px;
+}
+.ecomai-rev-split-item {
+	padding: 14px;
+	background: var(--ecomai-gray-50);
+	border-radius: var(--ecomai-radius-sm, 8px);
+	text-align: center;
+}
+.ecomai-rev-split-val {
+	font-size: 20px;
+	font-weight: 700;
+	line-height: 1;
+}
+.ecomai-rev-split-label {
+	font-size: 11px;
+	color: var(--ecomai-gray-500);
+	margin-top: 4px;
+}
+.ecomai-rev-split-sub {
+	font-size: 10px;
+	color: var(--ecomai-gray-400);
+	margin-top: 2px;
+}
+.ecomai-rev-top-products { list-style: none; padding: 0; margin: 0; }
+.ecomai-rev-top-products li {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	padding: 8px 0;
+	border-bottom: 1px solid var(--ecomai-gray-100);
+	font-size: 13px;
+}
+.ecomai-rev-top-products li:last-child { border-bottom: 0; }
+.ecomai-rev-prod-name { color: var(--ecomai-gray-700); flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ecomai-rev-prod-stats { display: flex; gap: 14px; flex-shrink: 0; text-align: right; }
+.ecomai-rev-prod-stat-val { font-weight: 600; color: var(--ecomai-gray-800); font-size: 13px; }
+.ecomai-rev-prod-stat-label { font-size: 9px; color: var(--ecomai-gray-400); text-transform: uppercase; }
+
+@media (max-width: 1200px) {
+	.ecomai-revenue-cards { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 900px) {
+	.ecomai-rev-breakdown { grid-template-columns: 1fr; }
+}
+@media (max-width: 768px) {
+	.ecomai-revenue-cards { grid-template-columns: 1fr 1fr; }
+	.ecomai-rev-split-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+	.ecomai-revenue-cards { grid-template-columns: 1fr; }
+}
+
+/* Chat Inquiry Heatmap */
+.ecomai-heatmap-list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+.ecomai-heatmap-row {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 9px 0;
+	border-bottom: 1px solid var(--ecomai-gray-100, #f3f4f6);
+}
+.ecomai-heatmap-row:last-child { border-bottom: none; }
+.ecomai-heatmap-rank {
+	width: 22px;
+	font-size: 11px;
+	font-weight: 700;
+	color: var(--ecomai-gray-400);
+	text-align: center;
+	flex-shrink: 0;
+}
+.ecomai-heatmap-icon {
+	width: 28px;
+	height: 28px;
+	border-radius: 6px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+	font-size: 14px;
+}
+.ecomai-heatmap-icon.product  { background: #ede9fe; }
+.ecomai-heatmap-icon.page     { background: #e0f2fe; }
+.ecomai-heatmap-icon.category { background: #fef3c7; }
+.ecomai-heatmap-icon.cart     { background: #fce7f3; }
+.ecomai-heatmap-icon.account  { background: #d1fae5; }
+.ecomai-heatmap-info {
+	flex: 1;
+	min-width: 0;
+}
+.ecomai-heatmap-title {
+	font-size: 13px;
+	font-weight: 500;
+	color: var(--ecomai-gray-800, #1f2937);
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+.ecomai-heatmap-title a {
+	color: inherit;
+	text-decoration: none;
+}
+.ecomai-heatmap-title a:hover {
+	color: var(--ecomai-primary);
+	text-decoration: underline;
+}
+.ecomai-heatmap-url {
+	font-size: 10px;
+	color: var(--ecomai-gray-400);
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	max-width: 280px;
+}
+.ecomai-heatmap-bar-wrap {
+	width: 120px;
+	flex-shrink: 0;
+}
+.ecomai-heatmap-bar-track {
+	height: 8px;
+	background: var(--ecomai-gray-100);
+	border-radius: 4px;
+	overflow: hidden;
+}
+.ecomai-heatmap-bar-fill {
+	height: 100%;
+	border-radius: 4px;
+	transition: width 0.4s ease;
+}
+.ecomai-heat-5 { background: #ef4444; }
+.ecomai-heat-4 { background: #f97316; }
+.ecomai-heat-3 { background: #f59e0b; }
+.ecomai-heat-2 { background: #84cc16; }
+.ecomai-heat-1 { background: #22d3ee; }
+.ecomai-heatmap-stats {
+	display: flex;
+	gap: 14px;
+	flex-shrink: 0;
+	text-align: right;
+}
+.ecomai-heatmap-stat-val {
+	font-size: 13px;
+	font-weight: 700;
+	color: var(--ecomai-gray-800);
+	line-height: 1;
+}
+.ecomai-heatmap-stat-label {
+	font-size: 9px;
+	color: var(--ecomai-gray-400);
+	text-transform: uppercase;
+	letter-spacing: 0.3px;
+}
+.ecomai-heatmap-empty {
+	text-align: center;
+	color: var(--ecomai-gray-400);
+	padding: 32px 0;
+}
+.ecomai-heatmap-empty svg { margin-bottom: 8px; opacity: 0.4; }
+@media (max-width: 768px) {
+	.ecomai-heatmap-bar-wrap { width: 80px; }
+	.ecomai-heatmap-url { max-width: 140px; }
+}
+@media (max-width: 480px) {
+	.ecomai-heatmap-bar-wrap { display: none; }
+	.ecomai-heatmap-stats { gap: 8px; }
+}
+
+/* === Print / PDF Styles === */
+@media print {
+	/* Scoped to the plugin's own screens: WordPress admin chrome is hidden only when printing them. */
+	body[class*="_page_ecomai"] #wpadminbar, body[class*="_page_ecomai"] #adminmenumain, body[class*="_page_ecomai"] #adminmenuback, body[class*="_page_ecomai"] #adminmenuwrap, body[class*="_page_ecomai"] .ecomai-admin-sidebar, body[class*="_page_ecomai"] .ecomai-mobile-menu-toggle, body[class*="_page_ecomai"] .update-nag, body[class*="_page_ecomai"] .notice, body[class*="_page_ecomai"] .updated, body[class*="_page_ecomai"] #screen-meta, body[class*="_page_ecomai"] #screen-meta-links, body[class*="_page_ecomai"] #wpfooter, body[class*="_page_ecomai"] .ecomai-api-status-banner, body[class*="_page_ecomai"] .ecomai-export-btns, body[class*="_page_ecomai"] #ecomai-clear-cache-btn, body[class*="_page_ecomai"] #ecomai-dash-updated, body[class*="_page_ecomai"] .ecomai-period-selector, body[class*="_page_ecomai"] .ecomai-widget-preview, body[class*="_page_ecomai"] #ecomai-test-connection-btn, body[class*="_page_ecomai"] .ecomai-chat-preview-section { display: none !important; }
+	body[class*="_page_ecomai"] #wpcontent, body[class*="_page_ecomai"] #wpbody, body[class*="_page_ecomai"] #wpbody-content, body[class*="_page_ecomai"] .ecomai-admin-content, body[class*="_page_ecomai"] .ecomai-admin-main, body[class*="_page_ecomai"] .wrap { margin: 0 !important; padding: 0 !important; max-width: 100% !important; }
+	body[class*="_page_ecomai"], html:has(body[class*="_page_ecomai"]) { background: #fff !important; color: #1f2937 !important; font-size: 11pt; }
+	body[class*="_page_ecomai"] .ecomai-card { break-inside: avoid; border: 1px solid #ddd !important; box-shadow: none !important; margin-bottom: 12pt !important; }
+	body[class*="_page_ecomai"] .ecomai-stat-card { break-inside: avoid; border: 1px solid #ddd !important; box-shadow: none !important; }
+	body[class*="_page_ecomai"] .ecomai-stats-grid-6 { grid-template-columns: repeat(3, 1fr) !important; }
+	body[class*="_page_ecomai"] .ecomai-dash-grid { grid-template-columns: 1fr 1fr !important; }
+	body[class*="_page_ecomai"] .ecomai-revenue-cards { grid-template-columns: repeat(4, 1fr) !important; }
+	body[class*="_page_ecomai"] .ecomai-view-header h1 { font-size: 18pt !important; }
+	body[class*="_page_ecomai"] .ecomai-view-header { border-bottom: 2px solid #1f2937; padding-bottom: 8pt; margin-bottom: 12pt; }
+	body[class*="_page_ecomai"] .ecomai-print-period-stamp { display: block !important; font-size: 10pt; color: #6b7280; margin-top: 4pt; }
+	body[class*="_page_ecomai"] .ecomai-bar-conv { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+	body[class*="_page_ecomai"] .ecomai-bar-esc { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+	body[class*="_page_ecomai"] .ecomai-rating-bar-fill { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+	body[class*="_page_ecomai"] .ecomai-heatmap-bar-fill { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+	body[class*="_page_ecomai"] .ecomai-stat-icon { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+	body[class*="_page_ecomai"] .ecomai-badge { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+	body[class*="_page_ecomai"] @page { size: A4 landscape; margin: 12mm; }
+}
+
+/* Hidden by default, shown only in print */
+.ecomai-print-period-stamp { display: none; }
+
+/* Conversation Topics tag bars */
+.ecomai-tag-bars { display: flex; flex-direction: column; gap: 6px; }
+.ecomai-tag-bar-row {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	font-size: 13px;
+}
+.ecomai-tag-bar-icon { font-size: 14px; width: 20px; text-align: center; flex-shrink: 0; }
+.ecomai-tag-bar-label { width: 90px; flex-shrink: 0; color: var(--ecomai-gray-700); font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ecomai-tag-bar-track {
+	flex: 1;
+	height: 8px;
+	background: var(--ecomai-gray-100);
+	border-radius: 4px;
+	overflow: hidden;
+}
+.ecomai-tag-bar-fill {
+	height: 100%;
+	border-radius: 4px;
+	transition: width 0.3s ease;
+}
+.ecomai-tag-bar-count {
+	width: 28px;
+	font-size: 12px;
+	font-weight: 600;
+	color: var(--ecomai-gray-600);
+	text-align: right;
+	flex-shrink: 0;
+}
+
+/* Hourly Chat Heatmap
+ * v2.6.56: rebuilt to mirror the analytics-tab heatmap pattern. Two
+ * flex-row siblings inside a flex-column wrap: row 1 = [hour-labels,
+ * heatmap-grid]; row 2 = [matching spacer, day-labels]. The spacer has
+ * the same width as the hour-labels gutter so day labels align
+ * perfectly with columns above. Cells use fixed height + flex:1 column
+ * width so they expand to fill the row regardless of how many columns
+ * the period yields (7d=7 / 30d=30 / all=oldest→today, capped 90). */
+.ecomai-dash-heatmap-wrap {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+.ecomai-dash-heatmap-row {
+	display: flex;
+	align-items: stretch;
+}
+.ecomai-dash-heatmap { display: flex; gap: 2px; flex: 1; min-width: 0; }
+.ecomai-dash-heatmap-col {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	flex: 1;
+	min-width: 0;
+}
+.ecomai-dash-heatmap-cell {
+	height: 32px;
+	border-radius: 3px;
+	background: var(--ecomai-gray-100, #f3f4f6);
+	position: relative;
+	transition: transform 0.1s;
+}
+.ecomai-dash-heatmap-cell:hover { transform: scale(1.15); z-index: 2; }
+.ecomai-dash-heatmap-cell.h1 { background: var(--ecomai-chart-heatmap-1, #c7d2fe); }
+.ecomai-dash-heatmap-cell.h2 { background: var(--ecomai-chart-heatmap-2, #a5b4fc); }
+.ecomai-dash-heatmap-cell.h3 { background: var(--ecomai-chart-heatmap-3, #818cf8); }
+.ecomai-dash-heatmap-cell.h4 { background: var(--ecomai-chart-heatmap-4, #6366f1); }
+.ecomai-dash-heatmap-cell.h5 { background: var(--ecomai-chart-heatmap-5, #4f46e5); }
+.ecomai-dash-heatmap-labels {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	margin-right: 6px;
+	justify-content: flex-start;
+	flex-shrink: 0;
+	width: 24px;
+}
+.ecomai-dash-heatmap-labels span {
+	font-size: 9px;
+	color: var(--ecomai-gray-400);
+	height: 32px;
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+}
+.ecomai-dash-heatmap-labels-spacer {
+	flex-shrink: 0;
+	width: 24px;
+	margin-right: 6px;
+}
+.ecomai-dash-heatmap-day-labels {
+	display: flex;
+	gap: 2px;
+	flex: 1;
+	min-width: 0;
+}
+.ecomai-dash-heatmap-day-labels span {
+	flex: 1;
+	text-align: center;
+	font-size: 10px;
+	color: var(--ecomai-gray-400);
+	min-width: 0;
+	/* One line: "1 Nov" must not wrap into a tall column. Labels that do not fit are thinned by the script. */
+	white-space: nowrap;
+}
+.ecomai-dash-heatmap-day-labels span sub {
+	font-size: 9px;
+	margin-left: 1px;
+	color: var(--ecomai-primary, #6366f1);
+	font-weight: 600;
+	vertical-align: baseline;
+}
+.ecomai-dash-heatmap-col--today {
+	box-shadow: inset 0 -2px 0 var(--ecomai-primary, #6366f1);
+	border-radius: 2px;
+}
+.ecomai-dash-heatmap-legend {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	justify-content: flex-end;
+	margin-top: 10px;
+	font-size: 9px;
+	color: var(--ecomai-gray-400);
+}
+.ecomai-dash-heatmap-legend-cell {
+	width: 12px;
+	height: 12px;
+	border-radius: 2px;
+}
+
+/* ==========================================================================
+   Dark-mode overrides for dashboard-specific classes (scoped here because
+   they're only used on this view). Semantic status colors (red/green/amber)
+   flow through the --ecomai-*-text / --ecomai-*-bg tokens defined in admin.css.
+   ========================================================================== */
+
+/* Revenue split boxes — the light-gray base doesn't translate to dark */
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-rev-split-item { background: var(--ecomai-gray-100); }
+
+/* Heatmap cells — light-indigo tints are too saturated on dark surfaces */
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-dash-heatmap-cell.h1 { background: rgba(99, 102, 241, 0.25); }
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-dash-heatmap-cell.h2 { background: rgba(99, 102, 241, 0.40); }
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-dash-heatmap-cell.h3 { background: rgba(99, 102, 241, 0.55); }
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-dash-heatmap-cell.h4 { background: rgba(99, 102, 241, 0.75); }
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-dash-heatmap-cell.h5 { background: rgba(99, 102, 241, 0.95); }

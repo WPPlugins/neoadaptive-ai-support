@@ -1,0 +1,21 @@
+/*
+ * v2.8.42 — Escalation card body collapses when master toggle is OFF.
+ * Only the header (with the master toggle) stays visible. Admin can flip
+ * the master back on without re-expanding anything; once flipped, the body
+ * re-appears via the same JS class toggle.
+ */
+.ecomai-card--escalation.is-master-off > .ecomai-card-body {
+	display: none;
+}
+.ecomai-card--escalation > .ecomai-card-header {
+	/* Subtle visual cue that this header is functional even when collapsed:
+	   it sits at full-radius all-around because there's no body below it. */
+	transition: border-radius 0.2s ease;
+}
+.ecomai-card--escalation.is-master-off > .ecomai-card-header {
+	border-radius: var(--ecomai-radius, 8px);
+}
+
+/* Prompt Inspector: one recent session in the "Use recent…" list. */
+.ecomai-pi-session-item { padding: 8px 10px; cursor: pointer; border-radius: 4px; margin-bottom: 4px; background: transparent; transition: background 0.15s; }
+.ecomai-pi-session-item:hover { background: #fff; }

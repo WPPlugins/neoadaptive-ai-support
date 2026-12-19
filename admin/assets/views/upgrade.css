@@ -1,0 +1,314 @@
+/* "Upgrade to Pro" screen. Colours come from the admin tokens, so dark mode follows. */
+.ecomai-up {
+	max-width: 1120px;
+	color: var(--ecomai-text-primary);
+}
+
+.ecomai-up-head h1 {
+	margin: 4px 0 8px;
+	font-size: 26px;
+	line-height: 1.25;
+	font-weight: 700;
+	color: var(--ecomai-text-primary);
+	text-wrap: balance;
+}
+
+.ecomai-up-head p {
+	margin: 0 0 28px;
+	max-width: 68ch;
+	font-size: 14px;
+	line-height: 1.6;
+	color: var(--ecomai-text-secondary);
+}
+
+/* ---- The map: the menu, the lines, the explanations ---- */
+.ecomai-up-map {
+	position: relative;
+	display: grid;
+	grid-template-columns: 240px 88px minmax(0, 1fr);
+	align-items: start;
+	margin-bottom: 40px;
+}
+
+.ecomai-up-menu {
+	position: sticky;
+	top: 48px;
+	padding: 14px 10px 12px;
+	border: 1px solid var(--ecomai-border-default);
+	border-radius: 12px;
+	background: var(--ecomai-surface-elevated);
+	box-shadow: 0 1px 2px rgba(17, 24, 39, 0.04);
+}
+
+.ecomai-up-menu-title {
+	padding: 0 8px 10px;
+	margin-bottom: 4px;
+	border-bottom: 1px solid var(--ecomai-border-subtle);
+	font-size: 13px;
+	font-weight: 600;
+	color: var(--ecomai-text-primary);
+}
+
+.ecomai-up-menu-section {
+	display: flex;
+	gap: 6px;
+	align-items: center;
+	padding: 10px 8px 4px;
+	font-size: 11.5px;
+	font-weight: 600;
+	letter-spacing: 0.02em;
+	color: var(--ecomai-text-tertiary);
+}
+
+.ecomai-up-menu-item {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	padding: 7px 10px;
+	margin-bottom: 2px;
+	border-radius: 8px;
+	font-size: 13.5px;
+	font-weight: 500;
+	color: var(--ecomai-text-secondary);
+	transition: background 0.15s ease, color 0.15s ease;
+}
+
+.ecomai-up-menu-item.is-free {
+	opacity: 0.6;
+}
+
+.ecomai-up-menu-item.is-new,
+.ecomai-up-menu-item.is-more {
+	color: var(--ecomai-text-primary);
+}
+
+.ecomai-up-menu-item.is-new {
+	background: var(--ecomai-info-bg);
+}
+
+.ecomai-up-menu-item.is-active {
+	background: var(--ecomai-primary);
+	color: #fff;
+}
+
+.ecomai-up-tag {
+	display: inline-block;
+	padding: 1px 7px;
+	border-radius: 999px;
+	background: var(--ecomai-primary);
+	color: #fff;
+	font-size: 10.5px;
+	font-weight: 700;
+	line-height: 16px;
+}
+
+.ecomai-up-tag--more {
+	background: transparent;
+	color: var(--ecomai-primary);
+	box-shadow: inset 0 0 0 1.5px var(--ecomai-primary);
+	font-size: 12px;
+}
+
+.ecomai-up-menu-item.is-active .ecomai-up-tag {
+	background: #fff;
+	color: var(--ecomai-primary-dark);
+	box-shadow: none;
+}
+
+.ecomai-up-legend {
+	display: grid;
+	gap: 6px;
+	margin-top: 12px;
+	padding: 10px 8px 0;
+	border-top: 1px solid var(--ecomai-border-subtle);
+	font-size: 12px;
+	color: var(--ecomai-text-secondary);
+}
+
+.ecomai-up-lines {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	pointer-events: none;
+	overflow: visible;
+}
+
+.ecomai-up-lines path {
+	fill: none;
+	stroke: var(--ecomai-primary);
+	stroke-width: 1.5;
+	opacity: 0.35;
+	transition: opacity 0.15s ease, stroke-width 0.15s ease;
+}
+
+.ecomai-up-lines path.is-more {
+	stroke-dasharray: 4 4;
+}
+
+.ecomai-up-lines path.is-active {
+	opacity: 1;
+	stroke-width: 2.5;
+}
+
+.ecomai-up-lines .ecomai-up-arrow {
+	fill: var(--ecomai-primary);
+}
+
+.ecomai-up-list {
+	grid-column: 3;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	display: grid;
+	gap: 10px;
+}
+
+.ecomai-up-row {
+	margin: 0;
+	padding: 14px 18px;
+	border: 1px solid var(--ecomai-border-default);
+	border-left: 3px solid var(--ecomai-primary);
+	border-radius: 10px;
+	background: var(--ecomai-surface-elevated);
+	outline: none;
+	transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.ecomai-up-row.is-more {
+	border-left-style: dashed;
+}
+
+.ecomai-up-row.is-active,
+.ecomai-up-row:focus-visible {
+	border-color: var(--ecomai-primary);
+	box-shadow: 0 0 0 3px var(--ecomai-info-bg);
+}
+
+.ecomai-up-row h2 {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 4px 10px;
+	margin: 0 0 4px;
+	font-size: 15px;
+	font-weight: 650;
+	color: var(--ecomai-text-primary);
+}
+
+.ecomai-up-kind {
+	font-size: 12px;
+	font-weight: 500;
+	color: var(--ecomai-primary);
+}
+
+.ecomai-up-row p {
+	margin: 0;
+	max-width: 72ch;
+	font-size: 13.5px;
+	line-height: 1.55;
+	color: var(--ecomai-text-secondary);
+}
+
+/* ---- Plans ---- */
+.ecomai-up-plans h2,
+.ecomai-up-steps h2 {
+	margin: 0 0 6px;
+	font-size: 19px;
+	font-weight: 700;
+	color: var(--ecomai-text-primary);
+}
+
+.ecomai-up-note {
+	margin: 0 0 16px;
+	max-width: 72ch;
+	font-size: 13.5px;
+	line-height: 1.55;
+	color: var(--ecomai-text-secondary);
+}
+
+.ecomai-up-plan-grid {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 14px;
+	margin-bottom: 36px;
+}
+
+.ecomai-up-plan {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	padding: 20px;
+	border: 1px solid var(--ecomai-border-default);
+	border-radius: 12px;
+	background: var(--ecomai-surface-elevated);
+}
+
+.ecomai-up-plan-name {
+	font-size: 14px;
+	font-weight: 600;
+	color: var(--ecomai-text-secondary);
+}
+
+.ecomai-up-plan-price {
+	font-size: 34px;
+	font-weight: 750;
+	line-height: 1.1;
+	letter-spacing: -0.02em;
+	color: var(--ecomai-text-primary);
+	font-variant-numeric: tabular-nums;
+}
+
+.ecomai-up-plan-price span {
+	margin-left: 3px;
+	font-size: 14px;
+	font-weight: 500;
+	letter-spacing: 0;
+	color: var(--ecomai-text-secondary);
+}
+
+.ecomai-up-plan-sites {
+	flex: 1;
+	margin-bottom: 10px;
+	font-size: 13.5px;
+	line-height: 1.5;
+	color: var(--ecomai-text-secondary);
+}
+
+.ecomai-up-plan .ecomai-btn {
+	justify-content: center;
+	text-align: center;
+}
+
+/* ---- Steps ---- */
+.ecomai-up-steps ol {
+	margin: 8px 0 0 20px;
+	padding: 0;
+	max-width: 76ch;
+	font-size: 14px;
+	line-height: 1.7;
+	color: var(--ecomai-text-primary);
+}
+
+/* ---- Narrow screens: no menu copy, no lines; the explanations stack ---- */
+@media (max-width: 960px) {
+	.ecomai-up-map {
+		display: block;
+	}
+	.ecomai-up-menu,
+	.ecomai-up-lines {
+		display: none;
+	}
+	.ecomai-up-plan-grid {
+		grid-template-columns: 1fr;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.ecomai-up-menu-item,
+	.ecomai-up-row,
+	.ecomai-up-lines path {
+		transition: none;
+	}
+}

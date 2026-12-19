@@ -1,0 +1,167 @@
+/* Conversations, 2.10 layout.
+ *
+ * Same language as the Dashboard: quiet outlined tiles, plain labels, one accent, colour only for state.
+ * Everything is scoped to .ecomai-cn (the admin list); the agent queue view is untouched.
+ * Colours come from the admin tokens, so dark mode needs no rules of its own.
+ * Motion uses transform and opacity only, and stops under prefers-reduced-motion.
+ */
+.ecomai-cn {
+	--cn-ease: cubic-bezier(.2, .8, .2, 1);
+	--cn-radius: 16px;
+	--cn-shadow: 0 1px 2px rgba(15, 16, 36, .05), 0 10px 26px -14px rgba(15, 16, 36, .16);
+	--cn-ok: #17a673;
+	--cn-wait: #f2a31b;
+	--cn-bad: #e5484d;
+	--cn-idle: #9aa0ae;
+	font-variant-numeric: tabular-nums;
+}
+:is(.ecomai-dark, body.ecomai-admin-dark) .ecomai-cn {
+	--cn-shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 12px 30px -14px rgba(0, 0, 0, .6);
+	--cn-ok: #34d399;
+}
+@keyframes ecomai-cn-rise { from { opacity: 0; transform: translateY(8px); } }
+@keyframes ecomai-cn-open { from { opacity: 0; transform: translateY(-6px); } }
+@keyframes ecomai-cn-ring { 0% { box-shadow: 0 0 0 0 var(--cn-ring, rgba(229, 72, 77, .45)); } 70%, 100% { box-shadow: 0 0 0 6px rgba(0, 0, 0, 0); } }
+
+/* ---------- header ---------- */
+.ecomai-cn > .ecomai-view-header { margin-bottom: 10px; align-items: center; }
+.ecomai-cn > .ecomai-view-header h1 { font-size: 22px; font-weight: 600; letter-spacing: -.02em; margin: 0; }
+.ecomai-cn > .ecomai-view-header .ecomai-subtitle { margin: 2px 0 0; font-size: 13px; color: var(--ecomai-text-secondary); }
+.ecomai-cn .ecomai-header-actions .ecomai-btn { border-radius: 10px; padding: 7px 12px; font-size: 13px; font-weight: 500; }
+/* the retention reminder is a quiet line, not a banner */
+.ecomai-cn > .ecomai-notice.ecomai-notice-info { background: none; border: 0; padding: 0; margin: 0 0 12px; font-size: 12.5px; color: var(--ecomai-text-secondary); box-shadow: none; }
+.ecomai-cn > .ecomai-notice.ecomai-notice-info svg { width: 14px; height: 14px; opacity: .7; }
+
+/* ---------- filters ---------- */
+.ecomai-cn .ecomai-conv-filters-card { border-radius: 12px; box-shadow: none; }
+.ecomai-cn .ecomai-conv-presets { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 12px 0; padding: 0; border: 0; }
+.ecomai-cn .ecomai-presets-label { font-size: 12.5px; font-weight: 500; text-transform: none; letter-spacing: 0; color: var(--ecomai-text-secondary); margin-right: 4px; }
+.ecomai-cn .ecomai-preset-chip { display: inline-flex; align-items: center; gap: 7px; min-height: 30px; box-sizing: border-box; padding: 4px 12px; border-radius: 999px; border: 1px solid var(--ecomai-border-default); background: var(--ecomai-surface-elevated); color: var(--ecomai-text-primary); font-size: 12.5px; font-weight: 500; line-height: 1.3; text-decoration: none; cursor: pointer; box-shadow: none; transition: border-color .2s, color .2s, transform .2s var(--cn-ease); }
+.ecomai-cn .ecomai-preset-chip:hover, .ecomai-cn .ecomai-preset-chip:focus-visible { border-color: var(--ecomai-primary); color: var(--ecomai-primary); transform: translateY(-1px); outline: none; }
+.ecomai-cn .ecomai-preset-chip.active, .ecomai-cn .ecomai-preset-chip.is-active, .ecomai-cn .ecomai-preset-chip[aria-current] { background: var(--ecomai-text-primary); border-color: var(--ecomai-text-primary); color: var(--ecomai-surface-elevated); }
+.ecomai-cn .ecomai-preset-urgent::before, .ecomai-cn .ecomai-preset-warn::before, .ecomai-cn .ecomai-preset-success::before { content: ""; width: 7px; height: 7px; border-radius: 50%; flex: none; }
+.ecomai-cn .ecomai-preset-urgent::before { background: var(--cn-bad); }
+.ecomai-cn .ecomai-preset-warn::before { background: var(--cn-wait); }
+.ecomai-cn .ecomai-preset-success::before { background: var(--cn-ok); }
+.ecomai-cn .ecomai-conv-custom-tag-shortcut { border-style: dashed; }
+
+/* the filters card */
+.ecomai-cn .ecomai-conv-filters-card { border: 1px solid var(--ecomai-border-default); background: var(--ecomai-surface-elevated); margin-bottom: 0; transition: border-color .2s; }
+.ecomai-cn .ecomai-conv-filters-card:hover { border-color: color-mix(in srgb, var(--ecomai-primary) 45%, var(--ecomai-border-default)); }
+.ecomai-cn .ecomai-conv-filters-header { padding: 9px 14px; border-bottom: 0; background: none; cursor: pointer; }
+.ecomai-cn .ecomai-conv-filters-card:not(.ecomai-collapsed) .ecomai-conv-filters-header { border-bottom: 1px solid var(--ecomai-border-default); }
+.ecomai-cn .ecomai-conv-filters-title { font-size: 13.5px; font-weight: 600; letter-spacing: 0; margin: 0; }
+.ecomai-cn .ecomai-conv-filters-icon, .ecomai-cn .ecomai-order-banner-icon, .ecomai-cn .ecomai-blocked-banner-icon { display: none; }
+.ecomai-cn .ecomai-conv-filters-badge { border-radius: 999px; font-size: 11.5px; font-weight: 500; }
+.ecomai-cn .ecomai-collapse-chevron { transition: transform .3s var(--cn-ease); }
+.ecomai-cn .ecomai-conv-filters-body { padding: 14px; }
+.ecomai-cn .ecomai-conv-card-section-label, .ecomai-cn .ecomai-conv-card-field-label{ text-transform: none; letter-spacing: 0; font-size: 12.5px; font-weight: 600; color: var(--ecomai-text-secondary); }
+.ecomai-cn .ecomai-conv-card-field-label { font-weight: 500; text-align: left; }
+.ecomai-cn .ecomai-conv-filters-form .ecomai-input, .ecomai-cn .ecomai-conv-filters-form .ecomai-select, .ecomai-cn .ecomai-conv-filters-form input[type="date"] { border-radius: 10px; font-size: 13px; min-height: 36px; transition: border-color .15s, box-shadow .15s; }
+.ecomai-cn .ecomai-conv-filters-form .ecomai-input:focus, .ecomai-cn .ecomai-conv-filters-form .ecomai-select:focus, .ecomai-cn .ecomai-conv-filters-form input[type="date"]:focus { border-color: var(--ecomai-primary); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ecomai-primary) 18%, transparent); outline: none; }
+.ecomai-cn .ecomai-conv-card-actions .ecomai-btn { border-radius: 10px; }
+/* filters in use, and the note shown when coming from a Dashboard figure */
+.ecomai-cn .ecomai-conv-active-strip { background: none; border: 0; padding: 0; margin: 10px 0 0; gap: 6px; }
+.ecomai-cn .ecomai-conv-active-strip-label { font-size: 12.5px; font-weight: 500; text-transform: none; letter-spacing: 0; color: var(--ecomai-text-secondary); }
+.ecomai-cn .ecomai-conv-active-chip { border-radius: 999px; border: 1px solid var(--ecomai-primary); background: color-mix(in srgb, var(--ecomai-primary) 9%, transparent); font-size: 12.5px; }
+.ecomai-cn .ecomai-conv-active-chip-key { text-transform: none; letter-spacing: 0; font-weight: 400; color: var(--ecomai-text-secondary); }
+/* inside an opened conversation: orders from this chat, and a blocked visitor */
+.ecomai-cn .ecomai-order-banner, .ecomai-cn .ecomai-blocked-banner { border-radius: 12px; box-shadow: none; }
+.ecomai-cn .ecomai-order-banner-title, .ecomai-cn .ecomai-blocked-banner-label { text-transform: none; letter-spacing: 0; }
+.ecomai-cn .ecomai-response-time { border-radius: 999px; }
+
+/* ---------- figures ---------- */
+.ecomai-cn .ecomai-conv-summary { background: none !important; border: 0 !important; padding: 0; margin: 0 0 14px; box-shadow: none; }
+.ecomai-cn .ecomai-conv-summary-label { font-size: 13px; font-weight: 600; text-transform: none; letter-spacing: 0; color: var(--ecomai-text-secondary); margin: 0 0 8px; }
+.ecomai-cn .ecomai-conv-summary-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(112px, 1fr)); gap: 8px; }
+.ecomai-cn .ecomai-conv-tile { background: var(--ecomai-surface-elevated); border: 1px solid var(--ecomai-border-default); border-left-width: 1px; border-radius: 12px; padding: 10px 12px; min-width: 0; box-shadow: none; animation: ecomai-cn-rise .5s var(--cn-ease) backwards; transition: border-color .2s, transform .25s var(--cn-ease); }
+.ecomai-cn .ecomai-conv-tile:nth-child(2) { animation-delay: .03s; } .ecomai-cn .ecomai-conv-tile:nth-child(3) { animation-delay: .06s; }
+.ecomai-cn .ecomai-conv-tile:nth-child(4) { animation-delay: .09s; } .ecomai-cn .ecomai-conv-tile:nth-child(5) { animation-delay: .12s; }
+.ecomai-cn .ecomai-conv-tile:nth-child(6) { animation-delay: .15s; } .ecomai-cn .ecomai-conv-tile:nth-child(7) { animation-delay: .18s; }
+.ecomai-cn .ecomai-conv-tile:nth-child(8) { animation-delay: .21s; }
+.ecomai-cn .ecomai-conv-tile:hover { border-color: var(--ecomai-primary); transform: translateY(-1px); }
+.ecomai-cn .ecomai-conv-tile-value { font-size: 22px; font-weight: 600; letter-spacing: -.02em; line-height: 1.2; color: var(--ecomai-text-primary); }
+.ecomai-cn .ecomai-conv-tile-label { font-size: 12px; font-weight: 400; text-transform: none; letter-spacing: 0; color: var(--ecomai-text-secondary); margin-top: 2px; line-height: 1.3; white-space: normal; overflow: visible; }
+.ecomai-cn .ecomai-conv-tile--alert { background: var(--ecomai-surface-elevated); border-color: color-mix(in srgb, var(--cn-bad) 55%, var(--ecomai-border-default)); }
+.ecomai-cn .ecomai-conv-tile--alert .ecomai-conv-tile-value { color: var(--cn-bad); }
+.ecomai-cn .ecomai-conv-tile--warn { background: var(--ecomai-surface-elevated); border-color: color-mix(in srgb, var(--cn-wait) 60%, var(--ecomai-border-default)); }
+.ecomai-cn .ecomai-conv-tile--active .ecomai-conv-tile-value { color: var(--cn-ok); }
+
+/* ---------- the list ---------- */
+.ecomai-cn .ecomai-table-toolbar { margin: 0 0 8px; gap: 8px; }
+.ecomai-cn .ecomai-table-toolbar .ecomai-select { border-radius: 10px; font-size: 13px; min-height: 34px; }
+.ecomai-cn .ecomai-table-toolbar .ecomai-btn { border-radius: 10px; }
+.ecomai-cn #ecomai-bulk-form > .ecomai-card { border: 1px solid var(--ecomai-border-default); border-radius: var(--cn-radius); box-shadow: var(--cn-shadow); overflow: hidden; background: var(--ecomai-surface-elevated); }
+.ecomai-cn .ecomai-table-conversations thead th { background: none; text-transform: none; letter-spacing: 0; font-size: 12px; font-weight: 500; color: var(--ecomai-text-secondary); padding-top: 11px; padding-bottom: 11px; border-bottom: 1px solid var(--ecomai-border-default); }
+.ecomai-cn .ecomai-table-conversations tr.ecomai-conv-row { cursor: pointer; transition: background .15s; }
+.ecomai-cn .ecomai-table-conversations tr.ecomai-conv-row > td { padding-top: 11px; padding-bottom: 11px; vertical-align: middle; font-size: 13px; }
+.ecomai-cn .ecomai-table-conversations tr.ecomai-conv-row:hover { background: color-mix(in srgb, var(--ecomai-primary) 5%, transparent); }
+.ecomai-cn .ecomai-table-conversations tr.ecomai-conv-row:focus-visible { outline: 2px solid var(--ecomai-primary); outline-offset: -2px; }
+.ecomai-cn .ecomai-table-conversations tr.ecomai-conv-row[aria-expanded="true"] { background: color-mix(in srgb, var(--ecomai-primary) 8%, transparent); box-shadow: inset 3px 0 0 var(--ecomai-primary); }
+.ecomai-cn .ecomai-table-conversations tr.ecomai-conv-row[aria-expanded="true"] > td { border-bottom-color: transparent; }
+/* the first rows rise in once when the page opens (.is-fresh is taken off by the script) */
+.ecomai-cn.is-fresh .ecomai-table-conversations tr.ecomai-conv-row { animation: ecomai-cn-rise .45s var(--cn-ease) backwards; }
+.ecomai-cn.is-fresh .ecomai-table-conversations tr.ecomai-conv-row:nth-child(3) { animation-delay: .03s; }
+.ecomai-cn.is-fresh .ecomai-table-conversations tr.ecomai-conv-row:nth-child(5) { animation-delay: .06s; }
+.ecomai-cn.is-fresh .ecomai-table-conversations tr.ecomai-conv-row:nth-child(7) { animation-delay: .09s; }
+.ecomai-cn.is-fresh .ecomai-table-conversations tr.ecomai-conv-row:nth-child(9) { animation-delay: .12s; }
+.ecomai-cn.is-fresh .ecomai-table-conversations tr.ecomai-conv-row:nth-child(n+11) { animation-delay: .15s; }
+
+.ecomai-cn .ecomai-col-user strong.ecomai-conv-user-line { font-weight: 600; color: var(--ecomai-text-primary); }
+.ecomai-cn .ecomai-col-user span.ecomai-conv-user-line { color: var(--ecomai-text-secondary); font-size: 12.5px; }
+.ecomai-cn .ecomai-col-user strong + span.ecomai-conv-user-line { display: block; }
+.ecomai-cn .ecomai-col-started { color: var(--ecomai-text-secondary); font-size: 12.5px; }
+.ecomai-cn .ecomai-session-id { background: none; padding: 0; font-size: 11.5px; color: var(--ecomai-text-secondary); }
+
+/* state: a dot and a word */
+.ecomai-cn .ecomai-col-status .ecomai-badge { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px 3px 8px; border-radius: 999px !important; overflow: visible; border: 1px solid var(--ecomai-border-default); background: none; color: var(--ecomai-text-primary); font-size: 12px; font-weight: 500; line-height: 1.4; white-space: nowrap; }
+.ecomai-cn .ecomai-col-status .ecomai-badge::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--cn-idle); flex: none; }
+.ecomai-cn .ecomai-col-status .ecomai-badge-active::before { background: var(--cn-ok); --cn-ring: rgba(23, 166, 115, .45); animation: ecomai-cn-ring 2.4s ease-out infinite; }
+.ecomai-cn .ecomai-col-status .ecomai-badge-with_agent::before { background: var(--ecomai-primary); }
+.ecomai-cn .ecomai-col-status .ecomai-badge-escalated { border-color: color-mix(in srgb, var(--cn-bad) 55%, var(--ecomai-border-default)); background: color-mix(in srgb, var(--cn-bad) 9%, transparent); }
+.ecomai-cn .ecomai-col-status .ecomai-badge-escalated::before { background: var(--cn-bad); animation: ecomai-cn-ring 1.6s ease-out infinite; }
+.ecomai-cn .ecomai-col-status .ecomai-badge-idle, .ecomai-cn .ecomai-col-status .ecomai-badge-closed, .ecomai-cn .ecomai-col-status .ecomai-badge-archived { color: var(--ecomai-text-secondary); }
+.ecomai-cn .ecomai-col-status .ecomai-badge-blocked::before { background: var(--ecomai-text-primary); }
+.ecomai-cn .ecomai-col-status .ecomai-badge-archived::before { display: none; }
+.ecomai-cn .ecomai-handler-chip { display: inline-flex; align-items: center; gap: 6px; border-radius: 999px; border: 1px solid var(--ecomai-border-default); background: none; color: var(--ecomai-text-secondary); font-size: 12px; font-weight: 500; padding: 3px 10px; text-decoration: none; transition: border-color .2s, color .2s; }
+.ecomai-cn .ecomai-handler-chip:hover { border-color: var(--ecomai-primary); color: var(--ecomai-primary); }
+.ecomai-cn .ecomai-handler-chip--agent { color: var(--ecomai-text-primary); }
+.ecomai-cn .ecomai-handler-chip--unhandled { border-color: color-mix(in srgb, var(--cn-wait) 60%, var(--ecomai-border-default)); color: var(--ecomai-text-primary); }
+.ecomai-cn .ecomai-handler-chip--unhandled::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--cn-wait); }
+/* row buttons */
+.ecomai-cn td.ecomai-col-actions .ecomai-btn { width: 30px; height: 30px; padding: 0; display: inline-grid; place-items: center; border-radius: 9px; transition: transform .2s var(--cn-ease), border-color .2s, background .2s; }
+.ecomai-cn td.ecomai-col-actions .ecomai-btn:hover { transform: translateY(-1px); }
+.ecomai-cn tr.ecomai-conv-row[aria-expanded="true"] .ecomai-expand-conv svg { transform: rotate(180deg); }
+.ecomai-cn .ecomai-expand-conv svg { transition: transform .3s var(--cn-ease); }
+
+/* ---------- an opened conversation ---------- */
+.ecomai-cn tr.ecomai-conv-detail-row > td { padding: 0; background: color-mix(in srgb, var(--ecomai-primary) 3%, var(--ecomai-surface-elevated)); box-shadow: inset 3px 0 0 var(--ecomai-primary); }
+.ecomai-cn .ecomai-conv-detail-wrapper { padding: 16px 20px 20px; max-width: 980px; animation: ecomai-cn-open .35s var(--cn-ease); }
+.ecomai-cn .ecomai-conv-thread { background: var(--ecomai-surface-elevated); border: 1px solid var(--ecomai-border-default); border-radius: 12px; padding: 16px; }
+.ecomai-cn .ecomai-thread-bubble { border-radius: 14px; font-size: 13.5px; line-height: 1.5; box-shadow: none; }
+.ecomai-cn .ecomai-thread-msg.assistant .ecomai-thread-bubble { border-bottom-left-radius: 4px; max-width: 70ch; }
+.ecomai-cn .ecomai-thread-msg.user .ecomai-thread-bubble, .ecomai-cn .ecomai-thread-msg.agent .ecomai-thread-bubble { border-bottom-right-radius: 4px; }
+.ecomai-cn .ecomai-thread-timestamp { font-size: 11.5px; color: var(--ecomai-text-secondary); }
+.ecomai-cn .ecomai-tag-section, .ecomai-cn .ecomai-sentiment-section { border-top: 1px solid var(--ecomai-border-default); }
+.ecomai-cn .ecomai-tag-section-title { font-size: 12.5px; font-weight: 600; text-transform: none; letter-spacing: 0; color: var(--ecomai-text-secondary); }
+.ecomai-cn .ecomai-tag-badge { border-radius: 999px; }
+.ecomai-cn .ecomai-tag-removable { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+/* the buttons under the thread */
+.ecomai-cn .ecomai-conv-detail-wrapper .ecomai-conv-actions .ecomai-btn { border-radius: 10px; }
+
+/* ---------- pages ---------- */
+.ecomai-cn .ecomai-pagination a, .ecomai-cn .ecomai-pagination span { border-radius: 9px; }
+
+/* ---------- smaller screens ---------- */
+@media (max-width: 600px) {
+	.ecomai-cn .ecomai-conv-summary-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	.ecomai-cn .ecomai-conv-detail-wrapper { padding: 12px; }
+	.ecomai-cn .ecomai-conv-presets { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-right: -16px; padding-right: 16px; }
+	.ecomai-cn .ecomai-conv-presets::-webkit-scrollbar { display: none; }
+	.ecomai-cn .ecomai-preset-chip { flex: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.ecomai-cn *, .ecomai-cn *::before, .ecomai-cn *::after { animation-duration: .001s !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: .001s !important; }
+}
+

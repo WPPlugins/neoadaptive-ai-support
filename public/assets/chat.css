@@ -1,0 +1,1829 @@
+/* =============================================================
+   NeoAdaptive AI Support — Chat Widget Styles
+   ============================================================= */
+
+/* ---------- CSS Custom Properties (defaults) ---------- */
+:root {
+	--ecomai-primary:        #6366f1;
+	--ecomai-primary-dark:   #4f46e5;
+	--ecomai-primary-light:  #e0e7ff;
+	--ecomai-bg:             #ffffff;
+	--ecomai-bg-alt:         #f8fafc;
+	--ecomai-surface:        #f1f5f9;
+	--ecomai-text:           #1f2937;
+	--ecomai-text-muted:     #6b7280;
+	--ecomai-border:         #e5e7eb;
+	--ecomai-shadow:         0 8px 32px rgba(0,0,0,.14), 0 2px 8px rgba(0,0,0,.08);
+	--ecomai-font:           system-ui, -apple-system, 'Segoe UI', sans-serif;
+	--ecomai-radius-sm:      8px;
+	--ecomai-radius-md:      14px;
+	--ecomai-radius-lg:      20px;
+	--ecomai-radius-widget:  16px;
+	--ecomai-widget-width:   380px;
+	--ecomai-widget-height:  520px;
+	--ecomai-z:              999999;
+	--ecomai-transition:     .22s cubic-bezier(.4,0,.2,1);
+}
+
+/* ---------- Dark Theme ---------- */
+.ecomai-widget--dark {
+	--ecomai-bg:       #1e2430;
+	--ecomai-bg-alt:   #252d3d;
+	--ecomai-surface:  #2d3748;
+	--ecomai-text:     #f1f5f9;
+	--ecomai-text-muted: #94a3b8;
+	--ecomai-border:   #374151;
+}
+
+@media (prefers-color-scheme: dark) {
+	.ecomai-widget--auto {
+		--ecomai-bg:       #1e2430;
+		--ecomai-bg-alt:   #252d3d;
+		--ecomai-surface:  #2d3748;
+		--ecomai-text:     #f1f5f9;
+		--ecomai-text-muted: #94a3b8;
+		--ecomai-border:   #374151;
+	}
+}
+
+/* ---------- Widget Wrapper ---------- */
+.ecomai-widget {
+	position: fixed;
+	z-index:  var(--ecomai-z);
+	font-family: var(--ecomai-font);
+	font-size:   15px;
+	line-height: 1.5;
+	box-sizing:  border-box;
+}
+
+.ecomai-widget *,
+.ecomai-widget *::before,
+.ecomai-widget *::after {
+	box-sizing: inherit;
+}
+
+/* =============================================================
+   Theme isolation
+   -------------------------------------------------------------
+   Themes style bare elements (Storefront: button { padding … },
+   textarea { background … ; box-shadow … }). Inside the widget those
+   rules must not apply. Three parts, no !important:
+
+   1. Text properties are set once on the widget root, through its id, so
+      nothing is inherited from the theme's <body>.
+   2. A reset for controls, links, headings, lists and images. It is
+      written  .ecomai-widget :where(element)  = the weight of ONE class:
+      stronger than any theme rule on a bare element, and, because this
+      block sits at the top of the file, weaker than every component rule
+      below (same weight, later wins). A component never has to undo it.
+   3. The controls a visitor always sees (icon buttons, send, launcher,
+      text fields) have their selectors doubled
+      (.ecomai-x.ecomai-x) further down, so they also beat theme rules written
+      with an attribute or a state (input[type="text"], textarea:focus,
+      button:hover).
+
+   Checked with Storefront and Twenty Twenty-Five.
+   ============================================================= */
+#ecomai-chatbot-wrapper {
+	color:          var(--ecomai-text);
+	font-family:    var(--ecomai-font);
+	font-size:      15px;
+	font-weight:    400;
+	font-style:     normal;
+	line-height:    1.5;
+	letter-spacing: normal;
+	text-transform: none;
+	text-shadow:    none;
+	word-spacing:   normal;
+}
+
+.ecomai-widget :where(button, input, textarea, select) {
+	margin:         0;
+	font-family:    inherit;
+	font-size:      inherit;
+	font-style:     inherit;
+	font-weight:    inherit;
+	line-height:    inherit;
+	letter-spacing: inherit;
+	text-transform: none;
+	text-shadow:    none;
+	text-indent:    0;
+	color:          inherit;
+	vertical-align: baseline;
+	min-width:      0;
+	min-height:     0;
+	float:          none;
+	box-shadow:     none;
+	background-image: none;
+}
+
+.ecomai-widget :where(button) {
+	padding:            0;
+	border:             0;
+	border-radius:      0;
+	background-color:   transparent;
+	cursor:             pointer;
+	-webkit-appearance: none;
+	appearance:         none;
+}
+
+.ecomai-widget :where(textarea, select, input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"])) {
+	-webkit-appearance: none;
+	appearance:         none;
+}
+
+.ecomai-widget :where(a) {
+	box-shadow:  none;
+	text-shadow: none;
+	font-weight: inherit;
+}
+
+.ecomai-widget :where(h1, h2, h3, h4, h5, h6, p, ul, ol, li, figure, blockquote, label) {
+	font-family:    inherit;
+	letter-spacing: inherit;
+	text-transform: none;
+}
+
+.ecomai-widget :where(img, svg) {
+	box-shadow: none;
+}
+
+.ecomai-widget :where(svg) {
+	flex-shrink: 0;
+}
+
+.ecomai-widget--bottom-right { bottom: 24px; right: 24px; }
+.ecomai-widget--bottom-left  { bottom: 24px; left:  24px; }
+
+/* ---------- Floating Action Button ---------- */
+.ecomai-fab.ecomai-fab {
+	width:            60px;
+	height:           60px;
+	border-radius:    50%;
+	background:       var(--ecomai-primary);
+	color:            var(--ecomai-on-primary, #fff);
+	border:           none;
+	cursor:           pointer;
+	display:          flex;
+	align-items:      center;
+	justify-content:  center;
+	box-shadow:       0 4px 20px rgba(99,102,241,.4);
+	transition:       background var(--ecomai-transition), transform var(--ecomai-transition), box-shadow var(--ecomai-transition);
+	position:         relative;
+	outline:          none;
+	-webkit-tap-highlight-color: transparent;
+}
+
+.ecomai-fab.ecomai-fab:hover {
+	background: var(--ecomai-primary-dark);
+	transform:  translateY(-2px);
+	box-shadow: 0 8px 28px rgba(0,0,0,.30);
+}
+
+.ecomai-fab.ecomai-fab:focus-visible {
+	outline: 3px solid var(--ecomai-primary);
+	outline-offset: 3px;
+}
+
+.ecomai-fab.ecomai-fab::before {
+	content:       '';
+	position:      absolute;
+	inset:         -6px;
+	border-radius: 50%;
+	border:        2px solid var(--ecomai-primary);
+	opacity:       0;
+	animation:     ecomai-pulse 2.5s ease-in-out infinite;
+}
+
+@keyframes ecomai-pulse {
+	0%, 100% { transform: scale(.9); opacity: 0; }
+	50%       { transform: scale(1.15); opacity: .3; }
+}
+
+.ecomai-fab__icon { position: absolute; transition: opacity var(--ecomai-transition), transform var(--ecomai-transition); }
+.ecomai-fab__icon--close { opacity: 0; transform: rotate(-90deg) scale(.7); }
+
+.ecomai-widget--open .ecomai-fab__icon--open  { opacity: 0; transform: rotate(90deg) scale(.7); }
+.ecomai-widget--open .ecomai-fab__icon--close { opacity: 1; transform: rotate(0deg) scale(1); }
+
+/* Unread badge */
+.ecomai-badge-dot {
+	position:      absolute;
+	top:           4px;
+	right:         4px;
+	width:         18px;
+	height:        18px;
+	border-radius: 50%;
+	background:    #ef4444;
+	color:         #fff;
+	font-size:     11px;
+	font-weight:   600;
+	display:       flex;
+	align-items:   center;
+	justify-content: center;
+	border:        2px solid var(--ecomai-bg);
+}
+
+/* ---------- Unread alert signals ---------- */
+/* Strong, always-on pulse on the FAB while the customer has unread agent messages */
+.ecomai-fab--unread.ecomai-fab--unread {
+	box-shadow: 0 6px 24px rgba(239, 68, 68, .35), 0 0 0 0 rgba(239, 68, 68, .55);
+	animation: ecomai-fab-unread-pulse 1.6s ease-in-out infinite;
+}
+@keyframes ecomai-fab-unread-pulse {
+	0%, 100% { box-shadow: 0 6px 24px rgba(239, 68, 68, .35), 0 0 0 0   rgba(239, 68, 68, .55); }
+	50%       { box-shadow: 0 6px 24px rgba(239, 68, 68, .35), 0 0 0 14px rgba(239, 68, 68, 0);   }
+}
+/* One-shot bump animation on the badge each time the unread counter ticks */
+.ecomai-badge-dot--bump {
+	animation: ecomai-badge-bump 0.45s cubic-bezier(.22, 1, .36, 1);
+}
+@keyframes ecomai-badge-bump {
+	0%   { transform: scale(1);    }
+	30%  { transform: scale(1.45); }
+	60%  { transform: scale(.92);  }
+	100% { transform: scale(1);    }
+}
+
+/* Mute toggle in the panel header */
+.ecomai-mute-toggle .ecomai-mute-icon--on,
+.ecomai-mute-toggle .ecomai-mute-icon--off {
+	display: inline-block;
+}
+.ecomai-mute-toggle[aria-pressed="true"] .ecomai-mute-icon--on  { display: none; }
+.ecomai-mute-toggle[aria-pressed="true"] .ecomai-mute-icon--off { display: inline-block; }
+.ecomai-mute-toggle[aria-pressed="false"] .ecomai-mute-icon--off { display: none; }
+.ecomai-mute-toggle[aria-pressed="true"] {
+	color: rgba(255, 255, 255, .55);
+}
+
+/* ---------- Chat Panel ---------- */
+.ecomai-panel {
+	position:      absolute;
+	width:         var(--ecomai-widget-width);
+	height:        var(--ecomai-widget-height);
+	max-width:     calc(100vw - 32px);
+	max-height:    calc(100vh - 112px);
+	background:    var(--ecomai-bg);
+	border-radius: var(--ecomai-radius-widget);
+	box-shadow:    var(--ecomai-shadow);
+	display:       flex;
+	flex-direction: column;
+	overflow:      hidden;
+	pointer-events: none;
+	opacity:       0;
+}
+
+.ecomai-widget--bottom-right .ecomai-panel { bottom: 72px; right: 0; }
+.ecomai-widget--bottom-left  .ecomai-panel { bottom: 72px; left:  0; }
+
+/* --- Slide animation --- */
+.ecomai-widget--anim-slide .ecomai-panel {
+	transform: translateY(20px) scale(.97);
+	transition: opacity var(--ecomai-transition), transform var(--ecomai-transition);
+}
+.ecomai-widget--anim-slide.ecomai-widget--open .ecomai-panel {
+	transform: translateY(0) scale(1);
+}
+
+/* --- Fade animation --- */
+.ecomai-widget--anim-fade .ecomai-panel {
+	transform: none;
+	transition: opacity var(--ecomai-transition);
+}
+
+/* --- Bounce animation --- */
+.ecomai-widget--anim-bounce .ecomai-panel {
+	transform: scale(.8) translateY(20px);
+	transition: opacity .3s, transform .3s cubic-bezier(.34,1.56,.64,1);
+}
+.ecomai-widget--anim-bounce.ecomai-widget--open .ecomai-panel {
+	transform: scale(1) translateY(0);
+}
+
+.ecomai-widget--open .ecomai-panel {
+	opacity:        1;
+	pointer-events: auto;
+}
+
+/* ---------- Header ---------- */
+.ecomai-panel__header {
+	display:         flex;
+	align-items:     center;
+	gap:             10px;
+	padding:         16px;
+	background:      var(--ecomai-primary);
+	color:           var(--ecomai-on-primary, #fff);
+	flex-shrink:     0;
+}
+
+.ecomai-panel__avatar {
+	position:    relative;
+	flex-shrink: 0;
+}
+
+.ecomai-avatar-img,
+.ecomai-avatar-initials {
+	width:         40px;
+	height:        40px;
+	border-radius: 50%;
+	display:       flex;
+	align-items:   center;
+	justify-content: center;
+	font-weight:   700;
+	font-size:     16px;
+	color:         var(--ecomai-on-primary, #fff);
+	border:        2px solid rgba(255,255,255,.3);
+	object-fit:    cover;
+}
+
+.ecomai-status-dot {
+	position:      absolute;
+	bottom:        1px;
+	right:         1px;
+	width:         10px;
+	height:        10px;
+	background:    #22c55e;
+	border-radius: 50%;
+	border:        2px solid var(--ecomai-primary);
+}
+
+.ecomai-panel__header-info {
+	flex:           1;
+	min-width:      0;
+}
+
+.ecomai-panel__bot-name {
+	display:     block;
+	font-weight: 600;
+	font-size:   15px;
+	white-space: nowrap;
+	overflow:    hidden;
+	text-overflow: ellipsis;
+}
+
+.ecomai-panel__bot-status {
+	display:   block;
+	font-size: 12px;
+	opacity:   .9;
+	/* One line whatever the number of header buttons: the end is cut with "…" instead of making the header taller. */
+	white-space:   nowrap;
+	overflow:      hidden;
+	text-overflow: ellipsis;
+}
+
+.ecomai-panel__header-actions {
+	display:    flex;
+	gap:        4px;
+	flex-shrink: 0;
+}
+
+.ecomai-icon-btn.ecomai-icon-btn {
+	width:         32px;
+	height:        32px;
+	border-radius: 8px;
+	background:    transparent;
+	border:        none;
+	color:         rgba(255,255,255,.8);
+	cursor:        pointer;
+	display:       flex;
+	align-items:   center;
+	justify-content: center;
+	transition:    background var(--ecomai-transition), color var(--ecomai-transition);
+}
+
+.ecomai-icon-btn.ecomai-icon-btn:hover {
+	background: rgba(255,255,255,.15);
+	color:      #fff;
+}
+
+.ecomai-icon-btn.ecomai-icon-btn:focus-visible {
+	outline: 2px solid rgba(255,255,255,.8);
+	outline-offset: 1px;
+}
+
+/* ---------- Messages Area ---------- */
+.ecomai-messages {
+	flex:            1;
+	overflow-y:      auto;
+	padding:         16px 16px 8px;
+	display:         flex;
+	flex-direction:  column;
+	gap:             6px;
+	scroll-behavior: smooth;
+	background:      var(--ecomai-bg-alt);
+}
+
+.ecomai-messages::-webkit-scrollbar { width: 4px; }
+.ecomai-messages::-webkit-scrollbar-track { background: transparent; }
+.ecomai-messages::-webkit-scrollbar-thumb { background: var(--ecomai-border); border-radius: 4px; }
+
+/* Time separator */
+.ecomai-time-sep {
+	text-align:   center;
+	font-size:    11px;
+	line-height:  1.4;
+	color:        var(--ecomai-text-muted, #6b7280);
+	margin:       8px 0 4px;
+	position:     relative;
+}
+
+.ecomai-time-sep::before,
+.ecomai-time-sep::after {
+	content:    '';
+	position:   absolute;
+	top:        50%;
+	width:      28%;
+	height:     1px;
+	background: var(--ecomai-border, #e5e7eb);
+}
+
+.ecomai-time-sep::before { left: 0; }
+.ecomai-time-sep::after  { right: 0; }
+
+/* Message bubbles */
+.ecomai-msg {
+	display:        flex;
+	flex-direction: column;
+	max-width:      82%;
+	animation:      ecomai-msg-in .18s ease-out both;
+}
+
+@keyframes ecomai-msg-in {
+	from { opacity: 0; transform: translateY(8px); }
+	to   { opacity: 1; transform: translateY(0); }
+}
+
+.ecomai-msg--bot  { align-self: flex-start; align-items: flex-start; }
+.ecomai-msg--user { align-self: flex-end;   align-items: flex-end; }
+
+.ecomai-msg__bubble {
+	padding:       10px 14px;
+	border-radius: var(--ecomai-radius-md);
+	font-size:     14px;
+	line-height:   1.55;
+	word-break:    break-word;
+	position:      relative;
+}
+
+.ecomai-msg--bot .ecomai-msg__bubble {
+	background:    var(--ecomai-bg);
+	color:         var(--ecomai-text);
+	border:        1px solid var(--ecomai-border);
+	border-bottom-left-radius: var(--ecomai-radius-sm);
+}
+
+.ecomai-msg--user .ecomai-msg__bubble {
+	background:    var(--ecomai-primary);
+	color:         var(--ecomai-on-primary, #fff);
+	border-bottom-right-radius: var(--ecomai-radius-sm);
+}
+
+.ecomai-msg__time {
+	font-size:  11px;
+	color:      var(--ecomai-text-muted);
+	margin-top: 4px;
+	padding:    0 4px;
+}
+
+/* =========================================================
+   Read receipts
+   WhatsApp/Messenger-style ✓ (delivered) and ✓✓ (read) ticks
+   shown beneath user-authored bubbles. Glyphs are painted via
+   CSS pseudo-elements so JS can update state with class toggles
+   only (no innerHTML churn). Right-aligned because user bubbles
+   sit at align-self: flex-end on the message column.
+========================================================= */
+.ecomai-msg__ticks {
+	font-size:    11px;
+	line-height:  1;
+	margin-top:   2px;
+	padding:      0 4px;
+	display:      inline-block;
+	letter-spacing: -2px;  /* Tightens the ✓✓ pair so it reads as one glyph */
+	user-select:  none;
+	-webkit-user-select: none;
+	transition:   color 0.18s ease;
+}
+
+.ecomai-msg__ticks--delivered::before {
+	content: "\2713";       /* ✓ — single check, "delivered" state */
+	color:   var(--ecomai-text-muted);
+}
+
+.ecomai-msg__ticks--read::before {
+	content: "\2713\2713";  /* ✓✓ — paired checks, "read" state */
+	color:   var(--ecomai-primary, #5c6bc0);
+	font-weight: 600;
+}
+
+.ecomai-widget--dark .ecomai-msg__ticks--delivered::before,
+.ecomai-widget--auto .ecomai-msg__ticks--delivered::before {
+	color: rgba(255, 255, 255, 0.45);
+}
+
+.ecomai-widget--dark .ecomai-msg__ticks--read::before,
+.ecomai-widget--auto .ecomai-msg__ticks--read::before {
+	color: var(--ecomai-primary, #818cf8);
+}
+
+@media (prefers-color-scheme: dark) {
+	.ecomai-widget--auto .ecomai-msg__ticks--delivered::before {
+		color: rgba(255, 255, 255, 0.45);
+	}
+	.ecomai-widget--auto .ecomai-msg__ticks--read::before {
+		color: var(--ecomai-primary, #818cf8);
+	}
+}
+
+/* Links inside chat bubbles */
+.ecomai-msg__bubble a.ecomai-link {
+	color: var(--ecomai-primary, #5c6bc0);
+	text-decoration: underline;
+	text-underline-offset: 2px;
+	word-break: break-all;
+}
+.ecomai-msg__bubble a.ecomai-link:hover {
+	opacity: 0.8;
+}
+.ecomai-msg--user .ecomai-msg__bubble a.ecomai-link {
+	color: #fff;
+}
+
+/* PDF document links */
+.ecomai-msg__bubble a.ecomai-link[href$=".pdf"]::before {
+	content: "\1F4C4 ";
+}
+
+/* Override theme styling for italic/emphasis text - keep normal color */
+.ecomai-msg__bubble em,
+.ecomai-msg__bubble i {
+	color: inherit !important;
+	font-style: italic;
+}
+.ecomai-msg--bot .ecomai-msg__bubble em,
+.ecomai-msg--bot .ecomai-msg__bubble i {
+	color: var(--ecomai-text) !important;
+}
+.ecomai-msg--user .ecomai-msg__bubble em,
+.ecomai-msg--user .ecomai-msg__bubble i {
+	color: #fff !important;
+}
+
+/* Lists inside chat bubbles */
+.ecomai-msg__bubble ul.ecomai-list,
+.ecomai-msg__bubble ol.ecomai-list {
+	margin:         6px 0 4px 0;
+	padding-left:   18px;
+	list-style-position: outside;
+}
+.ecomai-msg__bubble ul.ecomai-list { list-style-type: none; padding-left: 0; }
+.ecomai-msg__bubble ol.ecomai-list { list-style-type: decimal; }
+
+.ecomai-msg__bubble .ecomai-list li {
+	padding:        5px 0;
+	line-height:    1.5;
+	border-bottom:  1px solid var(--ecomai-border);
+}
+.ecomai-msg__bubble .ecomai-list li:last-child {
+	border-bottom:  none;
+}
+
+/* Product-style links inside list items */
+.ecomai-msg__bubble .ecomai-list li a.ecomai-link {
+	color:               var(--ecomai-primary-ink, var(--ecomai-primary));
+	text-decoration:     none;
+	font-weight:         500;
+	word-break:          break-word;
+}
+.ecomai-msg__bubble .ecomai-list li a.ecomai-link:hover {
+	text-decoration: underline;
+	opacity:         1;
+}
+
+/* Headings inside chat bubbles */
+.ecomai-msg__bubble .ecomai-heading {
+	font-size:   14px;
+	font-weight: 600;
+	margin:      8px 0 4px;
+	line-height: 1.4;
+}
+.ecomai-msg__bubble .ecomai-heading:first-child {
+	margin-top: 0;
+}
+
+/* Strong inside bubbles */
+.ecomai-msg__bubble strong {
+	font-weight: 600;
+}
+
+/* ---------- Typing Indicator ---------- */
+.ecomai-typing {
+	display:     flex;
+	align-items: center;
+	gap:         10px;
+	padding:     8px 16px 4px;
+	background:  var(--ecomai-bg-alt);
+}
+
+.ecomai-typing__avatar {
+	width:         30px;
+	height:        30px;
+	border-radius: 50%;
+	overflow:      hidden;
+	flex-shrink:   0;
+}
+
+.ecomai-typing__avatar img,
+.ecomai-typing__avatar span {
+	width:  100%;
+	height: 100%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 12px;
+	font-weight: 700;
+	color: #fff;
+}
+
+.ecomai-typing__dots {
+	display:     flex;
+	gap:         5px;
+	padding:     10px 14px;
+	background:  var(--ecomai-bg);
+	border:      1px solid var(--ecomai-border);
+	border-radius: var(--ecomai-radius-md);
+	border-bottom-left-radius: var(--ecomai-radius-sm);
+}
+
+.ecomai-typing__dots span {
+	width:         7px;
+	height:        7px;
+	border-radius: 50%;
+	background:    var(--ecomai-text-muted);
+	animation:     ecomai-bounce .9s ease-in-out infinite;
+}
+
+.ecomai-typing__dots span:nth-child(2) { animation-delay: .15s; }
+.ecomai-typing__dots span:nth-child(3) { animation-delay: .3s; }
+
+@keyframes ecomai-bounce {
+	0%, 80%, 100% { transform: translateY(0); opacity: .5; }
+	40%            { transform: translateY(-6px); opacity: 1; }
+}
+
+/* ---------- Quick-Reply Chips ---------- */
+.ecomai-chips {
+	display:       flex;
+	flex-wrap:     wrap;
+	gap:           8px;
+	padding:       8px 16px;
+	flex-shrink:   0;
+	background:    var(--ecomai-bg-alt);
+}
+
+.ecomai-chip {
+	padding:         6px 14px;
+	border-radius:   999px;
+	border:          1.5px solid var(--ecomai-primary-ink, var(--ecomai-primary));
+	color:           var(--ecomai-primary-ink, var(--ecomai-primary));
+	background:      transparent;
+	font-size:       13px;
+	font-family:     inherit;
+	cursor:          pointer;
+	white-space:     normal;
+	word-break:      break-word;
+	text-align:      left;
+	transition:      background var(--ecomai-transition), color var(--ecomai-transition);
+}
+
+.ecomai-chip:hover {
+	background: var(--ecomai-primary);
+	color:      var(--ecomai-on-primary, #fff);
+}
+
+.ecomai-chip:focus-visible {
+	outline: 2px solid var(--ecomai-primary);
+	outline-offset: 2px;
+}
+
+/* ---------- Order Lookup Form ---------- */
+.ecomai-order-form {
+	padding:        12px 16px;
+	background:     var(--ecomai-surface);
+	border-top:     1px solid var(--ecomai-border);
+	flex-shrink:    0;
+}
+
+.ecomai-order-form__head {
+	display:         flex;
+	align-items:     center;
+	justify-content: space-between;
+	gap:             8px;
+	margin:          -6px -8px 6px 0;
+}
+
+.ecomai-order-form__title.ecomai-order-form__title {
+	margin:      0;
+	font-size:   14px;
+	font-weight: 600;
+	color:       var(--ecomai-text);
+}
+
+.ecomai-order-form__close.ecomai-order-form__close {
+	display:         inline-flex;
+	align-items:     center;
+	justify-content: center;
+	width:           44px;
+	height:          44px;
+	min-width:       44px;
+	padding:         0;
+	margin:          0;
+	border:          0;
+	border-radius:   var(--ecomai-radius-sm);
+	background:      transparent;
+	color:           var(--ecomai-text-muted);
+	cursor:          pointer;
+	box-shadow:      none;
+}
+
+.ecomai-order-form__close.ecomai-order-form__close:hover {
+	background: var(--ecomai-border);
+	color:      var(--ecomai-text);
+}
+
+.ecomai-order-form__close.ecomai-order-form__close:focus-visible {
+	outline:        2px solid var(--ecomai-primary);
+	outline-offset: 1px;
+}
+
+.ecomai-order-form__error.ecomai-order-form__error {
+	margin:        0 0 8px;
+	padding:       8px 10px;
+	border-radius: var(--ecomai-radius-sm);
+	background:    #fef2f2;
+	color:         #991b1b;
+	font-size:     13px;
+	line-height:   1.4;
+}
+
+.ecomai-order-form__error[hidden] {
+	display: none;
+}
+
+.ecomai-order-form__label {
+	display:     block;
+	font-size:   12px;
+	font-weight: 500;
+	color:       var(--ecomai-text-muted);
+	margin-bottom: 4px;
+}
+
+.ecomai-order-input.ecomai-order-input {
+	width:           100%;
+	padding:         8px 12px;
+	border:          1.5px solid var(--ecomai-border);
+	border-radius:   var(--ecomai-radius-sm);
+	font-family:     inherit;
+	font-size:       14px;
+	color:           var(--ecomai-text);
+	background:      var(--ecomai-bg);
+	margin-bottom:   8px;
+	transition:      border-color var(--ecomai-transition);
+}
+
+.ecomai-order-input.ecomai-order-input:focus {
+	outline:      none;
+	border-color: var(--ecomai-primary);
+}
+
+.ecomai-order-submit.ecomai-order-submit {
+	width:         100%;
+	padding:       9px;
+	background:    var(--ecomai-primary);
+	color:         var(--ecomai-on-primary, #fff);
+	border:        none;
+	border-radius: var(--ecomai-radius-sm);
+	font-family:   inherit;
+	font-size:     14px;
+	font-weight:   600;
+	cursor:        pointer;
+	transition:    background var(--ecomai-transition);
+}
+
+.ecomai-order-submit:hover { background: var(--ecomai-primary-dark); }
+
+/* ---------- Input Area ---------- */
+.ecomai-input-area {
+	display:      flex;
+	align-items:  flex-end;
+	gap:          10px;
+	padding:      12px 16px;
+	background:   var(--ecomai-bg);
+	border-top:   1px solid var(--ecomai-border);
+	flex-shrink:  0;
+}
+
+.ecomai-textarea.ecomai-textarea {
+	flex:         1;
+	min-height:   40px;
+	max-height:   120px;
+	padding:      10px 14px;
+	border:       1.5px solid var(--ecomai-border);
+	border-radius: var(--ecomai-radius-sm);
+	resize:       none;
+	font-family:  inherit;
+	font-size:    14px;
+	color:        var(--ecomai-text);
+	background:   var(--ecomai-bg);
+	line-height:  1.5;
+	overflow-y:   auto;
+	transition:   border-color var(--ecomai-transition);
+	scrollbar-width: none;
+}
+
+.ecomai-textarea::-webkit-scrollbar { display: none; }
+
+.ecomai-textarea.ecomai-textarea:focus {
+	outline:      none;
+	border-color: var(--ecomai-primary);
+}
+
+.ecomai-textarea::placeholder { color: var(--ecomai-text-muted); }
+
+.ecomai-send-btn.ecomai-send-btn {
+	width:         42px;
+	height:        42px;
+	flex-shrink:   0;
+	border-radius: var(--ecomai-radius-sm);
+	background:    var(--ecomai-primary);
+	color:         var(--ecomai-on-primary, #fff);
+	border:        none;
+	cursor:        pointer;
+	display:       flex;
+	align-items:   center;
+	justify-content: center;
+	transition:    background var(--ecomai-transition), transform var(--ecomai-transition), opacity var(--ecomai-transition);
+}
+
+.ecomai-send-btn.ecomai-send-btn:hover:not(:disabled) {
+	background: var(--ecomai-primary-dark);
+	transform:  translateY(-1px);
+}
+
+.ecomai-send-btn.ecomai-send-btn:disabled {
+	opacity:  .4;
+	cursor:   not-allowed;
+	transform: none;
+}
+
+.ecomai-send-btn.ecomai-send-btn:focus-visible {
+	outline: 2px solid var(--ecomai-primary);
+	outline-offset: 2px;
+}
+
+/* ---------- Footer ---------- */
+.ecomai-footer {
+	text-align:  center;
+	padding:     6px 16px 10px;
+	background:  var(--ecomai-bg);
+	flex-shrink: 0;
+}
+
+.ecomai-powered-by {
+	font-size:  11px;
+	/* --ecomai-footer-text-color is set by the server: the chosen footer colour,
+	   otherwise one that contrasts with the background. */
+	color:      var(--ecomai-footer-text-color, rgba(0, 0, 0, 0.55));
+}
+/* Anchor inside the powered-by footer inherits the resolved color so
+   admin-supplied <a> links stay readable on any background. */
+.ecomai-powered-by a {
+	color:           inherit;
+	text-decoration: underline;
+}
+.ecomai-powered-by a:hover {
+	opacity: 0.85;
+}
+
+/* The AI notice above the credit line (EU AI Act, Article 50). */
+.ecomai-ai-notice {
+	margin:      0;
+	font-size:   11px;
+	line-height: 1.4;
+	color:       var(--ecomai-footer-text-color, rgba(0, 0, 0, 0.55));
+}
+.ecomai-ai-notice + .ecomai-powered-by {
+	display:    block;
+	margin-top: 2px;
+}
+
+/* ---------- Error message ---------- */
+.ecomai-msg--error .ecomai-msg__bubble {
+	background:  #fef2f2;
+	color:       #b91c1c;
+	border-color: #fecaca;
+}
+
+.ecomai-widget--dark .ecomai-msg--error .ecomai-msg__bubble {
+	background:  #3b1010;
+	color:       #fca5a5;
+	border-color: #7f1d1d;
+}
+
+/* System/Status message styling - Yellow background */
+.ecomai-msg--system {
+	justify-content: center;
+	width: 100%;
+}
+
+.ecomai-msg--system .ecomai-msg__bubble {
+	background:  #fef3c7;
+	color:       #92400e;
+	border:      1px solid #fbbf24;
+	font-size:   12px;
+	padding:     10px 14px;
+	max-width:   80%;
+	text-align:  center;
+	font-weight: 500;
+}
+
+.ecomai-widget--dark .ecomai-msg--system .ecomai-msg__bubble {
+	background:  #78350f;
+	color:       #fcd34d;
+	border-color: #f59e0b;
+}
+
+/* ---------- Mobile Full-Screen ---------- */
+@media (max-width: 480px) {
+	.ecomai-widget--mobile-fullscreen .ecomai-panel,
+	.ecomai-widget--bottom-right .ecomai-panel,
+	.ecomai-widget--bottom-left  .ecomai-panel {
+		position:      fixed;
+		inset:         0;
+		width:         100%;
+		height:        100%;
+		border-radius: 0;
+		bottom:        0 !important;
+		right:         0 !important;
+		left:          0 !important;
+		/* The desktop caps (viewport minus margins) do not apply full screen. */
+		max-width:     none;
+		max-height:    none;
+	}
+
+	.ecomai-widget--bottom-right,
+	.ecomai-widget--bottom-left {
+		bottom: 16px;
+		right:  16px;
+		left:   auto;
+	}
+
+	.ecomai-widget--bottom-left {
+		right: auto;
+		left:  16px;
+	}
+}
+
+/* ---------- Product cards under a reply ----------
+   Only the products the reply names, six at most (chat.js). Compact tiles:
+   three per row in the default panel, two in a narrow one. */
+.ecomai-product-grid {
+	display:               grid;
+	grid-template-columns: repeat(auto-fill, minmax(76px, 1fr));
+	gap:                   8px;
+	margin-top:            10px;
+	width:                 100%;
+}
+
+.ecomai-product-grid[data-count="1"] { grid-template-columns: minmax(0, 132px); }
+.ecomai-product-grid[data-count="2"] { grid-template-columns: repeat(2, minmax(0, 132px)); }
+
+.ecomai-product-grid .ecomai-product-card {
+	display:         flex;
+	flex-direction:  column;
+	gap:             4px;
+	min-width:       0;
+	padding:         6px;
+	border:          1px solid var(--ecomai-border, #e5e7eb);
+	border-radius:   8px;
+	background:      var(--ecomai-bg, #ffffff);
+	color:           var(--ecomai-text, #1f2937);
+	text-decoration: none;
+	box-shadow:      none;
+	transition:      border-color var(--ecomai-transition), box-shadow var(--ecomai-transition);
+}
+
+.ecomai-product-grid .ecomai-product-card:hover,
+.ecomai-product-grid .ecomai-product-card:focus-visible {
+	border-color: var(--ecomai-primary, #6366f1);
+	box-shadow:   0 2px 8px rgba(99, 102, 241, .15);
+	outline:      none;
+}
+
+.ecomai-product-card__thumb {
+	display:       block;
+	width:         100%;
+	aspect-ratio:  1;
+	border-radius: 6px;
+	overflow:      hidden;
+	background:    var(--ecomai-surface, #f1f5f9);
+}
+
+.ecomai-product-card__thumb img {
+	display:    block;
+	width:      100%;
+	height:     100%;
+	max-width:  none;
+	margin:     0;
+	border:     0;
+	border-radius: 0;
+	object-fit: cover;
+}
+
+.ecomai-product-card__name {
+	display:            -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow:           hidden;
+	font-size:          12px;
+	font-weight:        600;
+	line-height:        1.3;
+	color:              var(--ecomai-text, #1f2937);
+	overflow-wrap:      anywhere;
+}
+
+.ecomai-product-card__price {
+	margin-top:  auto;
+	font-size:   12px;
+	line-height: 1.3;
+	color:       var(--ecomai-text-muted, #6b7280);
+}
+
+.ecomai-product-card__price del {
+	font-size:       11px;
+	opacity:         .75;
+	text-decoration: line-through;
+}
+
+.ecomai-product-card__price-now {
+	font-weight: 600;
+	color:       var(--ecomai-primary, #6366f1);
+	overflow-wrap: anywhere;
+}
+
+/* Inline widget ([ecomai_chatbot mode="inline"]): same tiles.
+   Its dark theme is a class on its own root, with its own colours. */
+#ecomai-chatbot-inline .ecomai-time-sep {
+	align-self: stretch;
+	flex-shrink: 0;
+}
+
+/* The inline widget can be very wide: keep three tiles per row at most,
+   so the bubble does not stretch across the page around small tiles. */
+#ecomai-chatbot-inline .ecomai-product-grid {
+	max-width: 300px;
+}
+
+/* The inline widget is inside the theme's content area, whose link rules
+   (underline, link colour) are heavier than a two-class selector. */
+#ecomai-chatbot-inline .ecomai-product-grid .ecomai-product-card,
+#ecomai-chatbot-inline .ecomai-product-grid .ecomai-product-card:hover,
+#ecomai-chatbot-inline .ecomai-product-grid .ecomai-product-card:focus {
+	color:           var(--ecomai-text, #1f2937);
+	text-decoration: none;
+}
+
+#ecomai-chatbot-inline.ecomai-theme--dark .ecomai-time-sep { color: #9ca3af; }
+#ecomai-chatbot-inline.ecomai-theme--dark .ecomai-time-sep::before,
+#ecomai-chatbot-inline.ecomai-theme--dark .ecomai-time-sep::after { background: #4b5563; }
+
+#ecomai-chatbot-inline.ecomai-theme--dark .ecomai-product-grid .ecomai-product-card {
+	background:   #1f2937;
+	border-color: #4b5563;
+	color:        #f3f4f6;
+}
+
+#ecomai-chatbot-inline.ecomai-theme--dark .ecomai-product-card__name  { color: #f3f4f6; }
+#ecomai-chatbot-inline.ecomai-theme--dark .ecomai-product-card__price { color: #d1d5db; }
+#ecomai-chatbot-inline.ecomai-theme--dark .ecomai-product-card__thumb { background: #374151; }
+#ecomai-chatbot-inline.ecomai-theme--dark .ecomai-product-card__price-now { color: #a5b4fc; }
+
+/* Phones (both widgets): the bubble that carries tiles takes the full row,
+   and the tiles sit three per row, so six products are two rows, not three
+   rows with an orphan. One or two products keep their capped width. */
+@media (max-width: 480px) {
+	.ecomai-msg:has(.ecomai-product-grid),
+	.ecomai-msg__bubble:has(> .ecomai-product-grid) {
+		max-width: 100%;
+	}
+
+	.ecomai-product-grid {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap:                   6px;
+	}
+
+	#ecomai-chatbot-inline .ecomai-product-grid {
+		max-width: none;
+	}
+
+	.ecomai-product-grid .ecomai-product-card {
+		padding: 5px;
+	}
+
+	.ecomai-product-card__name,
+	.ecomai-product-card__price {
+		font-size: 11.5px;
+	}
+
+	.ecomai-product-card__price del {
+		display:   block;
+		font-size: 10.5px;
+	}
+}
+
+/* Present for screen readers, not printed. */
+.ecomai-sr-only {
+	position:    absolute;
+	width:       1px;
+	height:      1px;
+	margin:      -1px;
+	padding:     0;
+	border:      0;
+	overflow:    hidden;
+	clip:        rect(0 0 0 0);
+	clip-path:   inset(50%);
+	white-space: nowrap;
+}
+
+/* ---------- Contact Form (Escalation) ---------- */
+.ecomai-msg--form .ecomai-msg__bubble {
+	max-width: 95%;
+	width: 95%;
+	background: var(--ecomai-bg);
+	border: 1px solid var(--ecomai-border);
+	padding: 24px;
+	border-radius: var(--ecomai-radius-lg);
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.ecomai-form-title {
+	font-size: 18px;
+	font-weight: 600;
+	margin-bottom: 16px;
+	color: var(--ecomai-text);
+}
+
+.ecomai-contact-form {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+	width: 100%;
+}
+
+.ecomai-form-group {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
+/* GDPR consent row — checkbox + label side by side */
+.ecomai-form-group--gdpr {
+	flex-direction: row !important;
+	align-items: flex-start !important;
+	gap: 10px !important;
+}
+.ecomai-form-group--gdpr input[type="checkbox"] {
+	width: 16px !important;
+	height: 16px !important;
+	min-width: 16px;
+	flex-shrink: 0;
+	margin: 3px 0 0 0;
+	accent-color: var(--ecomai-primary, #6366f1);
+	cursor: pointer;
+}
+.ecomai-form-group--gdpr label {
+	font-size: 12px;
+	color: var(--ecomai-text-muted, #6b7280);
+	line-height: 1.4;
+	cursor: pointer;
+	margin: 0;
+}
+
+.ecomai-form-label {
+	font-size: 13px;
+	font-weight: 500;
+	color: var(--ecomai-text);
+	margin: 0;
+}
+
+.ecomai-form-input.ecomai-form-input {
+	width: 100%;
+	padding: 10px 12px;
+	border: 1.5px solid var(--ecomai-border);
+	border-radius: var(--ecomai-radius-sm);
+	font-size: 14px;
+	font-family: inherit;
+	color: var(--ecomai-text);
+	background: var(--ecomai-bg);
+	transition: border-color var(--ecomai-transition), box-shadow var(--ecomai-transition);
+	box-sizing: border-box;
+}
+
+.ecomai-form-input.ecomai-form-textarea {
+	min-height: 72px;
+	resize: vertical;
+	line-height: 1.45;
+}
+
+.ecomai-form-input.ecomai-form-input:focus {
+	outline: none;
+	border-color: var(--ecomai-primary);
+	box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+}
+
+.ecomai-widget--dark.ecomai-widget--dark .ecomai-form-input {
+	background: var(--ecomai-surface);
+	border-color: var(--ecomai-border);
+	color: var(--ecomai-text);
+}
+
+.ecomai-widget--dark.ecomai-widget--dark .ecomai-form-input:focus {
+	border-color: var(--ecomai-primary);
+	box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+}
+
+.ecomai-form-buttons {
+	display: flex;
+	gap: 12px;
+	margin-top: 20px;
+	justify-content: center;
+	width: 100%;
+}
+
+.ecomai-form-btn {
+	padding: 12px 28px;
+	border: none;
+	border-radius: var(--ecomai-radius-sm);
+	font-size: 14px;
+	font-weight: 600;
+	cursor: pointer;
+	transition: all var(--ecomai-transition);
+	font-family: inherit;
+	min-width: 120px;
+	text-transform: capitalize;
+}
+
+.ecomai-form-btn-primary {
+	background: var(--ecomai-primary, #6366f1);
+	background-color: var(--ecomai-primary, #6366f1);
+	color: var(--ecomai-on-primary, #fff);
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+	border: none;
+	opacity: 1;
+}
+
+.ecomai-form-btn-primary:hover:not(:disabled) {
+	background: var(--ecomai-primary-dark, #4f46e5);
+	background-color: var(--ecomai-primary-dark, #4f46e5);
+	opacity: 1;
+	transform: translateY(-2px);
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+.ecomai-form-btn-primary:active:not(:disabled) {
+	transform: translateY(0);
+	box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2) !important;
+}
+
+.ecomai-form-btn-primary:disabled {
+	opacity: 0.5;
+	cursor: not-allowed;
+	box-shadow: none;
+}
+
+.ecomai-form-btn-secondary {
+	background: var(--ecomai-surface);
+	color: var(--ecomai-text);
+	border: 1px solid var(--ecomai-border);
+}
+
+.ecomai-form-btn-secondary:hover:not(:disabled) {
+	background: var(--ecomai-bg-alt);
+	border-color: var(--ecomai-text-muted);
+}
+
+.ecomai-widget--dark .ecomai-form-btn-secondary {
+	background: var(--ecomai-surface);
+	color: var(--ecomai-text);
+	border-color: var(--ecomai-border);
+}
+
+.ecomai-widget--dark .ecomai-form-btn-secondary:hover:not(:disabled) {
+	background: var(--ecomai-border);
+	border-color: var(--ecomai-text-muted);
+}
+
+.ecomai-form-error {
+	background: #fee2e2;
+	color: #b91c1c;
+	border: 1px solid #fecaca;
+	padding: 12px;
+	border-radius: var(--ecomai-radius-sm);
+	font-size: 13px;
+	margin-bottom: 12px;
+}
+
+.ecomai-widget--dark .ecomai-form-error {
+	background: #3b1010;
+	color: #fca5a5;
+	border-color: #7f1d1d;
+}
+
+/* ---------- Satisfaction Rating Widget ---------- */
+.ecomai-satisfaction-wrapper {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 16px;
+	padding: 16px 12px;
+	background: var(--ecomai-surface);
+	border-radius: var(--ecomai-radius);
+	border: 1px solid var(--ecomai-border);
+	margin: 12px;
+	animation: slideUp 0.3s ease-out;
+}
+
+.ecomai-widget--dark .ecomai-satisfaction-wrapper {
+	background: var(--ecomai-surface);
+	border-color: var(--ecomai-border);
+}
+
+.ecomai-satisfaction-prompt {
+	font-size: 14px;
+	font-weight: 500;
+	color: var(--ecomai-text);
+	text-align: center;
+	transition: all 0.3s ease;
+}
+
+.ecomai-satisfaction-prompt.ecomai-satisfaction-success {
+	color: #059669;
+	font-weight: 600;
+}
+
+.ecomai-widget--dark .ecomai-satisfaction-prompt.ecomai-satisfaction-success {
+	color: #10b981;
+}
+
+.ecomai-satisfaction-stars {
+	display: flex;
+	gap: 8px;
+	justify-content: center;
+}
+
+.ecomai-satisfaction-star {
+	background: none;
+	border: none;
+	font-size: 28px;
+	cursor: pointer;
+	color: #d1d5db;
+	transition: all 0.15s ease;
+	padding: 4px;
+	line-height: 1;
+	appearance: none;
+	-webkit-appearance: none;
+}
+
+.ecomai-widget--dark .ecomai-satisfaction-star {
+	color: #4b5563;
+}
+
+.ecomai-satisfaction-star:hover {
+	transform: scale(1.1);
+}
+
+.ecomai-satisfaction-star--hover,
+.ecomai-satisfaction-star--selected {
+	color: #fbbf24;
+	text-shadow: 0 0 8px rgba(251, 191, 36, 0.4);
+}
+
+.ecomai-satisfaction-star--hover {
+	transform: scale(1.15);
+}
+
+.ecomai-satisfaction-actions {
+	display: flex;
+	gap: 8px;
+	justify-content: center;
+	width: 100%;
+	flex-wrap: wrap;
+}
+
+.ecomai-satisfaction-actions .ecomai-btn {
+	flex: 1;
+	min-width: 80px;
+}
+
+.ecomai-btn:disabled {
+	opacity: 0.5;
+	cursor: not-allowed;
+}
+
+@keyframes slideUp {
+	from {
+		opacity: 0;
+		transform: translateY(12px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+/* =========================================================
+   Checkout card (the button under a reply that sends the customer to the checkout)
+========================================================= */
+
+.ecomai-msg--commerce {
+	padding: 4px 16px;
+	animation: ecomai-msg-in 0.2s ease-out;
+}
+
+.ecomai-commerce-card {
+	background: var(--ecomai-bg, #fff);
+	border: 1px solid var(--ecomai-border, #e5e7eb);
+	border-radius: 12px;
+	overflow: hidden;
+	font-size: 13px;
+	line-height: 1.4;
+	box-shadow: 0 1px 3px rgba(0,0,0,.06);
+}
+
+.ecomai-commerce-btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	text-decoration: none;
+	font-weight: 600;
+	font-size: 12px;
+	border-radius: 8px;
+	padding: 8px 14px;
+	transition: opacity .15s, transform .1s;
+	cursor: pointer;
+	border: none;
+	text-align: center;
+}
+
+.ecomai-commerce-btn:hover {
+	opacity: .9;
+	transform: translateY(-1px);
+}
+
+.ecomai-commerce-btn--checkout {
+	background: linear-gradient(135deg, var(--ecomai-primary, #6366f1) 0%, var(--ecomai-secondary, #8b5cf6) 100%);
+	color: var(--ecomai-on-primary, #fff) !important;
+	white-space: nowrap;
+}
+
+.ecomai-commerce-btn--cart {
+	background: transparent;
+	color: var(--ecomai-primary, #6366f1) !important;
+	border: 1px solid var(--ecomai-primary, #6366f1);
+	white-space: nowrap;
+}
+
+.ecomai-commerce-btn--lg {
+	padding: 12px 20px;
+	font-size: 14px;
+	width: 100%;
+	justify-content: center;
+}
+
+.ecomai-commerce-card--checkout {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	padding: 14px;
+}
+
+/* Dark mode overrides */
+.ecomai-widget--dark .ecomai-commerce-card,
+.ecomai-widget--auto .ecomai-commerce-card {
+	border-color: #374151;
+	background: #1f2937;
+}
+
+@media (prefers-color-scheme: dark) {
+	.ecomai-widget--auto .ecomai-commerce-card { border-color: #374151; background: #1f2937; }
+}
+
+/* ============================================================ */
+/* Email Transcript                                             */
+/* Inline confirmation strip rendered into the messages area    */
+/* when the customer clicks the ✉️ envelope button in the      */
+/* widget header. Wraps a mini email-collection form with a    */
+/* GDPR consent checkbox (when no email is on file yet).        */
+/* ============================================================ */
+.ecomai-email-transcript-strip {
+	width:           100%;
+	display:         block;
+	padding:         0 8px;
+	margin:          6px 0;
+	box-sizing:      border-box;
+}
+
+.ecomai-email-transcript-card {
+	background:      var(--ecomai-bg, #fff);
+	border:          1px solid var(--ecomai-border, #e5e7eb);
+	border-radius:   12px;
+	padding:         14px 16px;
+	box-shadow:      0 2px 6px rgba(0, 0, 0, 0.04);
+	display:         flex;
+	flex-direction:  column;
+	gap:             10px;
+}
+
+.ecomai-email-transcript-prompt {
+	font-size:       13.5px;
+	line-height:     1.45;
+	color:           var(--ecomai-text, #1f2937);
+	margin:          0;
+}
+
+.ecomai-email-transcript-input.ecomai-email-transcript-input {
+	width:           100%;
+	box-sizing:      border-box;
+	padding:         10px 12px;
+	border-radius:   8px;
+	border:          1px solid var(--ecomai-border, #d1d5db);
+	font-size:       14px;
+	color:           var(--ecomai-text, #1f2937);
+	background:      var(--ecomai-bg, #fff);
+	transition:      border-color 0.15s, box-shadow 0.15s;
+}
+
+.ecomai-email-transcript-input.ecomai-email-transcript-input:focus {
+	outline:         none;
+	border-color:    var(--ecomai-primary, #6366f1);
+	box-shadow:      0 0 0 3px rgba(99, 102, 241, 0.15);
+}
+
+.ecomai-email-transcript-consent {
+	display:         flex;
+	align-items:     flex-start;
+	gap:             8px;
+	font-size:       12.5px;
+	line-height:     1.4;
+	color:           var(--ecomai-text-muted, #6b7280);
+}
+
+.ecomai-email-transcript-consent input[type="checkbox"] {
+	margin-top:      2px;
+	flex-shrink:     0;
+	accent-color:    var(--ecomai-primary, #6366f1);
+	cursor:          pointer;
+}
+
+.ecomai-email-transcript-consent label {
+	cursor:          pointer;
+}
+
+.ecomai-email-transcript-error {
+	font-size:       12.5px;
+	color:           #dc2626;
+	background:      #fef2f2;
+	border:          1px solid #fecaca;
+	border-radius:   6px;
+	padding:         6px 10px;
+	margin:          0;
+}
+
+.ecomai-email-transcript-buttons {
+	display:         flex;
+	gap:             8px;
+	justify-content: flex-end;
+	flex-wrap:       wrap;
+}
+
+.ecomai-email-transcript-btn-send,
+.ecomai-email-transcript-btn-cancel {
+	padding:         8px 16px;
+	border-radius:   8px;
+	font-size:       13px;
+	font-weight:     500;
+	cursor:          pointer;
+	border:          1px solid transparent;
+	transition:      background 0.15s, color 0.15s, border-color 0.15s, opacity 0.15s;
+	min-height:      36px;
+}
+
+.ecomai-email-transcript-btn-send {
+	background:      var(--ecomai-primary, #6366f1);
+	color:           var(--ecomai-on-primary, #fff);
+	border-color:    var(--ecomai-primary, #6366f1);
+}
+
+.ecomai-email-transcript-btn-send:hover:not(:disabled) {
+	background:      var(--ecomai-primary-dark, #4f46e5);
+	border-color:    var(--ecomai-primary-dark, #4f46e5);
+}
+
+.ecomai-email-transcript-btn-cancel {
+	background:      transparent;
+	color:           var(--ecomai-text-muted, #6b7280);
+	border-color:    var(--ecomai-border, #d1d5db);
+}
+
+.ecomai-email-transcript-btn-cancel:hover:not(:disabled) {
+	background:      var(--ecomai-bg-alt, #f3f4f6);
+	color:           var(--ecomai-text, #1f2937);
+}
+
+.ecomai-email-transcript-btn-send:disabled,
+.ecomai-email-transcript-btn-cancel:disabled {
+	opacity:         0.6;
+	cursor:          not-allowed;
+}
+
+/* Dark-mode parity */
+.ecomai-widget--dark .ecomai-email-transcript-card,
+.ecomai-widget--auto .ecomai-email-transcript-card {
+	background:      #1f2937;
+	border-color:    #374151;
+	box-shadow:      0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.ecomai-widget--dark .ecomai-email-transcript-prompt,
+.ecomai-widget--auto .ecomai-email-transcript-prompt {
+	color:           #f3f4f6;
+}
+
+.ecomai-widget--dark.ecomai-widget--dark .ecomai-email-transcript-input,
+.ecomai-widget--auto.ecomai-widget--auto .ecomai-email-transcript-input {
+	background:      #111827;
+	border-color:    #374151;
+	color:           #f3f4f6;
+}
+
+.ecomai-widget--dark .ecomai-email-transcript-consent,
+.ecomai-widget--auto .ecomai-email-transcript-consent {
+	color:           #9ca3af;
+}
+
+.ecomai-widget--dark .ecomai-email-transcript-error,
+.ecomai-widget--auto .ecomai-email-transcript-error {
+	background:      rgba(220, 38, 38, 0.1);
+	border-color:    rgba(220, 38, 38, 0.3);
+	color:           #fca5a5;
+}
+
+.ecomai-widget--dark .ecomai-email-transcript-btn-cancel,
+.ecomai-widget--auto .ecomai-email-transcript-btn-cancel {
+	color:           #9ca3af;
+	border-color:    #374151;
+}
+
+.ecomai-widget--dark .ecomai-email-transcript-btn-cancel:hover:not(:disabled),
+.ecomai-widget--auto .ecomai-email-transcript-btn-cancel:hover:not(:disabled) {
+	background:      #111827;
+	color:           #f3f4f6;
+}
+
+@media (prefers-color-scheme: dark) {
+	.ecomai-widget--auto .ecomai-email-transcript-card {
+		background:      #1f2937;
+		border-color:    #374151;
+	}
+	.ecomai-widget--auto.ecomai-widget--auto .ecomai-email-transcript-input {
+		background:      #111827;
+		border-color:    #374151;
+		color:           #f3f4f6;
+	}
+}
+
+/* Mobile — keep send/cancel buttons reachable as 44px touch targets. */
+@media (max-width: 480px) {
+	.ecomai-email-transcript-btn-send,
+	.ecomai-email-transcript-btn-cancel {
+		min-height:    44px;
+		padding:       10px 18px;
+		flex:          1;
+	}
+}
+
+/* Theme isolation, part 3: properties these controls never stated because no
+   browser default made it necessary. Themes do set them. */
+.ecomai-icon-btn.ecomai-icon-btn,
+.ecomai-send-btn.ecomai-send-btn,
+.ecomai-fab.ecomai-fab {
+	padding:     0;
+	min-height:  0;
+	line-height: 1;
+}
+
+.ecomai-textarea.ecomai-textarea,
+.ecomai-textarea.ecomai-textarea:hover,
+.ecomai-textarea.ecomai-textarea:focus,
+.ecomai-order-input.ecomai-order-input,
+.ecomai-order-input.ecomai-order-input:hover,
+.ecomai-order-input.ecomai-order-input:focus,
+.ecomai-form-input.ecomai-form-input,
+.ecomai-form-input.ecomai-form-input:hover,
+.ecomai-form-input.ecomai-form-input:focus,
+.ecomai-email-transcript-input.ecomai-email-transcript-input,
+.ecomai-email-transcript-input.ecomai-email-transcript-input:hover,
+.ecomai-email-transcript-input.ecomai-email-transcript-input:focus {
+	background-color: var(--ecomai-bg);
+	color:            var(--ecomai-text);
+	box-shadow:       none;
+	font-weight:      400;
+}
+
+/* Visitors who ask their system for less motion get no animations in the chat (the panel still opens). */
+@media (prefers-reduced-motion: reduce) {
+	#ecomai-chatbot-wrapper *,
+	#ecomai-chatbot-wrapper *::before,
+	#ecomai-chatbot-wrapper *::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+		scroll-behavior: auto !important;
+	}
+}
+
+/* Short lines (suggestion buttons, notices) take their direction from their own text, so English
+   on a right-to-left site, or Arabic on a left-to-right one, keeps its punctuation in place. */
+.ecomai-chip,
+.ecomai-msg__suggestion,
+.ecomai-ai-notice,
+.ecomai-powered-by,
+#ecomai-ai-notice-inline,
+#ecomai-powered-by-inline {
+	unicode-bidi: plaintext;
+}
+
+/* "Ask about this product" button, on product pages (outside the chat widget, so it carries its own colour). */
+.ecomai-ask-product-wrap {
+	margin: 12px 0 18px;
+}
+.ecomai-ask-product-wrap .ecomai-ask-product {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	min-height: 44px;
+	margin: 0;
+	padding: 10px 18px;
+	border: 1.5px solid var(--ecomai-ask-color, #6366f1);
+	/* The chat's Border style: square 4px, rounded 14px, pill 999px (set on the wrap). */
+	border-radius: var(--ecomai-ask-radius, 14px);
+	background: transparent;
+	color: var(--ecomai-ask-color, #6366f1);
+	font: inherit;
+	font-size: 15px;
+	font-weight: 600;
+	line-height: 1.2;
+	text-transform: none;
+	letter-spacing: normal;
+	box-shadow: none;
+	cursor: pointer;
+	transition: background-color .15s ease, color .15s ease;
+}
+.ecomai-ask-product-wrap .ecomai-ask-product:hover {
+	background: var(--ecomai-ask-color, #6366f1);
+	color: #fff;
+}
+.ecomai-ask-product-wrap .ecomai-ask-product:focus-visible {
+	outline: 2px solid var(--ecomai-ask-color, #6366f1);
+	outline-offset: 2px;
+}
+.ecomai-ask-product-wrap .ecomai-ask-product svg {
+	flex: none;
+	width: 18px;
+	height: 18px;
+}
+@media (prefers-reduced-motion: reduce) {
+	.ecomai-ask-product-wrap .ecomai-ask-product {
+		transition: none;
+	}
+}
+
+/* Shop staff only (ECOMAI_Chat_Widget::staff_note()): why every order is shown to them. */
+.ecomai-staff-note {
+	margin:        0 0 6px;
+	padding:       6px 10px;
+	border-radius: 6px;
+	font-size:     11px;
+	line-height:   1.4;
+	color:         #92400e;
+	background:    #fffbeb;
+	border:        1px solid #fde68a;
+	unicode-bidi:  plaintext;
+}
+.ecomai-widget--dark .ecomai-staff-note,
+.ecomai-theme--dark .ecomai-staff-note {
+	color:        #fcd34d;
+	background:   rgba(251, 191, 36, 0.1);
+	border-color: rgba(251, 191, 36, 0.35);
+}
